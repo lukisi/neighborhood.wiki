@@ -23,8 +23,8 @@ L'identificativo di un nodo vicino è chiamato NeigborhoodNodeID. Esso è un con
 
 Come diretta conseguenza del ruolo di realizzazione e mantenimento degli archi, al modulo Neighborhood è demandato anche il compito di permettere agli altri moduli la comunicazione tra nodi:
 
- * Lato client. Il modulo fornisce metodi per produrre gli stub che gli altri moduli dell'applicazione usano per comunicare con i nodi (diretti vicini o con indirizzo IP).
- * Lato server. Il modulo viene interrogato quando si ascolta una richiesta per sapere se passarla a uno (o piu d'uno) skeleton nel nodo corrente, il quale potrà richiamare metodi anche di altri moduli.
+*   Lato client. Il modulo fornisce metodi per produrre gli stub che gli altri moduli dell'applicazione usano per comunicare con i nodi (diretti vicini o con indirizzo IP).
+*   Lato server. Il modulo viene interrogato quando si ascolta una richiesta per sapere se passarla a uno (o piu d'uno) skeleton nel nodo corrente, il quale potrà richiamare metodi anche di altri moduli.
 
 ## <a name="Operazioni_di_base"></a>Operazioni di base
 
@@ -42,15 +42,15 @@ Con ogni vicino, poi, si accorda per la creazione (o meno) di un arco. L'accordo
 
 Sia _k_ un arco che il modulo nel nodo corrente _a_ ha creato con un vicino _b_. La struttura dati che il modulo mantiene per l'arco _k_ contiene:
 
- * L'identificativo di _b_ (NeighborhoodNodeID).
+*   L'identificativo di _b_ (NeighborhoodNodeID).
 
- * Il MAC address dell'interfaccia di rete di _b_.
+*   Il MAC address dell'interfaccia di rete di _b_.
 
- * L' _indirizzo di scheda_ associato dal nodo _b_ a detta interfaccia.
+*   L' _indirizzo di scheda_ associato dal nodo _b_ a detta interfaccia.
 
- * L'interfaccia di rete di _a_.
+*   L'interfaccia di rete di _a_.
 
- * Il costo dell'arco.
+*   Il costo dell'arco.
 
 Quando il modulo crea un nuovo arco, esso imposta le rotte nelle tabelle del kernel per rendere possibile la comunicazione via TCP con il vicino attraverso gli _indirizzi di scheda_.
 
@@ -72,7 +72,7 @@ Si consideri inoltre che uno switch, pur realizzando distinti domini di collisio
 
 Per avvicinarci allo sfruttamento ottimale descritto sopra, implementiamo questa regola: il modulo consente la costituzione di un secondo arco tra i nodi A e B solo se le interfacce di rete di entrambi i nodi sono diverse da quelle su cui è realizzato il primo arco.
 
- * Nota 1: Si consideri la differenza tra uno switch e un hub. Ovviamente un nodo non è in grado di sapere se il segmento di rete a cui è collegato tramite una sua interfaccia è supportato da uno switch o da un semplice hub. Quando un nodo gestisce più di una interfaccia di rete si ipotizza sempre che siano collegate a diversi domini di collisione o per lo meno ad uno switch. Non avrebbe senso collegare due interfacce ethernet di un singolo nodo ad un unico hub, perché in nessun caso si potrebbero sfruttare in parallelo.
+*   Nota 1: Si consideri la differenza tra uno switch e un hub. Ovviamente un nodo non è in grado di sapere se il segmento di rete a cui è collegato tramite una sua interfaccia è supportato da uno switch o da un semplice hub. Quando un nodo gestisce più di una interfaccia di rete si ipotizza sempre che siano collegate a diversi domini di collisione o per lo meno ad uno switch. Non avrebbe senso collegare due interfacce ethernet di un singolo nodo ad un unico hub, perché in nessun caso si potrebbero sfruttare in parallelo.
 
 * * *
 
@@ -100,11 +100,11 @@ Abbiamo detto inoltre che fra i ruoli del modulo Neighborhood c'è quello di per
 
 Il modulo Neighborhood, lato client, deve saper produrre uno stub per ogni esigenza. Inoltre, lato server, deve saper individuare un elenco (con zero, uno o più elementi) di root-dispatcher a partire dal discriminatore contenuto in un messaggio ricevuto (cioè dall'oggetto CallerInfo); questi dispatcher, se il modulo da chiamare è un _modulo di identità_, devono saper indirizzare ognuno una precisa istanza del modulo da chiamare. Ricordiamo che l'oggetto CallerInfo è fornito dalla libreria di livello intermedio del framework ZCD prodotta con "rpcdesign" e che contiene queste informazioni:
 
- * Un ISourceID.
- * Un IUnicastID o un IBroadcastID.
- * L'indirizzo IP che ha trasmesso il pacchetto. Il modulo Neighborhood lato client farà in modo che nei messaggi trasmessi ai diretti vicini (quindi sempre per i messaggi trasmessi in UDP), questo indirizzo identifichi univocamente una interfaccia di rete del nodo che trasmette. Il nodo che riceve riconosce questo indirizzo se ha già realizzato un arco con quella interfaccia.
- * Nel caso di pacchetti TCP, l'indirizzo IP usato come destinazione. Il modulo Neighborhood lato client farà in modo che nei messaggi trasmessi ai diretti vicini, questo indirizzo identifichi univocamente una interfaccia di rete del nodo destinatario.
- * Nel caso di pacchetti UDP, l'interfaccia di rete del nodo da cui è stato ricevuto il messaggio.
+*   Un ISourceID.
+*   Un IUnicastID o un IBroadcastID.
+*   L'indirizzo IP che ha trasmesso il pacchetto. Il modulo Neighborhood lato client farà in modo che nei messaggi trasmessi ai diretti vicini (quindi sempre per i messaggi trasmessi in UDP), questo indirizzo identifichi univocamente una interfaccia di rete del nodo che trasmette. Il nodo che riceve riconosce questo indirizzo se ha già realizzato un arco con quella interfaccia.
+*   Nel caso di pacchetti TCP, l'indirizzo IP usato come destinazione. Il modulo Neighborhood lato client farà in modo che nei messaggi trasmessi ai diretti vicini, questo indirizzo identifichi univocamente una interfaccia di rete del nodo destinatario.
+*   Nel caso di pacchetti UDP, l'interfaccia di rete del nodo da cui è stato ricevuto il messaggio.
 
 Nei casi in cui il modulo che vuole comunicare è _di identità_, il NodeID che identifica una _identità_ di un nodo è una parte essenziale delle classi che si usano come ISourceID, IUnicastID e IBroadcastID nella produzione di stub per chiamare metodi remoti.
 
@@ -132,7 +132,7 @@ Come detto prima, nelle trasmissioni _broadcast_ non sono individuati specifici 
 
 Ovviamente anche lo stesso modulo Neighborhood, il quale è di per se un modulo _di nodo_, può usare in completa autonomia le modalità sopra esposte per effettuare chiamate Unicast e Broadcast.
 
- * **TODO: serve questo?** Alcuni moduli (ad esempio PeerServices) prevedono la possibilità di chiamare un metodo remoto su un nodo che non è un diretto vicino ma si può raggiungere con un TcpClient ad un certo indirizzo IP. In questi casi il destinatario del messaggio è sempre uno solo. Anche in questi casi un modulo potrebbe essere consapevole della presenza di più _identità_ in un nodo e voler individuare una particolare identità sulla quale chiamare il metodo remoto. In questi casi il nodo chiamante deve essere a conoscenza non solo dell'indirizzo IP a cui raggiungere il nodo, ma anche del NodeID della identità su cui operare.
+*   **: serve questo?** Alcuni moduli (ad esempio PeerServices) prevedono la possibilità di chiamare un metodo remoto su un nodo che non è un diretto vicino ma si può raggiungere con un TcpClient ad un certo indirizzo IP. In questi casi il destinatario del messaggio è sempre uno solo. Anche in questi casi un modulo potrebbe essere consapevole della presenza di più _identità_ in un nodo e voler individuare una particolare identità sulla quale chiamare il metodo remoto. In questi casi il nodo chiamante deve essere a conoscenza non solo dell'indirizzo IP a cui raggiungere il nodo, ma anche del NodeID della identità su cui operare.
 
 Esaminiamo cosa avviene lato server. Una descrizione passo passo è presente in questo [documento](/Netsukuku/ita/docs/ModuloNeighborhood/ChiamateLatoServer).
 
