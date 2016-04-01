@@ -500,17 +500,27 @@ di dati che chiamiamo _MigrationData migration_data_:
 
         *   _in(a<sub>0</sub>)(r).linklocal_ = _addr(p(r))_.
 
-*   L'utilizzatore del modulo manteneva anche una associazione _f_ tra la coppia _a<sub>0</sub>-i_ (formata dall'identità _a<sub>0</sub>_ e un arco _i_ che il modulo Neighborhood aveva realizzato tra il nodo _a_ e un altro nodo) e un set di identità nel nodo collegato all'arco _i_.
+*   L'utilizzatore del modulo manteneva anche una associazione _f_ tra la coppia _a<sub>0</sub>-i_ (formata
+    dall'identità _a<sub>0</sub>_ e un arco _i_ che il modulo Neighborhood aveva realizzato tra il nodo _a_
+    e un altro nodo) e un set di identità nel nodo collegato all'arco _i_.
 
 *   Entriamo nel dettaglio dell'associazione _f_. Per ogni arco _i_:
 
-    *   L'arco _i_ collega una interfaccia di rete reale di _a_ con una interfaccia di rete reale del nodo collegato. Sia _b_ questo nodo. Chiamiamo _ir(i)_ l'interfaccia reale che in _a_ è l'end-point dell'arco _i_.
+    *   L'arco _i_ collega una interfaccia di rete reale di _a_ con una interfaccia di rete reale del nodo
+        collegato. Sia _b_ questo nodo. Chiamiamo _ir(i)_ l'interfaccia reale che in _a_ è l'end-point dell'arco _i_.
 
-    *   L'identità _a<sub>0</sub>_ poteva essere la _principale_ oppure no. Se non lo era, allora non gestiva l'interfaccia reale _ir(i)_ bensì una pseudo-interfaccia. Questa usa fisicamente _ir(i)_ ma ha un diverso MAC address e un diverso _indirizzo di scheda_. In generale abbiamo detto che indichiamo con _in(a<sub>0</sub>)(ir(i))_ l'interfaccia (reale o pseudo) gestita da _a<sub>0</sub>_ che usa fisicamente l'interfaccia di rete reale _ir(i)_.
+    *   L'identità _a<sub>0</sub>_ poteva essere la _principale_ oppure no. Se non lo era, allora non gestiva
+        l'interfaccia reale _ir(i)_ bensì una pseudo-interfaccia. Questa usa fisicamente _ir(i)_ ma ha un diverso
+        MAC address e un diverso _indirizzo di scheda_. In generale abbiamo detto che indichiamo con
+        _in(a<sub>0</sub>)(ir(i))_ l'interfaccia (reale o pseudo) gestita da _a<sub>0</sub>_ che usa fisicamente
+        l'interfaccia di rete reale _ir(i)_.
 
-    *   Nel nodo _b_, analogamente, possono esistere più identità. Una di esse, la _principale_, gestisce l'interfaccia di rete reale. Le altre gestiscono ognuna una pseudo-interfaccia che è stata creata sulla reale ma ha un diverso MAC address e un diverso _indirizzo di scheda_ rispetto ai dati riportati dall'arco _i_.
+    *   Nel nodo _b_, analogamente, possono esistere più identità. Una di esse, la _principale_, gestisce
+        l'interfaccia di rete reale. Le altre gestiscono ognuna una pseudo-interfaccia che è stata creata sulla
+        reale ma ha un diverso MAC address e un diverso _indirizzo di scheda_ rispetto ai dati riportati dall'arco _i_.
 
-    *   L'associazione _f_ nel nodo _a_, collega la coppia _a<sub>0</sub>-i_ a un set contenente zero o una o più di queste identità di _b_. Supponiamo che siano _n_. Scriviamo _f(a<sub>0</sub>-i).size = n_.
+    *   L'associazione _f_ nel nodo _a_, collega la coppia _a<sub>0</sub>-i_ a un set contenente zero o una o
+        più di queste identità di _b_. Supponiamo che siano _n_. Scriviamo _f(a<sub>0</sub>-i).size = n_.
 
     *   Per ogni elemento _w_ di questo set _f(a<sub>0</sub>-i)_:
 
@@ -522,32 +532,45 @@ di dati che chiamiamo _MigrationData migration_data_:
 
             *   _w.peer_nodeid_ - Il NodeID di _b<sub>j</sub>_.
 
-            *   _w.peer_mac_ - Il MAC address dell'interfaccia di rete (reale o pseudo) gestita da _b<sub>j</sub>_ che usa fisicamente l'interfaccia reale di _b_ che è l'end-point dell'arco _i_.
+            *   _w.peer_mac_ - Il MAC address dell'interfaccia di rete (reale o pseudo) gestita da
+                _b<sub>j</sub>_ che usa fisicamente l'interfaccia reale di _b_ che è l'end-point dell'arco _i_.
 
-            *   _w.peer_linklocal_ - L' _indirizzo di scheda_ dell'interfaccia (reale o pseudo) gestita da _b<sub>j</sub>_ che usa fisicamente l'interfaccia reale di _b_ che è l'end-point dell'arco _i_.
+            *   _w.peer_linklocal_ - L' _indirizzo di scheda_ dell'interfaccia (reale o pseudo) gestita da
+                _b<sub>j</sub>_ che usa fisicamente l'interfaccia reale di _b_ che è l'end-point dell'arco _i_.
 
-        *   Altre informazioni su questo _arco-identità_, che sono in realtà valide per tutti gli elementi del set _f(a<sub>0</sub>-i)_, sono:
+        *   Altre informazioni su questo _arco-identità_, che sono in realtà valide per tutti gli elementi
+            del set _f(a<sub>0</sub>-i)_, sono:
 
             *   _ns = ns(a<sub>0</sub>)_ - Il nome del network namespace gestito da _a<sub>0</sub>_.
 
-            *   _dev = in(a<sub>0</sub>)(ir(i)).dev_ - Il nome dell'interfaccia (reale o pseudo) gestita da _a<sub>0</sub>_ che usa fisicamente l'interfaccia reale di _a_ che è l'end-point dell'arco _i_.
+            *   _dev = in(a<sub>0</sub>)(ir(i)).dev_ - Il nome dell'interfaccia (reale o pseudo) gestita
+                da _a<sub>0</sub>_ che usa fisicamente l'interfaccia reale di _a_ che è l'end-point dell'arco _i_.
 
-            *   _mac = in(a<sub>0</sub>)(ir(i)).mac_ - Il MAC dell'interfaccia (reale o pseudo) gestita da _a<sub>0</sub>_ che usa fisicamente l'interfaccia reale di _a_ che è l'end-point dell'arco _i_.
+            *   _mac = in(a<sub>0</sub>)(ir(i)).mac_ - Il MAC dell'interfaccia (reale o pseudo) gestita da
+                _a<sub>0</sub>_ che usa fisicamente l'interfaccia reale di _a_ che è l'end-point dell'arco _i_.
 
-            *   _linklocal = in(a<sub>0</sub>)(ir(i)).linklocal_ - L' _indirizzo di scheda_ dell'interfaccia (reale o pseudo) gestita da _a<sub>0</sub>_ che usa fisicamente l'interfaccia reale di _a_ che è l'end-point dell'arco _i_.
+            *   _linklocal = in(a<sub>0</sub>)(ir(i)).linklocal_ - L' _indirizzo di scheda_ dell'interfaccia
+                (reale o pseudo) gestita da _a<sub>0</sub>_ che usa fisicamente l'interfaccia reale di _a_ che è l'end-point dell'arco _i_.
 
-*   Ci sono da fare delle operazioni per ogni _arco-identità_ che parte da _a<sub>0</sub>_ ora che la nuova identità _a<sub>1</sub>_ è stata creata basandosi sulla precedente identità _a<sub>0</sub>_.
+*   Ci sono da fare delle operazioni per ogni _arco-identità_ che parte da _a<sub>0</sub>_ ora che la nuova identità
+    _a<sub>1</sub>_ è stata creata basandosi sulla precedente identità _a<sub>0</sub>_.
 
-*   Per l'esattezza, quali operazioni vanno fatte dipende anche dal fatto che l'identità nel nodo collegato abbia o meno partecipato anch'essa alla migrazione.
+    Per l'esattezza, quali operazioni vanno fatte dipende anche dal fatto che l'identità nel nodo collegato
+    abbia o meno partecipato anch'essa alla migrazione.
+
 *   Per ogni _arco-identità_ _w<sub>0</sub>_ che parte da _a<sub>0</sub>_:
 
     *   Sia _i_ l'arco su cui si appoggia _w<sub>0</sub>_. Sia _b_ il nodo collegato all'arco _i_.
 
     *   Sia _b<sub>j</sub>_ l'identità collegata a _w<sub>0</sub>_.
 
-    *   Il nodo _a_ crea un duplicato _w<sub>1</sub>_ dell'arco per assegnarlo ad _a<sub>1</sub>_. _w<sub>1</sub> = w<sub>0</sub>.copy(); f(a<sub>1</sub>-i).add(w<sub>1</sub>)_.
+    *   Il nodo _a_ crea un duplicato _w<sub>1</sub>_ dell'arco per assegnarlo ad _a<sub>1</sub>_.
+        _w<sub>1</sub> = w<sub>0</sub>.copy(); f(a<sub>1</sub>-i).add(w<sub>1</sub>)_.
 
-    *   Oltre a assegnare il nuovo _arco-identità_ alla nuova identità nell'associazione _f_, il nodo passa un IQspnArc alla nuova istanza di QspnManager. Quindi abbiamo una stretta relazione tra questa struttura dati _w<sub>1</sub>_ e l'oggetto IQspnArc. Si potrebbe ipotizzare che è questa struttura a implementare l'interfaccia IQspnArc e ad essere passata al QspnManager.
+    *   Oltre a assegnare il nuovo _arco-identità_ alla nuova identità nell'associazione _f_, il nodo passa
+        un IQspnArc alla nuova istanza di QspnManager. Quindi abbiamo una stretta relazione tra questa struttura
+        dati _w<sub>1</sub>_ e l'oggetto IQspnArc. Si potrebbe ipotizzare che è questa struttura a implementare
+        l'interfaccia IQspnArc e ad essere passata al QspnManager.
 
     *   Cambia i dati dell'arco assegnato ad _a<sub>0</sub>_ relativamente all'interfaccia locale:
 
@@ -559,9 +582,13 @@ di dati che chiamiamo _MigrationData migration_data_:
 
         *   _w<sub>0</sub>.linklocal = in(a<sub>0</sub>)(ir(i)).linklocal_.
 
-    *   In realtà questi dati sono stati cambiati automaticamente nel momento in cui sono stati cambiati i valori nelle associazioni _ns(a<sub>0</sub>)_ e _in(a<sub>0</sub>)_.
+    *   In realtà questi dati sono stati cambiati automaticamente nel momento in cui sono stati cambiati i
+        valori nelle associazioni _ns(a<sub>0</sub>)_ e _in(a<sub>0</sub>)_.
 
-    *   Il nodo _a_ deve comunicare al nodo _b_ il _migration_id_ visto prima e le informazioni che sono relative al _device_ su cui è realizzato l'arco _i_. In questa stessa comunicazione il nodo _b_, se la sua identità interessata _b<sub>j</sub>_ ha partecipato alla stessa migrazione, risponde con le informazioni che sono relative al _device_. Nel dettaglio:
+    *   Il nodo _a_ deve comunicare al nodo _b_ il _migration_id_ visto prima e le informazioni che sono relative
+        al _device_ su cui è realizzato l'arco _i_. In questa stessa comunicazione il nodo _b_, se la sua identità
+        interessata _b<sub>j</sub>_ ha partecipato alla stessa migrazione, risponde con le informazioni che sono
+        relative al _device_. Nel dettaglio:
 
         *   Il nodo _a_ comunica:
 
@@ -573,23 +600,31 @@ di dati che chiamiamo _MigrationData migration_data_:
 
             *   _new_id_ - L'identificativo della nuova identità _a<sub>1</sub>_ in _a_.
 
-            *   _old_id_new_mac_ - Il MAC della nuova pseudo-interfaccia gestita da _a<sub>0</sub>_ per questo arco. Cioè _in(a<sub>0</sub>)(ir(i)).mac_ ossia l'equivalente della scrittura _w<sub>0</sub>.mac_.
+            *   _old_id_new_mac_ - Il MAC della nuova pseudo-interfaccia gestita da _a<sub>0</sub>_ per questo arco.
+                Cioè _in(a<sub>0</sub>)(ir(i)).mac_ ossia l'equivalente della scrittura _w<sub>0</sub>.mac_.
 
-            *   _old_id_new_linklocal_ - L'indirizzo link-local della nuova pseudo-interfaccia gestita da _a<sub>0</sub>_ per questo arco. Cioè _in(a<sub>0</sub>)(ir(i)).linklocal_ ossia l'equivalente della scrittura _w<sub>0</sub>.linklocal_.
+            *   _old_id_new_linklocal_ - L'indirizzo link-local della nuova pseudo-interfaccia gestita
+                da _a<sub>0</sub>_ per questo arco. Cioè _in(a<sub>0</sub>)(ir(i)).linklocal_ ossia l'equivalente
+                della scrittura _w<sub>0</sub>.linklocal_.
 
         *   Il nodo _b_ risponde:
 
             *   Se _b<sub>j</sub>_ ha partecipato alla stessa migrazione:
 
-                *   _peer_new_id_ - L'identificativo della nuova identità frutto della migrazione di _b<sub>j</sub>_, chiamiamola _b<sub>k</sub>_.
+                *   _peer_new_id_ - L'identificativo della nuova identità frutto della migrazione di _b<sub>j</sub>_,
+                    chiamiamola _b<sub>k</sub>_.
 
-                *   _peer_old_id_new_mac_ - Il MAC della nuova pseudo-interfaccia gestita da _b<sub>j</sub>_ per questo arco.
+                *   _peer_old_id_new_mac_ - Il MAC della nuova pseudo-interfaccia gestita da _b<sub>j</sub>_ per
+                    questo arco.
 
-                *   _peer_old_id_new_linklocal_ - L'indirizzo link-local della nuova pseudo-interfaccia gestita da _b<sub>j</sub>_ per questo arco.
+                *   _peer_old_id_new_linklocal_ - L'indirizzo link-local della nuova pseudo-interfaccia gestita da
+                    _b<sub>j</sub>_ per questo arco.
 
             *   Altrimenti:
                 *   "OK".
-    *   Il nodo _a_ ora sa se l'identità _b<sub>j</sub>_ ha partecipato anch'essa alla migrazione. Se sì, il nodo _a_ conosce i dati _peer_old_id_new_mac_ e _peer_old_id_new_linklocal_ che sono riferiti a _b<sub>k</sub>_, la quale ora gestisce la vecchia interfaccia del nodo _b_ che prima era gestita da _b<sub>j</sub>_.
+    *   Il nodo _a_ ora sa se l'identità _b<sub>j</sub>_ ha partecipato anch'essa alla migrazione. Se sì, il nodo
+        _a_ conosce i dati _peer_old_id_new_mac_ e _peer_old_id_new_linklocal_ che sono riferiti a _b<sub>k</sub>_,
+        la quale ora gestisce la vecchia interfaccia del nodo _b_ che prima era gestita da _b<sub>j</sub>_.
 
     *   Se _b<sub>j</sub>_ ha partecipato alla migrazione:
 
@@ -603,22 +638,38 @@ di dati che chiamiamo _MigrationData migration_data_:
 
             *   _w<sub>1</sub>.peer_nodeid_ = Il NodeID di _b<sub>k</sub>_.
 
-    *   Il nodo _a_ aggiunge alle tabelle nel network namespace _ns(a<sub>0</sub>)_ la rotta verso _w<sub>0</sub>.peer_linklocal_ partendo da _old_id_new_linklocal_ su _in(a<sub>0</sub>)(ir(i)).dev_.
+    *   Il nodo _a_ aggiunge alle tabelle nel network namespace _ns(a<sub>0</sub>)_ la rotta verso
+        _w<sub>0</sub>.peer_linklocal_ partendo da _old_id_new_linklocal_ su _in(a<sub>0</sub>)(ir(i)).dev_.
 
-    *   Il nodo _b_ a sua volta, ora sa che l'identità _a<sub>0</sub>_ in _a_ ha migrato e ha dato luogo a _a<sub>1</sub>_; sa anche che _a<sub>0</sub>_ aveva un _arco-identità_ con _b<sub>j</sub>_ appoggiato sul suo arco _i_; ovviamente sa anche se l'identità _b<sub>j</sub>_ ha partecipato anch'essa alla migrazione formando _b<sub>k</sub>_.
+    *   Il nodo _b_ a sua volta, ora sa che l'identità _a<sub>0</sub>_ in _a_ ha migrato e ha dato luogo a
+        _a<sub>1</sub>_; sa anche che _a<sub>0</sub>_ aveva un _arco-identità_ con _b<sub>j</sub>_ appoggiato sul
+        suo arco _i_; ovviamente sa anche se l'identità _b<sub>j</sub>_ ha partecipato anch'essa alla migrazione
+        formando _b<sub>k</sub>_.
 
     *   Se _b<sub>j</sub>_ ha partecipato alla migrazione:
 
-        *   Il nodo _b_ non ha bisogno di fare nulla in questo momento. Le sue variazioni le apporterà di sua iniziativa poiché anche in esso è avvenuta la migrazione di _b<sub>j</sub>_ in _b<sub>k</sub>_.
+        *   Il nodo _b_ non ha bisogno di fare nulla in questo momento. Le sue variazioni le apporterà di sua iniziativa
+            poiché anche in esso è avvenuta la migrazione di _b<sub>j</sub>_ in _b<sub>k</sub>_.
 
     *   Altrimenti:
-        *   Il nodo _b_, come vedremo in dettaglio poco più sotto, forma un nuovo _arco-identità_ _b<sub>j</sub>_-_a<sub>1</sub>_; cambia i dati dell' _arco-identità_ _b<sub>j</sub>_-_a<sub>0</sub>_, cioè MAC e linklocal; aggiunge una rotta nelle tabelle di un suo namespace (quello gestito da _b<sub>j</sub>_) per l'arco _b<sub>j</sub>_-_a<sub>0</sub>_.
 
-Tutte queste operazioni non coinvolgono direttamente il modulo Neighborhood. Esso resta comunque in grado, ricevendo dall'utilizzatore i NodeID aggiornati, di produrre uno stub per moduli _di identità_ per comunicare dalla sua nuova identità ad uno o più diretti vicini. Resta anche in grado, dato un messaggio ricevuto che è per moduli _di identità_, di identificare, per mezzo delle callback ricevute all'inizio, se è per la sua nuova identità e da parte di chi.
+        *   Il nodo _b_, come vedremo in dettaglio poco più sotto, forma un nuovo _arco-identità_ _b<sub>j</sub>_-_a<sub>1</sub>_;
+            cambia i dati dell' _arco-identità_ _b<sub>j</sub>_-_a<sub>0</sub>_, cioè MAC e linklocal; aggiunge una rotta nelle
+            tabelle di un suo namespace (quello gestito da _b<sub>j</sub>_) per l'arco _b<sub>j</sub>_-_a<sub>0</sub>_.
 
-Esaminiamo il caso in cui un nodo vicino _b_ crea una nuova identità _b<sub>1</sub>_ basata su una sua precedente identità _b<sub>0</sub>_. La precedente identità _b<sub>0</sub>_ era collegata attraverso un arco _i_ (o più di uno) alla identità del nodo corrente _a<sub>k</sub>_, la quale non è cambiata. Sia _w_ l' _arco-identità_ _a<sub>k</sub>_-_b<sub>0</sub>_ che si appoggia su _i_.
+Tutte queste operazioni non coinvolgono direttamente il modulo Neighborhood. Esso resta comunque in grado, ricevendo
+dall'utilizzatore i NodeID aggiornati, di produrre uno stub per moduli _di identità_ per comunicare dalla sua nuova identità
+ad uno o più diretti vicini. Resta anche in grado, dato un messaggio ricevuto che è per moduli _di identità_, di identificare,
+per mezzo delle callback ricevute all'inizio, se è per la sua nuova identità e da parte di chi.
 
-*   Il nodo _a_ riceve sull'arco _i_ da parte del nodo _b_ la comunicazione di cui sopra (_migration_id_, _peer_id_, _old_id_, _new_id_, _old_id_new_mac_, _old_id_new_linklocal_) dalla quale deduce che sono cambiati gli estremi dell' _arco-identità_ _a<sub>k</sub>_-_b<sub>0</sub>_.
+Esaminiamo il caso in cui un nodo vicino _b_ crea una nuova identità _b<sub>1</sub>_ basata su una sua precedente identità
+_b<sub>0</sub>_. La precedente identità _b<sub>0</sub>_ era collegata attraverso un arco _i_ (o più di uno) alla identità del
+nodo corrente _a<sub>k</sub>_, la quale non è cambiata. Sia _w_ l' _arco-identità_ _a<sub>k</sub>_-_b<sub>0</sub>_ che si
+appoggia su _i_.
+
+*   Il nodo _a_ riceve sull'arco _i_ da parte del nodo _b_ la comunicazione di cui sopra
+    (_migration_id_, _peer_id_, _old_id_, _new_id_, _old_id_new_mac_, _old_id_new_linklocal_) dalla quale deduce che
+    sono cambiati gli estremi dell' _arco-identità_ _a<sub>k</sub>_-_b<sub>0</sub>_.
 
 *   Il nodo _a_ riconosce _a<sub>k</sub>_ in _peer_id_. Inoltre riconosce _b<sub>0</sub>_ in _old_id_ e ritrova nelle sue associazioni l' _arco-identità_ _a<sub>k</sub>_-_b<sub>0</sub>_ che si appoggia sull'arco _i_.
 
