@@ -1,15 +1,15 @@
 # Modulo Neighborhood - Analisi Funzionale
 
-  1. [Ruolo del modulo](#Ruolo_del_modulo)
-  1. [Operazioni di base](#Operazioni_di_base)
-  1. [Caratteristiche degli archi](#Caratteristiche_degli_archi)
-  1. [Identità multiple in un nodo](#Identit.2BAOA_multiple_in_un_nodo)
+1.  [Ruolo del modulo](#Ruolo_del_modulo)
+1.  [Operazioni di base](#Operazioni_di_base)
+1.  [Caratteristiche degli archi](#Caratteristiche_degli_archi)
+1.  [Identità multiple in un nodo](#Identit.2BAOA_multiple_in_un_nodo)
     1.  [Costituzione della prima identità - Associazioni mantenute dal nodo](#Costituzione_della_prima_identit.2BAOA_-_Associazioni_mantenute_dal_nodo)
     1.  [Creazione di una nuova identità](#Creazione_di_una_nuova_identit.2BAOA-)
     1.  [Rimozione di un arco-identità](#Rimozione_di_un_arco-identit.2BAOA-)
-  1. [Requisiti](#Requisiti)
-  1. [Deliverables](#Deliverables)
-  1. [Classi e interfacce](#Classi_e_interfacce)
+1.  [Requisiti](#Requisiti)
+1.  [Deliverables](#Deliverables)
+1.  [Classi e interfacce](#Classi_e_interfacce)
 
 ## <a name="Ruolo_del_modulo"></a>Ruolo del modulo
 
