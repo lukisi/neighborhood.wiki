@@ -42,15 +42,15 @@ Con ogni vicino, poi, si accorda per la creazione (o meno) di un arco. L'accordo
 
 Sia _k_ un arco che il modulo nel nodo corrente _a_ ha creato con un vicino _b_. La struttura dati che il modulo mantiene per l'arco _k_ contiene:
 
-*   L'identificativo di _b_ (NeighborhoodNodeID).
+ * L'identificativo di _b_ (NeighborhoodNodeID).
 
-*   Il MAC address dell'interfaccia di rete di _b_.
+ * Il MAC address dell'interfaccia di rete di _b_.
 
-*   L' _indirizzo di scheda_ associato dal nodo _b_ a detta interfaccia.
+ * L' _indirizzo di scheda_ associato dal nodo _b_ a detta interfaccia.
 
-*   L'interfaccia di rete di _a_.
+ * L'interfaccia di rete di _a_.
 
-*   Il costo dell'arco.
+ * Il costo dell'arco.
 
 Quando il modulo crea un nuovo arco, esso imposta le rotte nelle tabelle del kernel per rendere possibile la comunicazione via TCP con il vicino attraverso gli _indirizzi di scheda_.
 
