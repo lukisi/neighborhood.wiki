@@ -11,7 +11,7 @@
   1. [Deliverables](#Deliverables)
   1. [Classi e interfacce](#Classi_e_interfacce)
 
-## Ruolo del modulo
+## <a name="Ruolo_del_modulo"></a>Ruolo del modulo
 
 Il ruolo fondamentale del modulo Neighborhood è il rilevamento dei collegamenti (detti _archi_) che si possono realizzare con altri nodi diretti vicini, la loro realizzazione e la misurazione del costo associato a tali archi.
 
