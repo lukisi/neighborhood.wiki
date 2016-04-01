@@ -4,7 +4,8 @@
 1.  [Operazioni di base](#Operazioni_di_base)
 1.  [Caratteristiche degli archi](#Caratteristiche_degli_archi)
 1.  [Identità multiple in un nodo](#Identit.2BAOA_multiple_in_un_nodo)
-    1.  [Costituzione della prima identità - Associazioni mantenute dal nodo](#Costituzione_della_prima_identit.2BAOA_-_Associazioni_mantenute_dal_nodo)
+    1.  [Costituzione della prima identità - Associazioni mantenute dal
+        nodo](#Costituzione_della_prima_identit.2BAOA_-_Associazioni_mantenute_dal_nodo)
     1.  [Creazione di una nuova identità](#Creazione_di_una_nuova_identit.2BAOA-)
     1.  [Rimozione di un arco-identità](#Rimozione_di_un_arco-identit.2BAOA-)
 1.  [Requisiti](#Requisiti)
@@ -13,18 +14,29 @@
 
 ## <a name="Ruolo_del_modulo"></a>Ruolo del modulo
 
-Il ruolo fondamentale del modulo Neighborhood è il rilevamento dei collegamenti (detti _archi_) che si possono realizzare con altri nodi diretti vicini, la loro realizzazione e la misurazione del costo associato a tali archi.
+Il ruolo fondamentale del modulo Neighborhood è il rilevamento dei collegamenti (detti _archi_) che si possono
+realizzare con altri nodi diretti vicini, la loro realizzazione e la misurazione del costo associato a tali archi.
 
-Un arco associa una specifica interfaccia di rete del nodo corrente con una specifica interfaccia di rete di un altro nodo diretto vicino. Tecnicamente, con il termine _diretto vicino_ si intende che le due interfacce di rete suddette sono collegate ad un comune [dominio broadcast](https://en.wikipedia.org/wiki/Broadcast_domain).
+Un arco associa una specifica interfaccia di rete del nodo corrente con una specifica interfaccia di rete
+di un altro nodo diretto vicino. Tecnicamente, con il termine _diretto vicino_ si intende che le due interfacce
+di rete suddette sono collegate ad un comune [dominio broadcast](https://en.wikipedia.org/wiki/Broadcast_domain).
 
-Come vedremo in seguito, non sono ammessi due archi che partendo da una stessa interfaccia di rete del nodo corrente colleghino a due distinte interfacce di rete di uno stesso nodo diretto vicino. Per questo ogni arco deve identificare univocamente non soltanto la specifica interfaccia di rete di un vicino, ma anche il nodo vicino come entità nel suo insieme.
+Come vedremo in seguito, non sono ammessi due archi che partendo da una stessa interfaccia di rete del nodo
+corrente colleghino a due distinte interfacce di rete di uno stesso nodo diretto vicino. Per questo ogni arco
+deve identificare univocamente non soltanto la specifica interfaccia di rete di un vicino, ma anche il nodo vicino
+come entità nel suo insieme.
 
-L'identificativo di un nodo vicino è chiamato NeigborhoodNodeID. Esso è un concetto interno al modulo Neighborhood. Riassumendo, ogni arco associa una interfaccia di rete del nodo corrente ad una coppia composta dal NeigborhoodNodeID del vicino e dal MAC address della sua interfaccia.
+L'identificativo di un nodo vicino è chiamato NeigborhoodNodeID. Esso è un concetto interno al modulo
+Neighborhood. Riassumendo, ogni arco associa una interfaccia di rete del nodo corrente ad una coppia composta
+dal NeigborhoodNodeID del vicino e dal MAC address della sua interfaccia.
 
-Come diretta conseguenza del ruolo di realizzazione e mantenimento degli archi, al modulo Neighborhood è demandato anche il compito di permettere agli altri moduli la comunicazione tra nodi:
+Come diretta conseguenza del ruolo di realizzazione e mantenimento degli archi, al modulo Neighborhood è demandato
+anche il compito di permettere agli altri moduli la comunicazione tra nodi:
 
-*   Lato client. Il modulo fornisce metodi per produrre gli stub che gli altri moduli dell'applicazione usano per comunicare con i nodi (diretti vicini o con indirizzo IP).
-*   Lato server. Il modulo viene interrogato quando si ascolta una richiesta per sapere se passarla a uno (o piu d'uno) skeleton nel nodo corrente, il quale potrà richiamare metodi anche di altri moduli.
+*   Lato client. Il modulo fornisce metodi per produrre gli stub che gli altri moduli dell'applicazione usano per
+    comunicare con i nodi (diretti vicini o con indirizzo IP).
+*   Lato server. Il modulo viene interrogato quando si ascolta una richiesta per sapere se passarla a uno
+    (o piu d'uno) skeleton nel nodo corrente, il quale potrà richiamare metodi anche di altri moduli.
 
 ## <a name="Operazioni_di_base"></a>Operazioni di base
 
