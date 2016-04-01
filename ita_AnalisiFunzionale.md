@@ -40,19 +40,31 @@ anche il compito di permettere agli altri moduli la comunicazione tra nodi:
 
 ## <a name="Operazioni_di_base"></a>Operazioni di base
 
-Il modulo fa uso delle [tasklet](/Netsukuku/ita/docs/Librerie/TaskletSystem), un sistema di multithreading cooperativo. Attraverso di esso esegue il monitoraggio delle schede di rete lasciando libero il chiamante di svolgere altri task.
+Il modulo fa uso delle [tasklet](/Netsukuku/ita/docs/Librerie/TaskletSystem), un sistema di multithreading
+cooperativo. Attraverso di esso esegue il monitoraggio delle schede di rete lasciando libero il chiamante
+di svolgere altri task.
 
-Il modulo fa uso del framework [ZCD](/Netsukuku/ita/docs/Librerie/ZCD), precisamente appoggiandosi alla libreria di livello intermedio _ntkdrpc_ prodotta con questo framework per formalizzare i metodi remoti usati nel demone _ntkd_.
+Il modulo fa uso del framework [ZCD](/Netsukuku/ita/docs/Librerie/ZCD), precisamente appoggiandosi alla
+libreria di livello intermedio _ntkdrpc_ prodotta con questo framework per formalizzare i metodi remoti
+usati nel demone _ntkd_.
 
 Quando si inizializza, il modulo produce l'identificativo NeigborhoodNodeID del proprio nodo.
 
-Il modulo riceve subito l'elenco delle interfacce di rete che deve gestire. Ad ognuna associa un indirizzo locale detto _indirizzo di scheda_.
+Il modulo riceve subito l'elenco delle interfacce di rete che deve gestire. Ad ognuna associa un indirizzo
+locale detto _indirizzo di scheda_.
 
-Rileva i nodi vicini raggiungibili attraverso una (o più) interfacce di rete e ne reperisce l'identificativo NeigborhoodNodeID + MAC. Si veda sotto la trattazione dell'argomento degli archi multipli con un unico nodo vicino: essi sono ammessi solo se diversi MAC del vicino sono rilevati da diverse interfacce di rete del nodo corrente. Per verificare questo vincolo è necessario identificare un nodo vicino come singola entità (con il NeigborhoodNodeID) e non basarsi soltanto sui distinti MAC address.
+Rileva i nodi vicini raggiungibili attraverso una (o più) interfacce di rete e ne reperisce l'identificativo
+NeigborhoodNodeID + MAC. Si veda sotto la trattazione dell'argomento degli archi multipli con un unico nodo
+vicino: essi sono ammessi solo se diversi MAC del vicino sono rilevati da diverse interfacce di rete del nodo
+corrente. Per verificare questo vincolo è necessario identificare un nodo vicino come singola entità (con il
+NeigborhoodNodeID) e non basarsi soltanto sui distinti MAC address.
 
-Con ogni vicino, poi, si accorda per la creazione (o meno) di un arco. L'accordo potrebbe non essere raggiunto perché uno dei due vertici ha già un numero di archi elevato. Se l'accordo viene raggiunto entrambi i nodi vengono anche a conoscenza dell' _indirizzo di scheda_ del vicino.
+Con ogni vicino, poi, si accorda per la creazione (o meno) di un arco. L'accordo potrebbe non essere raggiunto
+perché uno dei due vertici ha già un numero di archi elevato. Se l'accordo viene raggiunto entrambi i nodi
+vengono anche a conoscenza dell' _indirizzo di scheda_ del vicino.
 
-Sia _k_ un arco che il modulo nel nodo corrente _a_ ha creato con un vicino _b_. La struttura dati che il modulo mantiene per l'arco _k_ contiene:
+Sia _k_ un arco che il modulo nel nodo corrente _a_ ha creato con un vicino _b_. La struttura dati che il
+modulo mantiene per l'arco _k_ contiene:
 
 *   L'identificativo di _b_ (NeighborhoodNodeID).
 
@@ -64,9 +76,11 @@ Sia _k_ un arco che il modulo nel nodo corrente _a_ ha creato con un vicino _b_.
 
 *   Il costo dell'arco.
 
-Quando il modulo crea un nuovo arco, esso imposta le rotte nelle tabelle del kernel per rendere possibile la comunicazione via TCP con il vicino attraverso gli _indirizzi di scheda_.
+Quando il modulo crea un nuovo arco, esso imposta le rotte nelle tabelle del kernel per rendere possibile
+la comunicazione via TCP con il vicino attraverso gli _indirizzi di scheda_.
 
-Nel tempo, il modulo gestisce la costituzione di nuovi archi, la rimozione di archi, i cambiamenti del costo degli archi.
+Nel tempo, il modulo gestisce la costituzione di nuovi archi, la rimozione di archi, i cambiamenti del costo
+degli archi.
 
 ## <a name="Caratteristiche_degli_archi"></a>Caratteristiche degli archi
 
@@ -74,21 +88,54 @@ Quando si crea un arco esso esiste per entrambi i nodi.
 
 * * *
 
-Tra due nodi vicini ci possono essere più collegamenti. Ad esempio i nodi A e B possono avere entrambi una interfaccia di rete wireless e una ethernet ed essere collegati sia con un cavo (direttamente o per il tramite di un [hub](https://en.wikipedia.org/wiki/Ethernet_hub)) sia con le interfacce wireless (in modalità ad-hoc o per il tramite di un access point). Oppure ancora, un nodo C con due interfacce di rete ethernet può essere collegato tramite due cavi ad un unico [switch](https://en.wikipedia.org/wiki/Network_switch) al quale è collegato anche il nodo D.
+Tra due nodi vicini ci possono essere più collegamenti. Ad esempio i nodi A e B possono avere entrambi una
+interfaccia di rete wireless e una ethernet ed essere collegati sia con un cavo (direttamente o per il
+tramite di un [hub](https://en.wikipedia.org/wiki/Ethernet_hub)) sia con le interfacce wireless (in
+modalità ad-hoc o per il tramite di un access point). Oppure ancora, un nodo C con due interfacce di rete
+ethernet può essere collegato tramite due cavi ad un unico [switch](https://en.wikipedia.org/wiki/Network_switch)
+al quale è collegato anche il nodo D.
 
-Ci chiediamo: in quali casi può essere utile che i due nodi tengano in considerazione più di un arco? Se i collegamenti sono su distinti [domini di collisione](https://en.wikipedia.org/wiki/Collision_domain), è utile considerarli in modo distinto, poiché le trasmissioni fatte su un collegamento non influenzano la capacità dell'altro collegamento. Ad esempio i nodi A e B possono sfruttare in parallelo i due collegamenti (uno via cavo e l'altro via etere). Consideriamo il caso del nodo C che ha le due interfacce ethernet C<sub>0</sub> e C<sub>1</sub> collegate tramite due cavi ad uno switch<sup>1</sup>. Supponiamo che il nodo D sia collegato allo stesso switch con un solo cavo collegato alla sua interfaccia D<sub>0</sub>. Supponiamo che sia in corso una trasmissione di dati da D<sub>0</sub> a C<sub>0</sub>. Allora questa trasmissione influenza la capacità del collegamento tra D<sub>0</sub> e C<sub>1</sub>; quindi non potremmo usare questi due collegamenti in parallelo in modo efficiente.
+Ci chiediamo: in quali casi può essere utile che i due nodi tengano in considerazione più di un arco? Se
+i collegamenti sono su distinti [domini di collisione](https://en.wikipedia.org/wiki/Collision_domain), è
+utile considerarli in modo distinto, poiché le trasmissioni fatte su un collegamento non influenzano la
+capacità dell'altro collegamento. Ad esempio i nodi A e B possono sfruttare in parallelo i due collegamenti
+(uno via cavo e l'altro via etere). Consideriamo il caso del nodo C che ha le due interfacce ethernet
+C<sub>0</sub> e C<sub>1</sub> collegate tramite due cavi ad uno switch<sup>1</sup>. Supponiamo che il nodo
+D sia collegato allo stesso switch con un solo cavo collegato alla sua interfaccia D<sub>0</sub>. Supponiamo
+che sia in corso una trasmissione di dati da D<sub>0</sub> a C<sub>0</sub>. Allora questa trasmissione
+influenza la capacità del collegamento tra D<sub>0</sub> e C<sub>1</sub>; quindi non potremmo usare questi
+due collegamenti in parallelo in modo efficiente.
 
-Supponiamo, invece, che il nodo D sia collegato allo stesso switch con due cavi collegati alle sue interfacce D<sub>0</sub> e D<sub>1</sub>. Supponiamo che sia in corso una trasmissione di dati da D<sub>0</sub> a C<sub>0</sub>. Allora questa trasmissione, per le caratteristiche di uno switch, non influenza la capacità del collegamento tra D<sub>1</sub> e C<sub>1</sub>; quindi potremmo usare questi due collegamenti in parallelo in modo efficiente.
+Supponiamo, invece, che il nodo D sia collegato allo stesso switch con due cavi collegati alle sue interfacce
+D<sub>0</sub> e D<sub>1</sub>. Supponiamo che sia in corso una trasmissione di dati da D<sub>0</sub> a
+C<sub>0</sub>. Allora questa trasmissione, per le caratteristiche di uno switch, non influenza la capacità
+del collegamento tra D<sub>1</sub> e C<sub>1</sub>; quindi potremmo usare questi due collegamenti in parallelo
+in modo efficiente.
 
-Si consideri inoltre che uno switch, pur realizzando distinti domini di collisione, forma un unico [dominio broadcast](https://en.wikipedia.org/wiki/Broadcast_domain); questo significa che il nodo C tramite la sua interfaccia C<sub>0</sub> con un messaggio in broadcast rileva la presenza del nodo D anche attraverso la sua interfaccia D<sub>1</sub>. E la stessa cosa vale per la coppia D<sub>0</sub> e C<sub>1</sub>. Però non ha senso considerare tutti questi 4 possibili archi: lo sfruttamento ottimale si ha con due archi, ad esempio D<sub>0</sub>-C<sub>0</sub> e D<sub>1</sub>-C<sub>1</sub>, che possono essere usati per due trasmissioni in parallelo che non si disturbano a vicenda.
+Si consideri inoltre che uno switch, pur realizzando distinti domini di collisione, forma un unico
+[dominio broadcast](https://en.wikipedia.org/wiki/Broadcast_domain); questo significa che il nodo C tramite
+la sua interfaccia C<sub>0</sub> con un messaggio in broadcast rileva la presenza del nodo D anche attraverso
+la sua interfaccia D<sub>1</sub>. E la stessa cosa vale per la coppia D<sub>0</sub> e C<sub>1</sub>. Però
+non ha senso considerare tutti questi 4 possibili archi: lo sfruttamento ottimale si ha con due archi, ad
+esempio D<sub>0</sub>-C<sub>0</sub> e D<sub>1</sub>-C<sub>1</sub>, che possono essere usati per due
+trasmissioni in parallelo che non si disturbano a vicenda.
 
-Per avvicinarci allo sfruttamento ottimale descritto sopra, implementiamo questa regola: il modulo consente la costituzione di un secondo arco tra i nodi A e B solo se le interfacce di rete di entrambi i nodi sono diverse da quelle su cui è realizzato il primo arco.
+Per avvicinarci allo sfruttamento ottimale descritto sopra, implementiamo questa regola: il modulo consente
+la costituzione di un secondo arco tra i nodi A e B solo se le interfacce di rete di entrambi i nodi sono
+diverse da quelle su cui è realizzato il primo arco.
 
-*   Nota 1: Si consideri la differenza tra uno switch e un hub. Ovviamente un nodo non è in grado di sapere se il segmento di rete a cui è collegato tramite una sua interfaccia è supportato da uno switch o da un semplice hub. Quando un nodo gestisce più di una interfaccia di rete si ipotizza sempre che siano collegate a diversi domini di collisione o per lo meno ad uno switch. Non avrebbe senso collegare due interfacce ethernet di un singolo nodo ad un unico hub, perché in nessun caso si potrebbero sfruttare in parallelo.
+*   Nota 1: Si consideri la differenza tra uno switch e un hub. Ovviamente un nodo non è in grado di sapere
+se il segmento di rete a cui è collegato tramite una sua interfaccia è supportato da uno switch o da un
+semplice hub. Quando un nodo gestisce più di una interfaccia di rete si ipotizza sempre che siano collegate
+a diversi domini di collisione o per lo meno ad uno switch. Non avrebbe senso collegare due interfacce
+ethernet di un singolo nodo ad un unico hub, perché in nessun caso si potrebbero sfruttare in parallelo.
 
 * * *
 
-Il costo di un arco in una direzione (da A verso B?) può essere diverso dal costo nella direzione inversa. Cioè ogni vertice effettua una misurazione del costo dell'arco indipendente da quella fatta dall'altro vertice. Questo non è utile quando il costo rappresenta il round-trip time, ma può esserlo se rappresenta la larghezza di banda in uscita.
+Il costo di un arco in una direzione (da A verso B?) può essere diverso dal costo nella direzione inversa.
+Cioè ogni vertice effettua una misurazione del costo dell'arco indipendente da quella fatta dall'altro
+vertice. Questo non è utile quando il costo rappresenta il round-trip time, ma può esserlo se rappresenta
+la larghezza di banda in uscita.
 
 * * *
 
@@ -96,49 +143,147 @@ Quando un nodo rimuove un arco tenta di comunicarlo al vertice collegato perché
 
 ## <a name="Identit.2BAOA_multiple_in_un_nodo"></a>Identità multiple in un nodo
 
-Introduciamo il concetto di _identità_. In un singolo nodo possono in dati momenti sussistere diverse _identità_. La ragione di essere di queste identità sarà discussa in dettaglio nella trattazione del modulo QSPN, quando si parla di nodi virtuali.
+Introduciamo il concetto di _identità_. In un singolo nodo possono in dati momenti sussistere diverse
+_identità_. La ragione di essere di queste identità sarà discussa in dettaglio nella trattazione del modulo
+QSPN, quando si parla di nodi virtuali.
 
-Ogni _identità_ di un nodo ha un suo identificativo. Questo identificativo è distinto dal NeigborhoodNodeID, il quale è un concetto interno al modulo Neighborhood. L'identificativo assegnato ad una _identità_ di un nodo lo chiamiamo semplicemente NodeID.
+Ogni _identità_ di un nodo ha un suo identificativo. Questo identificativo è distinto dal
+NeigborhoodNodeID, il quale è un concetto interno al modulo Neighborhood. L'identificativo assegnato
+ad una _identità_ di un nodo lo chiamiamo semplicemente NodeID.
 
-Il NodeID assegnato a ogni _identità_ è essenzialmente un intero di 32 bit scelto a caso, assumendo che sia univoco a livello dei domini di collisione in cui il nodo partecipa con le sue interfacce di rete. Questo dettaglio implementativo non è di pertinenza del modulo Neighborhood. Il modulo sa solo che il NodeID può essere usato come identificativo univoco che si riferisce ad una precisa _identità_ all'interno di un preciso nodo.
+Il NodeID assegnato a ogni _identità_ è essenzialmente un intero di 32 bit scelto a caso, assumendo
+che sia univoco a livello dei domini di collisione in cui il nodo partecipa con le sue interfacce di rete.
+Questo dettaglio implementativo non è di pertinenza del modulo Neighborhood. Il modulo sa solo che il
+NodeID può essere usato come identificativo univoco che si riferisce ad una precisa _identità_ all'interno
+di un preciso nodo.
 
-Ogni nodo ha sempre una e una sola _identità principale_. L'identità principale del nodo non è sempre la stessa: il nodo può in un certo momento creare una nuova identità e farla diventare la sua principale. L'identità principale (i concetti espressi in questa frase verranno chiariti in seguito nel documento) è quella che gestisce le interfacce di rete _reali_ del nodo nel _network namespace default_, ognuna con il suo indirizzo di scheda.
+Ogni nodo ha sempre una e una sola _identità principale_. L'identità principale del nodo non è sempre la
+stessa: il nodo può in un certo momento creare una nuova identità e farla diventare la sua principale.
+L'identità principale (i concetti espressi in questa frase verranno chiariti in seguito nel documento) è
+quella che gestisce le interfacce di rete _reali_ del nodo nel _network namespace default_, ognuna con il
+suo indirizzo di scheda.
 
-Il modulo Neighborhood non ha conoscenza diretta di quali siano le _identità_ che vivono nel suo nodo in un dato momento.
+Il modulo Neighborhood non ha conoscenza diretta di quali siano le _identità_ che vivono nel suo nodo in un
+dato momento.
 
-Abbiamo visto che la presenza di identità multiple in un nodo è supportata dal framework ZCD. Con questo intendiamo evidenziare che è possibile realizzare uno stub che possa essere usato da una precisa identità del nodo _a_, indichiamola con _a<sub>0</sub>_, per chiamare un metodo remoto su una precisa identità del nodo _b_, indichiamola con _b<sub>0</sub>_.
+Abbiamo visto che la presenza di identità multiple in un nodo è supportata dal framework ZCD. Con questo
+intendiamo evidenziare che è possibile realizzare uno stub che possa essere usato da una precisa identità
+del nodo _a_, indichiamola con _a<sub>0</sub>_, per chiamare un metodo remoto su una precisa identità del
+nodo _b_, indichiamola con _b<sub>0</sub>_.
 
-Abbiamo detto inoltre che fra i ruoli del modulo Neighborhood c'è quello di permettere agli altri moduli dell'applicazione la comunicazione con altri nodi. Ora aggiungiamo che un particolare modulo può essere interessato a questo tipo di identificazione precisa della identità all'interno di un nodo. Un altro modulo, invece, potrebbe essere agnostico rispetto a queste identità, e voler semplicemente chiamare un metodo remoto su un particolare nodo. Chiamiamo il primo tipo un _modulo consapevole di identità_ o _modulo di identità_ o _identity-aware_. Il secondo tipo è un _modulo di nodo_ o _whole-node_. Di norma in un modulo _di identità_ c'è una classe di cui viene creata una specifica istanza per ogni _identità_ che il nodo assume.
+Abbiamo detto inoltre che fra i ruoli del modulo Neighborhood c'è quello di permettere agli altri moduli
+dell'applicazione la comunicazione con altri nodi. Ora aggiungiamo che un particolare modulo può essere
+interessato a questo tipo di identificazione precisa della identità all'interno di un nodo. Un altro modulo,
+invece, potrebbe essere agnostico rispetto a queste identità, e voler semplicemente chiamare un metodo
+remoto su un particolare nodo. Chiamiamo il primo tipo un _modulo consapevole di identità_ o _modulo di
+identità_ o _identity-aware_. Il secondo tipo è un _modulo di nodo_ o _whole-node_. Di norma in un modulo
+_di identità_ c'è una classe di cui viene creata una specifica istanza per ogni _identità_ che il nodo assume.
 
-Il modulo Neighborhood, lato client, deve saper produrre uno stub per ogni esigenza. Inoltre, lato server, deve saper individuare un elenco (con zero, uno o più elementi) di root-dispatcher a partire dal discriminatore contenuto in un messaggio ricevuto (cioè dall'oggetto CallerInfo); questi dispatcher, se il modulo da chiamare è un _modulo di identità_, devono saper indirizzare ognuno una precisa istanza del modulo da chiamare. Ricordiamo che l'oggetto CallerInfo è fornito dalla libreria di livello intermedio del framework ZCD prodotta con "rpcdesign" e che contiene queste informazioni:
+Il modulo Neighborhood, lato client, deve saper produrre uno stub per ogni esigenza. Inoltre, lato server,
+deve saper individuare un elenco (con zero, uno o più elementi) di root-dispatcher a partire dal discriminatore
+contenuto in un messaggio ricevuto (cioè dall'oggetto CallerInfo); questi dispatcher, se il modulo da chiamare
+è un _modulo di identità_, devono saper indirizzare ognuno una precisa istanza del modulo da chiamare.
+Ricordiamo che l'oggetto CallerInfo è fornito dalla libreria di livello intermedio del framework ZCD prodotta
+con "rpcdesign" e che contiene queste informazioni:
 
 *   Un ISourceID.
 *   Un IUnicastID o un IBroadcastID.
-*   L'indirizzo IP che ha trasmesso il pacchetto. Il modulo Neighborhood lato client farà in modo che nei messaggi trasmessi ai diretti vicini (quindi sempre per i messaggi trasmessi in UDP), questo indirizzo identifichi univocamente una interfaccia di rete del nodo che trasmette. Il nodo che riceve riconosce questo indirizzo se ha già realizzato un arco con quella interfaccia.
-*   Nel caso di pacchetti TCP, l'indirizzo IP usato come destinazione. Il modulo Neighborhood lato client farà in modo che nei messaggi trasmessi ai diretti vicini, questo indirizzo identifichi univocamente una interfaccia di rete del nodo destinatario.
+*   L'indirizzo IP che ha trasmesso il pacchetto. Il modulo Neighborhood lato client farà in modo che nei
+    messaggi trasmessi ai diretti vicini (quindi sempre per i messaggi trasmessi in UDP), questo indirizzo
+    identifichi univocamente una interfaccia di rete del nodo che trasmette. Il nodo che riceve riconosce
+    questo indirizzo se ha già realizzato un arco con quella interfaccia.
+*   Nel caso di pacchetti TCP, l'indirizzo IP usato come destinazione. Il modulo Neighborhood lato client
+    farà in modo che nei messaggi trasmessi ai diretti vicini, questo indirizzo identifichi univocamente una
+    interfaccia di rete del nodo destinatario.
 *   Nel caso di pacchetti UDP, l'interfaccia di rete del nodo da cui è stato ricevuto il messaggio.
 
-Nei casi in cui il modulo che vuole comunicare è _di identità_, il NodeID che identifica una _identità_ di un nodo è una parte essenziale delle classi che si usano come ISourceID, IUnicastID e IBroadcastID nella produzione di stub per chiamare metodi remoti.
+Nei casi in cui il modulo che vuole comunicare è _di identità_, il NodeID che identifica una _identità_ di
+un nodo è una parte essenziale delle classi che si usano come ISourceID, IUnicastID e IBroadcastID nella
+produzione di stub per chiamare metodi remoti.
 
-Facciamo un esempio di un modulo _di identità_ (ad esempio QSPN) in cui una precisa identità del nodo _a_, indichiamola con _a<sub>0</sub>_, vuole chiamare un metodo remoto su una precisa identità del nodo diretto vicino _b_, indichiamola con _b<sub>0</sub>_, passando attraverso l'arco _x_. Il nodo _a_ chiama un metodo di Neighborhood per produrre uno stub di tipo _identity_aware_unicast_. In questo metodo il nodo passa un INeighborhoodArc che identifica l'arco _x_ (questo è l'oggetto fornito dal modulo Neighborhood al suo esterno per rappresentare uno specifico arco formato con un diretto vicino). In questo oggetto è identificata l'interfaccia di rete di _a_ e il MAC address dell'interfaccia di rete di _b_. Inoltre in questo metodo il nodo passa il NodeID di _a<sub>0</sub>_ e questo sarà usato dal modulo Neighborhood per produrre un IdentityAwareSourceID. Infine in questo metodo il nodo passa il NodeID di _b<sub>0</sub>_ e questo sarà usato dal modulo Neighborhood per produrre un IdentityAwareUnicastID. Lo stub prodotto in questo modo trasmetterà su una sola interfaccia di rete, univocamente individuata dal INeighborhoodArc passato al metodo. Per il lato server vedremo sotto come il nodo _b_ aveva istruito il suo modulo Neighborhood perché potesse gestire questo tipo di IUnicastID.
+Facciamo un esempio di un modulo _di identità_ (ad esempio QSPN) in cui una precisa identità del nodo _a_,
+indichiamola con _a<sub>0</sub>_, vuole chiamare un metodo remoto su una precisa identità del nodo diretto
+vicino _b_, indichiamola con _b<sub>0</sub>_, passando attraverso l'arco _x_. Il nodo _a_ chiama un metodo
+di Neighborhood per produrre uno stub di tipo _identity_aware_unicast_. In questo metodo il nodo passa un
+INeighborhoodArc che identifica l'arco _x_ (questo è l'oggetto fornito dal modulo Neighborhood al suo
+esterno per rappresentare uno specifico arco formato con un diretto vicino). In questo oggetto è identificata
+l'interfaccia di rete di _a_ e il MAC address dell'interfaccia di rete di _b_. Inoltre in questo metodo il nodo
+passa il NodeID di _a<sub>0</sub>_ e questo sarà usato dal modulo Neighborhood per produrre un
+IdentityAwareSourceID. Infine in questo metodo il nodo passa il NodeID di _b<sub>0</sub>_ e questo sarà usato
+dal modulo Neighborhood per produrre un IdentityAwareUnicastID. Lo stub prodotto in questo modo trasmetterà
+su una sola interfaccia di rete, univocamente individuata dal INeighborhoodArc passato al metodo. Per il lato
+server vedremo sotto come il nodo _b_ aveva istruito il suo modulo Neighborhood perché potesse gestire questo
+tipo di IUnicastID.
 
-Nelle trasmissioni _unicast_ è sempre individuato un solo arco tra _a_ e _b_. Per le trasmissioni in TCP questo è scontato, nel senso che il nodo _b_ riceve il messaggio una sola volta attraverso l'interfaccia di rete specifica di quell'arco. E le trasmissioni unicast fatte dai moduli _di identità_ sono sempre in TCP, come vedremo in seguito.
+Nelle trasmissioni _unicast_ è sempre individuato un solo arco tra _a_ e _b_. Per le trasmissioni in TCP questo
+è scontato, nel senso che il nodo _b_ riceve il messaggio una sola volta attraverso l'interfaccia di rete
+specifica di quell'arco. E le trasmissioni unicast fatte dai moduli _di identità_ sono sempre in TCP, come
+vedremo in seguito.
 
-In particolare, nelle trasmissioni _identity_aware_unicast_ abbiamo aggiunto come informazioni le identità _a<sub>0</sub>_ e _b<sub>0</sub>_; grazie a queste il nodo ricevente _b_ (non il modulo Neighborhood, bensì il suo utilizzatore) è in grado di identificare la specifica istanza del _modulo di identità_ da coinvolgere e anche di sapere (grazie a delle associazioni che vedremo meglio sotto) se esiste quello specifico _arco-identità_ così individuato.
+In particolare, nelle trasmissioni _identity_aware_unicast_ abbiamo aggiunto come informazioni le identità
+_a<sub>0</sub>_ e _b<sub>0</sub>_; grazie a queste il nodo ricevente _b_ (non il modulo Neighborhood, bensì
+il suo utilizzatore) è in grado di identificare la specifica istanza del _modulo di identità_ da coinvolgere
+e anche di sapere (grazie a delle associazioni che vedremo meglio sotto) se esiste quello specifico
+_arco-identità_ così individuato.
 
-Facciamo un altro esempio di un modulo _di identità_ in cui una precisa identità del nodo _a_, indichiamola con _a<sub>0</sub>_, vuole chiamare un metodo remoto su un set di precise identità dei nodi diretti vicini, diciamo _b<sub>0</sub>_, _b<sub>1</sub>_, _c<sub>0</sub>_ e _d<sub>0</sub>_. Il nodo _a_ chiama un metodo di Neighborhood per produrre uno stub di tipo _identity_aware_broadcast_. In questo metodo il nodo passa il NodeID di _a<sub>0</sub>_ e questo sarà usato dal modulo Neighborhood per produrre un IdentityAwareSourceID. Inoltre in questo metodo il nodo passa i vari NodeID di _b<sub>0</sub>_, _b<sub>1</sub>_, _c<sub>0</sub>_ e _d<sub>0</sub>_ e questi saranno usati dal modulo Neighborhood per produrre un IdentityAwareBroadcastID. Lo stub prodotto in questo modo trasmetterà su tutte le interfacce di rete gestite dal nodo _a_. Per il lato server vedremo sotto come i nodi, ad esempio _b_, _c_, _d_ ed anche _e_, avevano istruito ognuno il suo modulo Neighborhood perché potesse gestire questo tipo di IBroadcastID.
+Facciamo un altro esempio di un modulo _di identità_ in cui una precisa identità del nodo _a_, indichiamola
+con _a<sub>0</sub>_, vuole chiamare un metodo remoto su un set di precise identità dei nodi diretti vicini,
+diciamo _b<sub>0</sub>_, _b<sub>1</sub>_, _c<sub>0</sub>_ e _d<sub>0</sub>_. Il nodo _a_ chiama un metodo di
+Neighborhood per produrre uno stub di tipo _identity_aware_broadcast_. In questo metodo il nodo passa il
+NodeID di _a<sub>0</sub>_ e questo sarà usato dal modulo Neighborhood per produrre un IdentityAwareSourceID.
+Inoltre in questo metodo il nodo passa i vari NodeID di _b<sub>0</sub>_, _b<sub>1</sub>_, _c<sub>0</sub>_ e
+_d<sub>0</sub>_ e questi saranno usati dal modulo Neighborhood per produrre un IdentityAwareBroadcastID. Lo
+stub prodotto in questo modo trasmetterà su tutte le interfacce di rete gestite dal nodo _a_. Per il lato
+server vedremo sotto come i nodi, ad esempio _b_, _c_, _d_ ed anche _e_, avevano istruito ognuno il suo modulo
+Neighborhood perché potesse gestire questo tipo di IBroadcastID.
 
-Nelle trasmissioni _broadcast_ non sono individuati specifici archi tra _a_ e gli altri nodi. Infatti il messaggio è trasmesso su tutte le interfacce di _a_ e contiene come IBroadcastID un oggetto che non individua gli specifici MAC address dei destinatari. Guardiamo cosa succede alla ricezione da parte di uno dei nodi, diciamo _b_. Il nodo _b_ quando riceve il messaggio trasmesso dalla interfaccia _eth0(a)_ del nodo _a_ leggendolo dalla sua interfaccia _eth0(b)_, se esiste l'arco _eth0(a)-eth0(b)_, non può fare altro che esaminarlo. In particolare, nelle trasmissioni _identity_aware_broadcast_ abbiamo aggiunto come informazioni le identità _a<sub>0</sub>_ e _b<sub>0</sub>_ e _b<sub>1</sub>_. Il nodo _b_ se l'arco _eth0(a)-eth0(b)_ è associato a un _arco-identità_ _a<sub>0</sub>-b<sub>0</sub>_ deve processarlo su questo _arco-identità_. Allo stesso modo se l'arco _eth0(a)-eth0(b)_ è associato anche su un _arco-identità_ _a<sub>0</sub>-b<sub>1</sub>_ deve processarlo anche su questo _arco-identità_. Se i nodi _a_ e _b_ hanno più di un arco che li collega, questa cosa può ripetersi per diverse volte a seguito di un solo messaggio broadcast, ad esempio anche con _wlan0(a)_ e _wlan0(b)_.
+Nelle trasmissioni _broadcast_ non sono individuati specifici archi tra _a_ e gli altri nodi. Infatti il
+messaggio è trasmesso su tutte le interfacce di _a_ e contiene come IBroadcastID un oggetto che non individua
+gli specifici MAC address dei destinatari. Guardiamo cosa succede alla ricezione da parte di uno dei nodi,
+diciamo _b_. Il nodo _b_ quando riceve il messaggio trasmesso dalla interfaccia _eth0(a)_ del nodo _a_
+leggendolo dalla sua interfaccia _eth0(b)_, se esiste l'arco _eth0(a)-eth0(b)_, non può fare altro che
+esaminarlo. In particolare, nelle trasmissioni _identity_aware_broadcast_ abbiamo aggiunto come informazioni
+le identità _a<sub>0</sub>_ e _b<sub>0</sub>_ e _b<sub>1</sub>_. Il nodo _b_ se l'arco _eth0(a)-eth0(b)_ è
+associato a un _arco-identità_ _a<sub>0</sub>-b<sub>0</sub>_ deve processarlo su questo _arco-identità_. Allo
+stesso modo se l'arco _eth0(a)-eth0(b)_ è associato anche su un _arco-identità_ _a<sub>0</sub>-b<sub>1</sub>_
+deve processarlo anche su questo _arco-identità_. Se i nodi _a_ e _b_ hanno più di un arco che li collega,
+questa cosa può ripetersi per diverse volte a seguito di un solo messaggio broadcast, ad esempio anche
+con _wlan0(a)_ e _wlan0(b)_.
 
-Nei casi in cui il modulo che vuole comunicare è _di nodo_, il NeigborhoodNodeID costituisce la parte essenziale delle classi che si usano come ISourceID, IUnicastID e IBroadcastID nella produzione di stub per chiamare metodi remoti.
+Nei casi in cui il modulo che vuole comunicare è _di nodo_, il NeigborhoodNodeID costituisce la parte
+essenziale delle classi che si usano come ISourceID, IUnicastID e IBroadcastID nella produzione di stub
+per chiamare metodi remoti.
 
-Facciamo un esempio di un modulo _di nodo_ in cui un nodo _a_ vuole chiamare un metodo remoto su un nodo diretto vicino _b_, passando attraverso l'arco _x_. Il nodo _a_ chiama un metodo di Neighborhood per produrre uno stub di tipo _whole_node_unicast_. In questo metodo il nodo passa un INeighborhoodArc che identifica l'arco _x_ in cui è identificata l'interfaccia di rete di _a_ e il MAC address dell'interfaccia di rete di _b_. Il modulo Neighborhood usa il suo NeigborhoodNodeID per produrre un WholeNodeSourceID. Inoltre dal INeighborhoodArc _x_ si può reperire il NeighborhoodNodeID di _b_; questo sarà usato dal modulo Neighborhood insieme al MAC address dell'interfaccia di rete di _b_ per produrre un WholeNodeUnicastID. Lo stub prodotto in questo modo trasmetterà su una sola interfaccia di rete, univocamente individuata dal INeighborhoodArc passato al metodo. Per il lato server vedremo sotto come il nodo _b_ aveva istruito il suo modulo Neighborhood perché potesse gestire questo tipo di IUnicastID.
+Facciamo un esempio di un modulo _di nodo_ in cui un nodo _a_ vuole chiamare un metodo remoto su un nodo
+diretto vicino _b_, passando attraverso l'arco _x_. Il nodo _a_ chiama un metodo di Neighborhood per produrre
+uno stub di tipo _whole_node_unicast_. In questo metodo il nodo passa un INeighborhoodArc che identifica
+l'arco _x_ in cui è identificata l'interfaccia di rete di _a_ e il MAC address dell'interfaccia di rete di _b_.
+Il modulo Neighborhood usa il suo NeigborhoodNodeID per produrre un WholeNodeSourceID. Inoltre dal
+INeighborhoodArc _x_ si può reperire il NeighborhoodNodeID di _b_; questo sarà usato dal modulo Neighborhood
+insieme al MAC address dell'interfaccia di rete di _b_ per produrre un WholeNodeUnicastID. Lo stub prodotto
+in questo modo trasmetterà su una sola interfaccia di rete, univocamente individuata dal INeighborhoodArc
+passato al metodo. Per il lato server vedremo sotto come il nodo _b_ aveva istruito il suo modulo Neighborhood
+perché potesse gestire questo tipo di IUnicastID.
 
-Come detto prima, nelle trasmissioni _unicast_ è sempre individuato un solo arco tra _a_ e _b_. Per le trasmissioni in UDP questo non è scontato. Infatti il messaggio è trasmesso solo su una interfaccia di _a_ ma potrebbe essere rilevato da diverse interfacce di _b_. Per questo dobbiamo usare come IUnicastID un oggetto che individua uno specifico MAC address di _b_. Quindi il nodo _b_ esamina il messaggio solo quando lo legge da quella particolare interfaccia e non dalle altre. Le trasmissioni unicast fatte dai moduli _di nodo_ possono essere in TCP o in UDP, come vedremo in seguito. In UDP vengono in effetti fatte solo dallo stesso modulo Neighborhood in due situazioni: quando non ha ancora realizzato l'arco o quando lo ha appena rimosso.
+Come detto prima, nelle trasmissioni _unicast_ è sempre individuato un solo arco tra _a_ e _b_. Per le
+trasmissioni in UDP questo non è scontato. Infatti il messaggio è trasmesso solo su una interfaccia di
+_a_ ma potrebbe essere rilevato da diverse interfacce di _b_. Per questo dobbiamo usare come IUnicastID un
+oggetto che individua uno specifico MAC address di _b_. Quindi il nodo _b_ esamina il messaggio solo quando
+lo legge da quella particolare interfaccia e non dalle altre. Le trasmissioni unicast fatte dai moduli
+_di nodo_ possono essere in TCP o in UDP, come vedremo in seguito. In UDP vengono in effetti fatte solo dallo
+stesso modulo Neighborhood in due situazioni: quando non ha ancora realizzato l'arco o quando lo ha appena
+rimosso.
 
 In tutti i casi, quindi, il nodo _b_ esamina il messaggio solo una volta.
 
-Facciamo un altro esempio di un modulo _di nodo_ in cui un nodo _a_ vuole chiamare un metodo remoto su un set di nodi diretti vicini, diciamo _b_, _c_ e _d_. Il nodo _a_ chiama un metodo di Neighborhood per produrre uno stub di tipo _whole_node_broadcast_. Il modulo Neighborhood usa il suo NeigborhoodNodeID per produrre un WholeNodeSourceID. Inoltre in questo metodo il nodo passa i vari INeighborhoodArc di _b_, _c_ e _d_; i relativi NeighborhoodNodeID (senza guardare i MAC address) saranno usati dal modulo Neighborhood per produrre un WholeNodeBroadcastID. Lo stub prodotto in questo modo trasmetterà su tutte le interfacce di rete gestite dal nodo _a_. Per il lato server vedremo sotto come i nodi, ad esempio _b_, _c_, _d_ ed anche _e_, avevano istruito ognuno il suo modulo Neighborhood perché potesse gestire questo tipo di IBroadcastID.
+Facciamo un altro esempio di un modulo _di nodo_ in cui un nodo _a_ vuole chiamare un metodo remoto su un
+set di nodi diretti vicini, diciamo _b_, _c_ e _d_. Il nodo _a_ chiama un metodo di Neighborhood per produrre
+uno stub di tipo _whole_node_broadcast_. Il modulo Neighborhood usa il suo NeigborhoodNodeID per produrre un
+WholeNodeSourceID. Inoltre in questo metodo il nodo passa i vari INeighborhoodArc di _b_, _c_ e _d_; i relativi
+NeighborhoodNodeID (senza guardare i MAC address) saranno usati dal modulo Neighborhood per produrre un
+WholeNodeBroadcastID. Lo stub prodotto in questo modo trasmetterà su tutte le interfacce di rete gestite dal
+nodo _a_. Per il lato server vedremo sotto come i nodi, ad esempio _b_, _c_, _d_ ed anche _e_, avevano istruito
+ognuno il suo modulo Neighborhood perché potesse gestire questo tipo di IBroadcastID.
 
 Come detto prima, nelle trasmissioni _broadcast_ non sono individuati specifici archi tra _a_ e gli altri nodi. Quindi ogni nodo che riceve il messaggio potrebbe esaminarlo diverse volte. Diciamo quindi che, soprattutto per i _moduli di nodo_, le trasmissioni broadcast verso un set di nodi avvengono sempre su tutti gli archi esistenti.
 
