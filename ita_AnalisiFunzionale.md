@@ -437,7 +437,7 @@ di dati che chiamiamo _MigrationData migration_data_:
 
     *   _devices_ - Il nodo prepara una mappa vuota di oggetti _MigrationDeviceData_ associati ad una interfaccia di rete reale.
 
-    *   Cioè: <tt>HashMap<string,MigrationDeviceData> devices</tt>.
+    *   Cioè: `HashMap<string,MigrationDeviceData> devices`.
 
     *   Per ogni interfaccia di rete reale _r_:
 
