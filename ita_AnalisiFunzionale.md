@@ -132,7 +132,7 @@ Come detto prima, nelle trasmissioni _broadcast_ non sono individuati specifici 
 
 Ovviamente anche lo stesso modulo Neighborhood, il quale è di per se un modulo _di nodo_, può usare in completa autonomia le modalità sopra esposte per effettuare chiamate Unicast e Broadcast.
 
-*   **: serve questo?** Alcuni moduli (ad esempio PeerServices) prevedono la possibilità di chiamare un metodo remoto su un nodo che non è un diretto vicino ma si può raggiungere con un TcpClient ad un certo indirizzo IP. In questi casi il destinatario del messaggio è sempre uno solo. Anche in questi casi un modulo potrebbe essere consapevole della presenza di più _identità_ in un nodo e voler individuare una particolare identità sulla quale chiamare il metodo remoto. In questi casi il nodo chiamante deve essere a conoscenza non solo dell'indirizzo IP a cui raggiungere il nodo, ma anche del NodeID della identità su cui operare.
+ * **TODO: serve questo?** Alcuni moduli (ad esempio PeerServices) prevedono la possibilità di chiamare un metodo remoto su un nodo che non è un diretto vicino ma si può raggiungere con un TcpClient ad un certo indirizzo IP. In questi casi il destinatario del messaggio è sempre uno solo. Anche in questi casi un modulo potrebbe essere consapevole della presenza di più _identità_ in un nodo e voler individuare una particolare identità sulla quale chiamare il metodo remoto. In questi casi il nodo chiamante deve essere a conoscenza non solo dell'indirizzo IP a cui raggiungere il nodo, ma anche del NodeID della identità su cui operare.
 
 Esaminiamo cosa avviene lato server. Una descrizione passo passo è presente in questo [documento](/Netsukuku/ita/docs/ModuloNeighborhood/ChiamateLatoServer).
 
