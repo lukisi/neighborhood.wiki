@@ -26,7 +26,7 @@ Come diretta conseguenza del ruolo di realizzazione e mantenimento degli archi, 
 *   Lato client. Il modulo fornisce metodi per produrre gli stub che gli altri moduli dell'applicazione usano per comunicare con i nodi (diretti vicini o con indirizzo IP).
 *   Lato server. Il modulo viene interrogato quando si ascolta una richiesta per sapere se passarla a uno (o piu d'uno) skeleton nel nodo corrente, il quale potrà richiamare metodi anche di altri moduli.
 
-## Operazioni di base
+## <a name="Operazioni_di_base"></a>Operazioni di base
 
 Il modulo fa uso delle [tasklet](/Netsukuku/ita/docs/Librerie/TaskletSystem), un sistema di multithreading cooperativo. Attraverso di esso esegue il monitoraggio delle schede di rete lasciando libero il chiamante di svolgere altri task.
 
@@ -56,7 +56,7 @@ Quando il modulo crea un nuovo arco, esso imposta le rotte nelle tabelle del ker
 
 Nel tempo, il modulo gestisce la costituzione di nuovi archi, la rimozione di archi, i cambiamenti del costo degli archi.
 
-## Caratteristiche degli archi
+## <a name="Caratteristiche_degli_archi"></a>Caratteristiche degli archi
 
 Quando si crea un arco esso esiste per entrambi i nodi.
 
@@ -82,7 +82,7 @@ Il costo di un arco in una direzione (da A verso B?) può essere diverso dal cos
 
 Quando un nodo rimuove un arco tenta di comunicarlo al vertice collegato perché faccia altrettanto.
 
-## Identità multiple in un nodo
+## <a name="Identit.2BAOA_multiple_in_un_nodo"></a>Identità multiple in un nodo
 
 Introduciamo il concetto di _identità_. In un singolo nodo possono in dati momenti sussistere diverse _identità_. La ragione di essere di queste identità sarà discussa in dettaglio nella trattazione del modulo QSPN, quando si parla di nodi virtuali.
 
@@ -169,7 +169,7 @@ Grazie al framework ZCD, quando un metodo remoto viene invocato, l'implementazio
 
 *   Se non è possibile associare questi dati ad un arco, il modulo Neighborhood restituisce null. In teoria questo caso si può verificare solo se un _arco-nodo_ prima valido (altrimenti il metodo remoto non doveva essere affatto invocato) è stato rimosso pochi istanti prima. In questo caso l'esecuzione del metodo andrebbe "probabilmente" interrotta, ma questo è di pertinenza del codice che implementa il metodo remoto.
 
-### Costituzione della prima identità - Associazioni mantenute dal nodo
+### <a name="Costituzione_della_prima_identit.2BAOA_-_Associazioni_mantenute_dal_nodo"></a>Costituzione della prima identità - Associazioni mantenute dal nodo
 
 Con il termine nodo indichiamo l'utilizzatore del modulo Neighborhood.
 
@@ -205,7 +205,7 @@ Riassumendo, _f(a<small><sub>0</sub></small>-i)_ è un set di oggetti che chiami
 
 *   _w.peer_linklocal_ - L' _indirizzo di scheda_ dell'interfaccia gestita da _b<small><sub>j</sub></small>_. Se _b<small><sub>j</sub></small>_ è la _identità principale_ del nodo _b_ allora questo _indirizzo di scheda_ risulta essere lo stesso che si può reperire dall'oggetto arco _i_.
 
-### Creazione di una nuova identità
+### <a name="Creazione_di_una_nuova_identit.2BAOA-"></a>Creazione di una nuova identità
 
 Abbiamo detto che la creazione di una nuova _identità_ di un nodo non è una scelta del modulo, ma del suo utilizzatore. Vediamo come questo avviene.
 
@@ -426,7 +426,7 @@ Esaminiamo il caso in cui un nodo vicino _b_ crea una nuova identità _b<small><
 
 Tutte queste operazioni non coinvolgono direttamente il modulo Neighborhood. Esso resta comunque in grado, ricevendo dall'utilizzatore i NodeID aggiornati, di produrre uno stub per moduli _di identità_ per comunicare da una sua identità alla nuova identità del vicino _b_. Resta anche in grado, dato un messaggio ricevuto che è per moduli _di identità_, di identificare, per mezzo delle callback ricevute all'inizio, se è per una sua identità da parte della nuova identità del vicino _b_.
 
-### Rimozione di un arco-identità
+### <a name="Rimozione_di_un_arco-identit.2BAOA-"></a>Rimozione di un arco-identità
 
 In un certo momento, l'utilizzatore del modulo decide che una certa _identità_ del nodo corrente _a<small><sub>k</sub></small>_ non deve avere più archi verso una certa _identità_ di un suo vicino _b<small><sub>j</sub></small>_; quindi per ogni arco che il modulo Neighborhood aveva creato tra _a_ e _b_, l'utilizzatore del modulo fa alcune operazioni per rimuovere gli _archi-identità_ _a<small><sub>k</sub></small>_-_b<small><sub>j</sub></small>_.
 
@@ -444,7 +444,7 @@ In precedenza l'utilizzatore del modulo si era dovuto occupare di rimuovere (o c
 
 Tutte queste operazioni non coinvolgono direttamente il modulo Neighborhood.
 
-## Requisiti
+## <a name="Requisiti"></a>Requisiti
 
 *   Implementazione del sistema di tasklet.
 *   Delegati per la gestione delle chiamate ricevute:
@@ -460,7 +460,7 @@ Tutte queste operazioni non coinvolgono direttamente il modulo Neighborhood.
 *   Factory per creare uno "stub" per invocare metodi remoti nei nodi vicini.
 *   Manager di indirizzi e rotte.
 
-## Deliverables
+## <a name="Deliverables"></a>Deliverables
 
 *   Emette un segnale per:
     *   Avvenuta assegnazione dell' _indirizzo di scheda_ ad una interfaccia di rete gestita.
@@ -498,7 +498,7 @@ Tutte queste operazioni non coinvolgono direttamente il modulo Neighborhood.
 
     *   _remove_my_arc_ - Forzare la rimozione di un arco.
 
-## Classi e interfacce
+## <a name="Classi_e_interfacce"></a>Classi e interfacce
 
 L'implementazione del sistema di tasklet è passata al modulo dal suo utilizzatore. Si tratta di una istanza dell'interfaccia ITasklet che è descritta nel relativo [documento](/Netsukuku/ita/docs/Librerie/TaskletSystem#Interfacce).
 
