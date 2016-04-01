@@ -285,56 +285,91 @@ WholeNodeBroadcastID. Lo stub prodotto in questo modo trasmetterà su tutte le i
 nodo _a_. Per il lato server vedremo sotto come i nodi, ad esempio _b_, _c_, _d_ ed anche _e_, avevano istruito
 ognuno il suo modulo Neighborhood perché potesse gestire questo tipo di IBroadcastID.
 
-Come detto prima, nelle trasmissioni _broadcast_ non sono individuati specifici archi tra _a_ e gli altri nodi. Quindi ogni nodo che riceve il messaggio potrebbe esaminarlo diverse volte. Diciamo quindi che, soprattutto per i _moduli di nodo_, le trasmissioni broadcast verso un set di nodi avvengono sempre su tutti gli archi esistenti.
+Come detto prima, nelle trasmissioni _broadcast_ non sono individuati specifici archi tra _a_ e gli altri
+nodi. Quindi ogni nodo che riceve il messaggio potrebbe esaminarlo diverse volte. Diciamo quindi che,
+soprattutto per i _moduli di nodo_, le trasmissioni broadcast verso un set di nodi avvengono sempre su tutti
+gli archi esistenti.
 
-Ovviamente anche lo stesso modulo Neighborhood, il quale è di per se un modulo _di nodo_, può usare in completa autonomia le modalità sopra esposte per effettuare chiamate Unicast e Broadcast.
+Ovviamente anche lo stesso modulo Neighborhood, il quale è di per se un modulo _di nodo_, può usare in
+completa autonomia le modalità sopra esposte per effettuare chiamate Unicast e Broadcast.
 
-*   **: serve questo?** Alcuni moduli (ad esempio PeerServices) prevedono la possibilità di chiamare un metodo remoto su un nodo che non è un diretto vicino ma si può raggiungere con un TcpClient ad un certo indirizzo IP. In questi casi il destinatario del messaggio è sempre uno solo. Anche in questi casi un modulo potrebbe essere consapevole della presenza di più _identità_ in un nodo e voler individuare una particolare identità sulla quale chiamare il metodo remoto. In questi casi il nodo chiamante deve essere a conoscenza non solo dell'indirizzo IP a cui raggiungere il nodo, ma anche del NodeID della identità su cui operare.
+*   **: serve questo?** Alcuni moduli (ad esempio PeerServices) prevedono la possibilità di chiamare un
+metodo remoto su un nodo che non è un diretto vicino ma si può raggiungere con un TcpClient ad un certo
+indirizzo IP. In questi casi il destinatario del messaggio è sempre uno solo. Anche in questi casi un
+modulo potrebbe essere consapevole della presenza di più _identità_ in un nodo e voler individuare una
+particolare identità sulla quale chiamare il metodo remoto. In questi casi il nodo chiamante deve essere
+a conoscenza non solo dell'indirizzo IP a cui raggiungere il nodo, ma anche del NodeID della identità su
+cui operare.
 
-Esaminiamo cosa avviene lato server. Una descrizione passo passo è presente in questo [documento](/Netsukuku/ita/docs/ModuloNeighborhood/ChiamateLatoServer).
+Esaminiamo cosa avviene lato server. Una descrizione passo passo è presente in questo
+[documento](/Netsukuku/ita/docs/ModuloNeighborhood/ChiamateLatoServer).
 
-Abbiamo anticipato che, per gestire le comunicazioni lato server, all'inizio della sua attività il modulo Neighborhood deve essere istruito su come gestire le chiamate che riceve. L'utilizzatore del modulo dovrà dire al Neighborhood:
+Abbiamo anticipato che, per gestire le comunicazioni lato server, all'inizio della sua attività il modulo
+Neighborhood deve essere istruito su come gestire le chiamate che riceve. L'utilizzatore del modulo dovrà
+dire al Neighborhood:
 
 *   se ricevi un IUnicastID di tipo IdentityAwareUnicastID:
     *   usa questa callback
         *   IAddressManagerSkeleton? _get_identity_skeleton(NodeID source_id, NodeID unicast_id, string peer_address)_
 
-    *   la quale restituirà <null> oppure un root-dispatcher che potrà accedere solo i moduli _di identità_, e in particolare la istanza indicata nell'IdentityAwareUnicastID. Si noti che in questo caso non abbiamo previsto il parametro _dev_; infatti una chiamata unicast ad un modulo _di identità_ è sempre fatta in protocollo TCP; solo il modulo Neighborhood fa in alcuni casi chiamate unicast in UDP al suo omologo, ma il modulo Neighborhood è un modulo _di nodo_.
+        la quale restituirà <​null> oppure un root-dispatcher che potrà accedere solo i moduli _di identità_, e
+        in particolare la istanza indicata nell'IdentityAwareUnicastID. Si noti che in questo caso non abbiamo
+        previsto il parametro _dev_; infatti una chiamata unicast ad un modulo _di identità_ è sempre fatta in
+        protocollo TCP; solo il modulo Neighborhood fa in alcuni casi chiamate unicast in UDP al suo omologo, ma
+        il modulo Neighborhood è un modulo _di nodo_.
 
 *   se ricevi un IBroadcastID di tipo IdentityAwareBroadcastID:
     *   usa questa callback
         *   Gee.List<IAddressManagerSkeleton> _get_identity_skeleton_set(NodeID source_id, Gee.List<NodeID> broadcast_set, string peer_address, string dev)_
 
-    *   la quale restituirà una lista (che può essere vuota) di root-dispatcher ognuno dei quali potrà accedere solo i moduli _di identità_, e in particolare una precisa istanza. Nell'insieme questi dispatcher copriranno tutte le _identità_ che sono presenti nel IdentityAwareBroadcastID e vivono in questo nodo.
+        la quale restituirà una lista (che può essere vuota) di root-dispatcher ognuno dei quali potrà accedere
+        solo i moduli _di identità_, e in particolare una precisa istanza. Nell'insieme questi dispatcher
+        copriranno tutte le _identità_ che sono presenti nel IdentityAwareBroadcastID e vivono in questo nodo.
 
 *   se ricevi un IUnicastID di tipo WholeNodeUnicastID e ti riconosci come destinatario:
     *   usa questa istanza
         *   IAddressManagerSkeleton _node_skeleton_
 
-    *   la quale è un root-dispatcher che potrà accedere solo i moduli _di nodo_.
+        la quale è un root-dispatcher che potrà accedere solo i moduli _di nodo_.
 
 *   se ricevi un IBroadcastID di tipo WholeNodeBroadcastID e ti riconosci fra i destinatari:
     *   usa ancora l'istanza _node_skeleton_.
 
-Il modulo viene subito inizializzato con le callback da chiamare per gestire le chiamate _IdentityAware_ e lo skeleton da usare per le chiamate _WholeNode_. Di modo che è pronto a gestire le chiamate che il nodo potrà ricevere.
+Il modulo viene subito inizializzato con le callback da chiamare per gestire le chiamate _IdentityAware_ e lo
+skeleton da usare per le chiamate _WholeNode_. Di modo che è pronto a gestire le chiamate che il nodo potrà ricevere.
 
-Grazie al framework ZCD, quando un metodo remoto viene invocato, l'implementazione del metodo riceve un oggetto chiamato _CallerInfo_. Con tale oggetto esso può identificare attraverso quale _arco-nodo_ o _arco-identità_ tale messaggio è pervenuto. Per realizzare questa associazione il modulo Neighborhood deve fornire essenzialmente due metodi:
+Grazie al framework ZCD, quando un metodo remoto viene invocato, l'implementazione del metodo riceve un oggetto
+chiamato _CallerInfo_. Con tale oggetto esso può identificare attraverso quale _arco-nodo_ o _arco-identità_ tale
+messaggio è pervenuto. Per realizzare questa associazione il modulo Neighborhood deve fornire essenzialmente due metodi:
 
-*   _NodeID get_identity(ISourceID source_id)_ - Solo per i messaggi destinati a moduli _di identità_, dato l'identificativo del mittente di un messaggio ricevuto restituisce il NodeID dell' _identità_ del mittente. Tale dato è contenuto nella classe IdentityAwareSourceID, che è interna al modulo Neighborhood.
+*   _NodeID get_identity(ISourceID source_id)_ - Solo per i messaggi destinati a moduli _di identità_, dato
+    l'identificativo del mittente di un messaggio ricevuto restituisce il NodeID dell' _identità_ del mittente.
+    Tale dato è contenuto nella classe IdentityAwareSourceID, che è interna al modulo Neighborhood.
 
-*   _INeighborhoodArc get_node_arc(ISourceID source_id, string dev)_ - Solo per i messaggi destinati a moduli _di nodo_, dato l'identificativo del mittente di un messaggio ricevuto e il nome dell'interfaccia di rete su cui il messaggio è stato ricevuto, restituisce l'istanza di arco (INeighborhoodArc). Nella classe WholeNodeSourceID, che è interna al modulo Neighborhood, è contenuto il NeighborhoodNodeID.
+*   _INeighborhoodArc get_node_arc(ISourceID source_id, string dev)_ - Solo per i messaggi destinati a moduli
+    _di nodo_, dato l'identificativo del mittente di un messaggio ricevuto e il nome dell'interfaccia di rete
+    su cui il messaggio è stato ricevuto, restituisce l'istanza di arco (INeighborhoodArc). Nella classe
+    WholeNodeSourceID, che è interna al modulo Neighborhood, è contenuto il NeighborhoodNodeID.
 
-*   Se non è possibile associare questi dati ad un arco, il modulo Neighborhood restituisce null. In teoria questo caso si può verificare solo se un _arco-nodo_ prima valido (altrimenti il metodo remoto non doveva essere affatto invocato) è stato rimosso pochi istanti prima. In questo caso l'esecuzione del metodo andrebbe "probabilmente" interrotta, ma questo è di pertinenza del codice che implementa il metodo remoto.
+    Se non è possibile associare questi dati ad un arco, il modulo Neighborhood restituisce null. In teoria
+    questo caso si può verificare solo se un _arco-nodo_ prima valido (altrimenti il metodo remoto non doveva
+    essere affatto invocato) è stato rimosso pochi istanti prima. In questo caso l'esecuzione del metodo
+    andrebbe "probabilmente" interrotta, ma questo è di pertinenza del codice che implementa il metodo remoto.
 
 ### <a name="Costituzione_della_prima_identit.2BAOA_-_Associazioni_mantenute_dal_nodo"></a>Costituzione della prima identità - Associazioni mantenute dal nodo
 
 Con il termine nodo indichiamo l'utilizzatore del modulo Neighborhood.
 
-Quando il nodo _a_ inizia l'attività, assume una _identità_ che è la sua _identità principale_. Chiamiamola _a<sub>0</sub>_. Di fatto questo significa che crea un NodeID e crea una prima istanza di ogni modulo _di identità_.
+Quando il nodo _a_ inizia l'attività, assume una _identità_ che è la sua _identità principale_. Chiamiamola
+_a<sub>0</sub>_. Di fatto questo significa che crea un NodeID e crea una prima istanza di ogni modulo _di identità_.
 
-Il nodo mantiene una associazione _ns_ tra questa identità e il network namespace default. Lo indichiamo dicendo _ns(a<sub>0</sub>) = ""_. La stringa vuota rappresenta il network namespace default, altrimenti avremmo il nome del network namespace.
+Il nodo mantiene una associazione _ns_ tra questa identità e il network namespace default. Lo indichiamo
+dicendo _ns(a<sub>0</sub>) = ""_. La stringa vuota rappresenta il network namespace default, altrimenti avremmo
+il nome del network namespace.
 
-Il nodo mantiene una associazione _in_ tra questa identità e un'altra associazione. Questa associazione interna _in(a<sub>0</sub>)_ (interfacce gestite da _a<sub>0</sub>_) è tra ogni interfaccia di rete reale gestita dal nodo e una struttura dati che rappresenta l'interfaccia gestita dall'identità.
+Il nodo mantiene una associazione _in_ tra questa identità e un'altra associazione. Questa associazione interna
+_in(a<sub>0</sub>)_ (interfacce gestite da _a<sub>0</sub>_) è tra ogni interfaccia di rete reale gestita dal nodo
+e una struttura dati che rappresenta l'interfaccia gestita dall'identità.
 
 Ad esempio: costruiamo la struttura dati _n_ che identifica l'interfaccia "eth0". Abbiamo questi membri:
 
@@ -348,31 +383,53 @@ e poi diciamo che questa struttura è associata all'interfaccia reale "eth0" com
 
 *   _in(a<sub>0</sub>)("eth0") = n_.
 
-Per la _identità principale a<sub>p</sub>_ abbiamo sempre che _ns(a<sub>p</sub>) = ""_ e _in(a<sub>p</sub>)("xyz").dev = "xyz"_. Cioè la _identità principale_ gestisce le interfacce reali che sono nel network namespace default.
+Per la _identità principale a<sub>p</sub>_ abbiamo sempre che _ns(a<sub>p</sub>) = ""_ e
+_in(a<sub>p</sub>)("xyz").dev = "xyz"_. Cioè la _identità principale_ gestisce le interfacce reali
+che sono nel network namespace default.
 
-Quando il modulo Neighborhood forma un arco _i_, questo rappresenta un collegamento tra una interfaccia di rete reale di _a_ e una interfaccia di rete reale del nodo collegato, chiamiamolo _b_. Da questo momento il nodo mantiene una associazione _f_ tra la coppia _a<sub>0</sub>-i_ e un set di identità nel nodo _b_.
+Quando il modulo Neighborhood forma un arco _i_, questo rappresenta un collegamento tra una interfaccia di rete
+reale di _a_ e una interfaccia di rete reale del nodo collegato, chiamiamolo _b_. Da questo momento il nodo mantiene
+una associazione _f_ tra la coppia _a<sub>0</sub>-i_ e un set di identità nel nodo _b_.
 
-Dopo aver formato l'arco _i_ il nodo viene a conoscenza (come lo fa non è di pertinenza del modulo Neighborhood) che sopra questo arco devono appoggiarsi _n_ _archi-identità_ tra _a<sub>0</sub>_ e le identità _b<sub>0</sub>_ ... _b<sub>n-1</sub>_. Viene a conoscere inoltre per ognuna di queste identità di _b_, sempre relativamente all'arco _i_, un MAC-address e un indirizzo di scheda. Memorizza tutti questi dati nell'associazione _f_.
+Dopo aver formato l'arco _i_ il nodo viene a conoscenza (come lo fa non è di pertinenza del modulo Neighborhood)
+che sopra questo arco devono appoggiarsi _n_ _archi-identità_ tra _a<sub>0</sub>_ e le identità
+_b<sub>0</sub>_ ... _b<sub>n-1</sub>_. Viene a conoscere inoltre per ognuna di queste identità di _b_, sempre
+relativamente all'arco _i_, un MAC-address e un indirizzo di scheda. Memorizza tutti questi dati nell'associazione _f_.
 
-Riassumendo, _f(a<sub>0</sub>-i)_ è un set di oggetti che chiamiamo _arco-identità_. Un suo elemento, diciamo _w_, rappresenta l'arco-identità _a<sub>0</sub>-b<sub>j</sub>_ che si appoggia sull'arco _i_. L'elemento _w_ contiene:
+Riassumendo, _f(a<sub>0</sub>-i)_ è un set di oggetti che chiamiamo _arco-identità_. Un suo elemento,
+diciamo _w_, rappresenta l'arco-identità _a<sub>0</sub>-b<sub>j</sub>_ che si appoggia sull'arco _i_.
+L'elemento _w_ contiene:
 
 *   _w.peer_nodeid_ - Il NodeID di _b<sub>j</sub>_.
 
-*   _w.peer_mac_ - Il MAC address dell'interfaccia gestita da _b<sub>j</sub>_. Se _b<sub>j</sub>_ è la _identità principale_ del nodo _b_ allora questo MAC address risulta essere lo stesso che si può reperire dall'oggetto arco _i_.
+*   _w.peer_mac_ - Il MAC address dell'interfaccia gestita da _b<sub>j</sub>_. Se _b<sub>j</sub>_ è
+la _identità principale_ del nodo _b_ allora questo MAC address risulta essere lo stesso che si può reperire
+dall'oggetto arco _i_.
 
-*   _w.peer_linklocal_ - L' _indirizzo di scheda_ dell'interfaccia gestita da _b<sub>j</sub>_. Se _b<sub>j</sub>_ è la _identità principale_ del nodo _b_ allora questo _indirizzo di scheda_ risulta essere lo stesso che si può reperire dall'oggetto arco _i_.
+*   _w.peer_linklocal_ - L' _indirizzo di scheda_ dell'interfaccia gestita da _b<sub>j</sub>_. Se _b<sub>j</sub>_
+è la _identità principale_ del nodo _b_ allora questo _indirizzo di scheda_ risulta essere lo stesso che si può
+reperire dall'oggetto arco _i_.
 
 ### <a name="Creazione_di_una_nuova_identit.2BAOA-"></a>Creazione di una nuova identità
 
-Abbiamo detto che la creazione di una nuova _identità_ di un nodo non è una scelta del modulo, ma del suo utilizzatore. Vediamo come questo avviene.
+Abbiamo detto che la creazione di una nuova _identità_ di un nodo non è una scelta del modulo, ma del suo
+utilizzatore. Vediamo come questo avviene.
 
-*   Per una comprensione delle motivazioni di queste _identità_ e del loro rapporto con gli _indirizzi di scheda_ si veda il documento ["Modulo QSPN - Esempio di uso degli indirizzi virtuali"](/Netsukuku/ita/docs/ModuloQSPN/Esempio1/Step1), in particolare la premessa.
+*   Per una comprensione delle motivazioni di queste _identità_ e del loro rapporto con gli _indirizzi di scheda_ si
+veda il documento ["Modulo QSPN - Esempio di uso degli indirizzi virtuali"](/Netsukuku/ita/docs/ModuloQSPN/Esempio1/Step1),
+in particolare la premessa.
 
-Esaminiamo il caso in cui, a fronte di una migrazione, il nodo corrente _a_ crea una nuova identità _a<sub>1</sub>_, cioè un nuovo NodeID, basata su una sua precedente identità _a<sub>0</sub>_.
+Esaminiamo il caso in cui, a fronte di una migrazione, il nodo corrente _a_ crea una nuova identità _a<sub>1</sub>_,
+cioè un nuovo NodeID, basata su una sua precedente identità _a<sub>0</sub>_.
 
-*   All'inizio della procedura di migrazione, il nodo prepara alcuni dati. Questi dati vanno individuati o scelti subito, soprattutto se si tratta della migrazione di un intero cluster che ha altri membri oltre all'identità _a<sub>0</sub>_, perché durante la procedura potranno essere oggetto di comunicazioni con i diretti vicini che così verificheranno se appartengono al cluster. Appena il nodo decide che una sua identità migra, subito prepara questo set di dati che chiamiamo _MigrationData migration_data_:
+*   All'inizio della procedura di migrazione, il nodo prepara alcuni dati. Questi dati vanno individuati o scelti
+subito, soprattutto se si tratta della migrazione di un intero cluster che ha altri membri oltre all'identità
+_a<sub>0</sub>_, perché durante la procedura potranno essere oggetto di comunicazioni con i diretti vicini che così
+verificheranno se appartengono al cluster. Appena il nodo decide che una sua identità migra, subito prepara questo set
+di dati che chiamiamo _MigrationData migration_data_:
 
-    *   _migration_id_ - Identificativo numerico univoco per la migrazione. Questo è stato in precedenza condiviso dai nodi membri del cluster che migra.
+    *   _migration_id_ - Identificativo numerico univoco per la migrazione. Questo è stato in precedenza condiviso
+        dai nodi membri del cluster che migra.
 
     *   _old_id_ - L'identità che migra, in questo esempio _a<sub>0</sub>_.
 
@@ -398,13 +455,18 @@ Esaminiamo il caso in cui, a fronte di una migrazione, il nodo corrente _a_ crea
 
         *   Mette tale oggetto in _devices[r]_.
 
-*   Di fatto, la creazione di una nuova identità consiste nell'istanziare un nuovo QspnManager. Cioè: _a<sub>1</sub>_ è un nuovo NodeID associato ad una nuova istanza di ogni modulo _di identità_, in particolare il modulo QSPN.
+*   Di fatto, la creazione di una nuova identità consiste nell'istanziare un nuovo QspnManager. Cioè: _a<sub>1</sub>_ è
+    un nuovo NodeID associato ad una nuova istanza di ogni modulo _di identità_, in particolare il modulo QSPN.
 
 *   Se _a<sub>0</sub>_ era la _identità principale_, allora _a<sub>1</sub>_ diventa la _identità principale_.
 
-*   L'utilizzatore del modulo manteneva l'associazione _ns_ tra l'identità _a<sub>0</sub>_ e un network namespace _n<sub>old</sub>_. Se _a<sub>0</sub>_ era la _identità principale_, allora _n<sub>old</sub>_ era il network namespace default.
+*   L'utilizzatore del modulo manteneva l'associazione _ns_ tra l'identità _a<sub>0</sub>_ e un network namespace
+    _n<sub>old</sub>_. Se _a<sub>0</sub>_ era la _identità principale_, allora _n<sub>old</sub>_ era il network namespace default.
 
-*   L'utilizzatore del modulo, in autonomia, crea un network namespace temporaneo _n<sub>temp</sub>_. Poi aggiorna le sue associazioni: alla vecchia identità _a<sub>0</sub>_ associa _n<sub>temp</sub>_. Alla nuova identità _a<sub>1</sub>_ associa _n<sub>old</sub>_. D'ora in poi _a<sub>1</sub>_ gestirà le interfacce di rete (reali o pseudo) che sono in _n<sub>old</sub>_.
+*   L'utilizzatore del modulo, in autonomia, crea un network namespace temporaneo _n<sub>temp</sub>_. Poi aggiorna
+    le sue associazioni: alla vecchia identità _a<sub>0</sub>_ associa _n<sub>temp</sub>_. Alla nuova identità
+    _a<sub>1</sub>_ associa _n<sub>old</sub>_. D'ora in poi _a<sub>1</sub>_ gestirà le interfacce di rete (reali
+    o pseudo) che sono in _n<sub>old</sub>_.
 
 *   In pseudo codice:
     *   _n<sub>temp</sub>_ = new network_namespace().
@@ -415,13 +477,17 @@ Esaminiamo il caso in cui, a fronte di una migrazione, il nodo corrente _a_ crea
 
     *   _ns(a<sub>1</sub>)_ = _n<sub>old</sub>_.
 
-*   L'utilizzatore del modulo manteneva anche l'associazione _in(a<sub>0</sub>)_ (interfacce gestite da _a<sub>0</sub>_) tra ogni interfaccia di rete reale gestita dal nodo e l'interfaccia (reale o pseudo) gestita dall'identità.
+*   L'utilizzatore del modulo manteneva anche l'associazione _in(a<sub>0</sub>)_ (interfacce gestite da _a<sub>0</sub>_)
+    tra ogni interfaccia di rete reale gestita dal nodo e l'interfaccia (reale o pseudo) gestita dall'identità.
 
 *   Per ogni interfaccia di rete reale _r_:
 
-    *   Avendo creato la pseudo-interfaccia _p(r) = migration_data.devices[r].old_id_new_dev_, sposta _p(r)_ sul namespace _n<sub>temp</sub>_: sarà infatti gestita da _a<sub>0</sub>_, mentre quella che prima gestiva _a<sub>0</sub>_ sarà gestita da _a<sub>1</sub>_.
+    *   Avendo creato la pseudo-interfaccia _p(r) = migration_data.devices[r].old_id_new_dev_, sposta _p(r)_ sul
+        namespace _n<sub>temp</sub>_: sarà infatti gestita da _a<sub>0</sub>_, mentre quella che prima gestiva
+        _a<sub>0</sub>_ sarà gestita da _a<sub>1</sub>_.
 
-    *   Associa il nuovo indirizzo link-local _addr(p(r)) = migration_data.devices[r].old_id_new_linklocal_ a _p(r)_ in _ns(a<sub>0</sub>)_, cioè _n<sub>temp</sub>_.
+    *   Associa il nuovo indirizzo link-local _addr(p(r)) = migration_data.devices[r].old_id_new_linklocal_ a
+        _p(r)_ in _ns(a<sub>0</sub>)_, cioè _n<sub>temp</sub>_.
 
     *   Memorizza le nuove associazioni descritte sopra con questo pseudo-codice:
         *   _in(a<sub>1</sub>)(r)_ = _in(a<sub>0</sub>)(r)_.
