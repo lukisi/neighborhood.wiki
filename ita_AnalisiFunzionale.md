@@ -1,6 +1,6 @@
 # Modulo Neighborhood - Analisi Funzionale
 
-1. [Ruolo del modulo](#Ruolo_del_modulo)
+  1. [Ruolo del modulo](#Ruolo_del_modulo)
   1. [Operazioni di base](#Operazioni_di_base)
   1. [Caratteristiche degli archi](#Caratteristiche_degli_archi)
   1. [Identità multiple in un nodo](#Identit.2BAOA_multiple_in_un_nodo)
