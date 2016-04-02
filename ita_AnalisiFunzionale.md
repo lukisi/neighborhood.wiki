@@ -310,7 +310,8 @@ dire al Neighborhood:
 
 *   se ricevi un IUnicastID di tipo IdentityAwareUnicastID:
     *   usa questa callback
-        *   IAddressManagerSkeleton? *get_identity_skeleton(NodeID source_id, NodeID unicast_id, string peer_address)*
+
+        `IAddressManagerSkeleton? get_identity_skeleton(NodeID source_id, NodeID unicast_id, string peer_address)`
 
         la quale restituirà <​null> oppure un root-dispatcher che potrà accedere solo i moduli *di identità*, e
         in particolare la istanza indicata nell'IdentityAwareUnicastID. Si noti che in questo caso non abbiamo
@@ -320,8 +321,8 @@ dire al Neighborhood:
 
 *   se ricevi un IBroadcastID di tipo IdentityAwareBroadcastID:
     *   usa questa callback
-        *   Gee.List<IAddressManagerSkeleton> *get_identity_skeleton_set(NodeID source_id, Gee.List<NodeID> broadcast_set,
-            string peer_address, string dev)*
+
+        `Gee.List<IAddressManagerSkeleton> get_identity_skeleton_set(NodeID source_id, Gee.List<NodeID> broadcast_set, string peer_address, string dev)`
 
         la quale restituirà una lista (che può essere vuota) di root-dispatcher ognuno dei quali potrà accedere
         solo i moduli *di identità*, e in particolare una precisa istanza. Nell'insieme questi dispatcher
@@ -329,7 +330,8 @@ dire al Neighborhood:
 
 *   se ricevi un IUnicastID di tipo WholeNodeUnicastID e ti riconosci come destinatario:
     *   usa questa istanza
-        *   IAddressManagerSkeleton *node_skeleton*
+
+        `IAddressManagerSkeleton node_skeleton`
 
         la quale è un root-dispatcher che potrà accedere solo i moduli *di nodo*.
 
