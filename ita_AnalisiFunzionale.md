@@ -320,7 +320,8 @@ dire al Neighborhood:
 
 *   se ricevi un IBroadcastID di tipo IdentityAwareBroadcastID:
     *   usa questa callback
-        *   Gee.List<IAddressManagerSkeleton> _get_identity_skeleton_set(NodeID source_id, Gee.List<NodeID> broadcast_set, string peer_address, string dev)_
+        *   Gee.List<IAddressManagerSkeleton> _get_identity_skeleton_set(NodeID source_id, Gee.List<NodeID> broadcast_set,
+            string peer_address, string dev)_
 
         la quale restituirà una lista (che può essere vuota) di root-dispatcher ognuno dei quali potrà accedere
         solo i moduli _di identità_, e in particolare una precisa istanza. Nell'insieme questi dispatcher
@@ -671,13 +672,18 @@ appoggia su _i_.
     (_migration_id_, _peer_id_, _old_id_, _new_id_, _old_id_new_mac_, _old_id_new_linklocal_) dalla quale deduce che
     sono cambiati gli estremi dell' _arco-identità_ _a<sub>k</sub>_-_b<sub>0</sub>_.
 
-*   Il nodo _a_ riconosce _a<sub>k</sub>_ in _peer_id_. Inoltre riconosce _b<sub>0</sub>_ in _old_id_ e ritrova nelle sue associazioni l' _arco-identità_ _a<sub>k</sub>_-_b<sub>0</sub>_ che si appoggia sull'arco _i_.
+*   Il nodo _a_ riconosce _a<sub>k</sub>_ in _peer_id_. Inoltre riconosce _b<sub>0</sub>_ in _old_id_ e ritrova nelle sue
+    associazioni l' _arco-identità_ _a<sub>k</sub>_-_b<sub>0</sub>_ che si appoggia sull'arco _i_.
 
-*   Il nodo _a_ inoltre viene a conoscenza del NodeID di _b<sub>1</sub>_ (_new_id_) con il quale dovrà formare un nuovo _arco-identità_ _a<sub>k</sub>_-_b<sub>1</sub>_. Questo _arco-identità_ avrà per MAC e linklocal i valori che aveva l' _arco-identità_ _a<sub>k</sub>_-_b<sub>0</sub>_.
+*   Il nodo _a_ inoltre viene a conoscenza del NodeID di _b<sub>1</sub>_ (_new_id_) con il quale dovrà formare un nuovo
+    _arco-identità_ _a<sub>k</sub>_-_b<sub>1</sub>_. Questo _arco-identità_ avrà per MAC e linklocal i valori che aveva
+    l' _arco-identità_ _a<sub>k</sub>_-_b<sub>0</sub>_.
 
-*   Il nodo _a_ inoltre viene a conoscenza dei nuovi valori MAC e linklocal che ora andranno cambiati nell' _arco-identità_ _a<sub>k</sub>_-_b<sub>0</sub>_.
+*   Il nodo _a_ inoltre viene a conoscenza dei nuovi valori MAC e linklocal che ora andranno cambiati nell' _arco-identità_
+    _a<sub>k</sub>_-_b<sub>0</sub>_.
 
-*   Il nodo _a_, poiché l'identità _a<sub>k</sub>_ non ha partecipato alla migrazione _migration_id_, risponde subito semplicemente "OK".
+*   Il nodo _a_, poiché l'identità _a<sub>k</sub>_ non ha partecipato alla migrazione _migration_id_, risponde subito
+    semplicemente "OK".
 
 *   Cerca nell'elenco che ha nell'associazione _f(a<sub>k</sub>-i)_ l' _arco-identità_ _w_ che lo collega a _b<sub>0</sub>_.
 
@@ -685,34 +691,48 @@ appoggia su _i_.
 
 *   Memorizza _old_peer_mac = w.peer_mac_.
 
-*   Aggiunge sulle tabelle di routing di _ns(a<sub>k</sub>)_ la rotta che collega _in(a<sub>k</sub>)(ir(i)).linklocal_ a _old_id_new_linklocal_.
+*   Aggiunge sulle tabelle di routing di _ns(a<sub>k</sub>)_ la rotta che collega _in(a<sub>k</sub>)(ir(i)).linklocal_
+    a _old_id_new_linklocal_.
 
-*   Aggiorna tutte le rotte sulle tabelle di routing di _ns(a<sub>k</sub>)_ che usano _w_ come gateway. Ora dovranno avere _old_id_new_linklocal_.
+*   Aggiorna tutte le rotte sulle tabelle di routing di _ns(a<sub>k</sub>)_ che usano _w_ come gateway. Ora dovranno
+    avere _old_id_new_linklocal_.
 
-*   Mantiene nelle tabelle di routing di _ns(a<sub>k</sub>)_ la rotta che collega _in(a<sub>k</sub>)(ir(i)).linklocal_ a _old_peer_linklocal_. Questa ora servirà il nuovo _arco-identità_ di cui sotto.
+*   Mantiene nelle tabelle di routing di _ns(a<sub>k</sub>)_ la rotta che collega _in(a<sub>k</sub>)(ir(i)).linklocal_
+    a _old_peer_linklocal_. Questa ora servirà il nuovo _arco-identità_ di cui sotto.
 
 *   Aggiorna i dati:
     *   _w.peer_mac = old_id_new_mac_.
 
     *   _w.peer_linklocal = old_id_new_linklocal_.
 
-*   Il nodo _a_ crea un nuovo _arco-identità_ sull'arco _i_ da _a<sub>k</sub>_ a _b<sub>1</sub>_ che avrà come valori linklocal e MAC _old_peer_linklocal_ e _old_peer_mac_. Lo aggiunge all'elenco che ha nell'associazione _f(a<sub>k</sub>-i)_.
+*   Il nodo _a_ crea un nuovo _arco-identità_ sull'arco _i_ da _a<sub>k</sub>_ a _b<sub>1</sub>_ che avrà come valori
+    linklocal e MAC _old_peer_linklocal_ e _old_peer_mac_. Lo aggiunge all'elenco che ha nell'associazione _f(a<sub>k</sub>-i)_.
 
-Tutte queste operazioni non coinvolgono direttamente il modulo Neighborhood. Esso resta comunque in grado, ricevendo dall'utilizzatore i NodeID aggiornati, di produrre uno stub per moduli _di identità_ per comunicare da una sua identità alla nuova identità del vicino _b_. Resta anche in grado, dato un messaggio ricevuto che è per moduli _di identità_, di identificare, per mezzo delle callback ricevute all'inizio, se è per una sua identità da parte della nuova identità del vicino _b_.
+Tutte queste operazioni non coinvolgono direttamente il modulo Neighborhood. Esso resta comunque in grado, ricevendo
+dall'utilizzatore i NodeID aggiornati, di produrre uno stub per moduli _di identità_ per comunicare da una sua identità
+alla nuova identità del vicino _b_. Resta anche in grado, dato un messaggio ricevuto che è per moduli _di identità_, di
+identificare, per mezzo delle callback ricevute all'inizio, se è per una sua identità da parte della nuova identità del
+vicino _b_.
 
 ### <a name="Rimozione_di_un_arco-identit.2BAOA-"></a>Rimozione di un arco-identità
 
-In un certo momento, l'utilizzatore del modulo decide che una certa _identità_ del nodo corrente _a<sub>k</sub>_ non deve avere più archi verso una certa _identità_ di un suo vicino _b<sub>j</sub>_; quindi per ogni arco che il modulo Neighborhood aveva creato tra _a_ e _b_, l'utilizzatore del modulo fa alcune operazioni per rimuovere gli _archi-identità_ _a<sub>k</sub>_-_b<sub>j</sub>_.
+In un certo momento, l'utilizzatore del modulo decide che una certa _identità_ del nodo corrente _a<sub>k</sub>_ non deve
+avere più archi verso una certa _identità_ di un suo vicino _b<sub>j</sub>_; quindi per ogni arco che il modulo
+Neighborhood aveva creato tra _a_ e _b_, l'utilizzatore del modulo fa alcune operazioni per rimuovere gli _archi-identità_
+_a<sub>k</sub>_-_b<sub>j</sub>_.
 
-In precedenza l'utilizzatore del modulo si era dovuto occupare di rimuovere (o cambiare) tutte le rotte che usavano quell'arco come gateway.
+In precedenza l'utilizzatore del modulo si era dovuto occupare di rimuovere (o cambiare) tutte le rotte che usavano quell'arco
+come gateway.
 
 *   Per ogni arco _i_:
 
-    *   Il nodo _a_ comunica sull'arco _i_ al nodo _b_ che sta rimuovendo il suo _arco-identità_ _a<sub>k</sub>_-_b<sub>j</sub>_ sull'arco _i_ affinché anche il nodo _b_ apporti le modifiche alle sue associazioni.
+    *   Il nodo _a_ comunica sull'arco _i_ al nodo _b_ che sta rimuovendo il suo _arco-identità_ _a<sub>k</sub>_-_b<sub>j</sub>_
+        sull'arco _i_ affinché anche il nodo _b_ apporti le modifiche alle sue associazioni.
 
     *   Cerca nell'elenco che ha nell'associazione _f(a<sub>k</sub>-i)_ l' _arco-identità_ _w_ che lo collega a _b<sub>j</sub>_.
 
-    *   Elimina dalle tabelle di routing di _ns(a<sub>k</sub>)_ la rotta che collegava _in(a<sub>k</sub>)(ir(i)).linklocal_ a _w.peer_linklocal_.
+    *   Elimina dalle tabelle di routing di _ns(a<sub>k</sub>)_ la rotta che collegava
+        _in(a<sub>k</sub>)(ir(i)).linklocal_ a _w.peer_linklocal_.
 
     *   Elimina _w_ dall'elenco _f(a<sub>k</sub>-i)_.
 
@@ -747,38 +767,70 @@ Tutte queste operazioni non coinvolgono direttamente il modulo Neighborhood.
 *   Fornisce metodi per:
     *   _current_arcs_ - Ottenere l'elenco degli archi ora presenti.
 
-    *   _get_dispatcher_ - Dati alcuni parametri relativi ad un messaggio in unicast ricevuto (IUnicastID, ISourceID, peer_address, dev), eventualmente servendosi dei delegati passati per associare i NodeID ad uno skeleton, dopo aver verificato di processare il messaggio solo una volta (in caso di protocollo UDP in presenza di molteplici interfacce di rete nel nodo corrente collegate su un solo broadcast domain), restituisce una istanza di skeleton del root-dispatcher se il messaggio è da processare, oppure null.
+    *   _get_dispatcher_ - Dati alcuni parametri relativi ad un messaggio in unicast ricevuto (IUnicastID,
+        ISourceID, peer_address, dev), eventualmente servendosi dei delegati passati per associare i NodeID
+        ad uno skeleton, dopo aver verificato di processare il messaggio solo una volta (in caso di protocollo
+        UDP in presenza di molteplici interfacce di rete nel nodo corrente collegate su un solo broadcast domain),
+        restituisce una istanza di skeleton del root-dispatcher se il messaggio è da processare, oppure null.
 
-    *   _get_dispatcher_set_ - Dati alcuni parametri relativi ad un messaggio in broadcast ricevuto (IBroadcastID, ISourceID, peer_address, dev), eventualmente servendosi dei delegati passati per associare i NodeID ad uno skeleton, restituisce una lista (che può essere vuota) di istanze di skeleton del root-dispatcher: il messaggio è da processare su ognuna di queste istanze.
+    *   _get_dispatcher_set_ - Dati alcuni parametri relativi ad un messaggio in broadcast ricevuto (IBroadcastID,
+        ISourceID, peer_address, dev), eventualmente servendosi dei delegati passati per associare i NodeID ad uno
+        skeleton, restituisce una lista (che può essere vuota) di istanze di skeleton del root-dispatcher: il messaggio
+        è da processare su ognuna di queste istanze.
 
-    *   _get_identity_ - Solo per i messaggi destinati a moduli _di identità_, dato l'identificativo del mittente di un messaggio ricevuto, cioè una istanza di ISourceID, ottenere il NodeID dell' _identità_ del mittente. Se non è possibile ottenerlo, restituisce null.
+    *   _get_identity_ - Solo per i messaggi destinati a moduli _di identità_, dato l'identificativo del mittente di
+        un messaggio ricevuto, cioè una istanza di ISourceID, ottenere il NodeID dell' _identità_ del mittente. Se
+        non è possibile ottenerlo, restituisce null.
 
-    *   _get_node_arc_ - Solo per i messaggi destinati a moduli _di nodo_, dato l'identificativo del mittente di un messaggio ricevuto, cioè una istanza di ISourceID, e il nome dell'interfaccia di rete su cui il messaggio è stato ricevuto, ottenere l'istanza di arco (INeighborhoodArc). Se non è possibile ottenerlo, restituisce null.
+    *   _get_node_arc_ - Solo per i messaggi destinati a moduli _di nodo_, dato l'identificativo del mittente di un
+        messaggio ricevuto, cioè una istanza di ISourceID, e il nome dell'interfaccia di rete su cui il messaggio è
+        stato ricevuto, ottenere l'istanza di arco (INeighborhoodArc). Se non è possibile ottenerlo, restituisce null.
 
-    *   _get_stub_identity_aware_unicast_ - Dato un arco che collega questo nodo, chiamiamolo _a_, ad un altro nodo vicino, chiamiamolo _b_, dato l'identificativo di una _identità_ che risiede in _a_, chiamiamola _a<sub>k</sub>_, dato l'identificativo di una _identità_ che risiede in _b_, chiamiamola _b<sub>j</sub>_, ottenere un oggetto stub utilizzabile per chiamare un metodo remoto su un modulo _di identità_ da _a<sub>k</sub>_ a _b<sub>j</sub>_. Questo stub dialoga con il nodo remoto con protocollo reliable.
+    *   _get_stub_identity_aware_unicast_ - Dato un arco che collega questo nodo, chiamiamolo _a_, ad un altro nodo
+        vicino, chiamiamolo _b_, dato l'identificativo di una _identità_ che risiede in _a_, chiamiamola
+        _a<sub>k</sub>_, dato l'identificativo di una _identità_ che risiede in _b_, chiamiamola _b<sub>j</sub>_,
+        ottenere un oggetto stub utilizzabile per chiamare un metodo remoto su un modulo _di identità_ da _a<sub>k</sub>_
+        a _b<sub>j</sub>_. Questo stub dialoga con il nodo remoto con protocollo reliable.
 
-    *   _get_stub_whole_node_unicast_ - Dato un arco che collega questo nodo, chiamiamolo _a_, ad un altro nodo vicino, chiamiamolo _b_, ottenere un oggetto stub utilizzabile per chiamare un metodo remoto su un modulo _di nodo_ da _a_ a _b_. Questo stub dialoga con il nodo remoto con protocollo reliable.
+    *   _get_stub_whole_node_unicast_ - Dato un arco che collega questo nodo, chiamiamolo _a_, ad un altro nodo vicino,
+        chiamiamolo _b_, ottenere un oggetto stub utilizzabile per chiamare un metodo remoto su un modulo _di nodo_ da
+        _a_ a _b_. Questo stub dialoga con il nodo remoto con protocollo reliable.
 
-    *   _get_stub_identity_aware_broadcast_ - Dato l'identificativo di una _identità_ che risiede in _a_, chiamiamola _a<sub>k</sub>_, dato un set di identificativi di _identità_ che risiedono in alcuni nodi vicini, ottenere un oggetto stub utilizzabile per inviare un messaggio in broadcast destinato a un modulo _di identità_ di queste _identità_.
+    *   _get_stub_identity_aware_broadcast_ - Dato l'identificativo di una _identità_ che risiede in _a_, chiamiamola
+        _a<sub>k</sub>_, dato un set di identificativi di _identità_ che risiedono in alcuni nodi vicini, ottenere
+        un oggetto stub utilizzabile per inviare un messaggio in broadcast destinato a un modulo _di identità_ di queste _identità_.
 
     *   Il modulo produrrà uno stub che si occuperà di inviare il messaggio in broadcast su tutte le interfacce di rete gestite.
-    *   Quando si invia un messaggio tramite questo oggetto l'invio del messaggio è asincrono: procederà in una nuova tasklet, mentre il metodo non fornirà alcuna risposta al chiamante. E' possibile fornire un oggetto in cui un determinato metodo (callback) verrà richiamato dopo un certo tempo se per qualcuno degli archi noti al modulo non si avrà ricevuto un messaggio di ACK dal vicino collegato. Questo controllo viene fatto sugli archi che sono esistenti al momento dell'invio **e** sono ancora presenti alla scadenza del timeout. Il metodo callback viene chiamato una volta per ogni arco che fallisce e avrà quell'arco come argomento, così che il chiamante possa prendere un provvedimento, ad esempio riprovando con diverse chiamate unicast reliable. Si noti che in questo caso ad un arco passato alla callback possono corrispondere diversi _archi-identità_.
+    *   Quando si invia un messaggio tramite questo oggetto l'invio del messaggio è asincrono: procederà in una nuova
+        tasklet, mentre il metodo non fornirà alcuna risposta al chiamante. E' possibile fornire un oggetto in cui un
+        determinato metodo (callback) verrà richiamato dopo un certo tempo se per qualcuno degli archi noti al modulo
+        non si avrà ricevuto un messaggio di ACK dal vicino collegato. Questo controllo viene fatto sugli archi che sono
+        esistenti al momento dell'invio **e** sono ancora presenti alla scadenza del timeout. Il metodo callback viene chiamato
+        una volta per ogni arco che fallisce e avrà quell'arco come argomento, così che il chiamante possa prendere un
+        provvedimento, ad esempio riprovando con diverse chiamate unicast reliable. Si noti che in questo caso ad un arco
+        passato alla callback possono corrispondere diversi _archi-identità_.
 
-    *   _get_stub_whole_node_broadcast_ - Dato un set di archi che collegano ad alcuni nodi vicini, ottenere un oggetto stub utilizzabile per inviare un messaggio in broadcast destinato a un modulo _di nodo_ di questi nodi vicini.
+    *   _get_stub_whole_node_broadcast_ - Dato un set di archi che collegano ad alcuni nodi vicini, ottenere un oggetto
+        stub utilizzabile per inviare un messaggio in broadcast destinato a un modulo _di nodo_ di questi nodi vicini.
 
-    *   Il modulo produrrà una istanza di IBroadcastID che indicherà come destinatari i nodi che sono identificati dagli archi che sono stati passati a questo metodo.
+    *   Il modulo produrrà una istanza di IBroadcastID che indicherà come destinatari i nodi che sono identificati
+        dagli archi che sono stati passati a questo metodo.
     *   Il modulo poi produrrà uno stub che si occuperà di inviare il messaggio in broadcast su tutte le interfacce di rete gestite.
-    *   Quando si invia un messaggio tramite questo oggetto l'invio del messaggio è asincrono e non reliable: si veda la spiegazione del metodo precedente. Tuttavia in questo caso ad un arco passato alla callback non corrispondono diversi _archi-identità_.
+    *   Quando si invia un messaggio tramite questo oggetto l'invio del messaggio è asincrono e non reliable: si veda la
+        spiegazione del metodo precedente. Tuttavia in questo caso ad un arco passato alla callback non corrispondono
+        diversi _archi-identità_.
 
     *   _remove_my_arc_ - Forzare la rimozione di un arco.
 
 ## <a name="Classi_e_interfacce"></a>Classi e interfacce
 
-L'implementazione del sistema di tasklet è passata al modulo dal suo utilizzatore. Si tratta di una istanza dell'interfaccia ITasklet che è descritta nel relativo [documento](/Netsukuku/ita/docs/Librerie/TaskletSystem#Interfacce).
+L'implementazione del sistema di tasklet è passata al modulo dal suo utilizzatore. Si tratta di una istanza dell'interfaccia
+ITasklet che è descritta nel relativo [documento](/Netsukuku/ita/docs/Librerie/TaskletSystem#Interfacce).
 
 * * *
 
-Una interfaccia di rete passata al modulo è un oggetto istanza di una classe di cui il modulo conosce l'interfaccia INeighborhoodNetworkInterface. Tramite questa interfaccia il modulo può:
+Una interfaccia di rete passata al modulo è un oggetto istanza di una classe di cui il modulo conosce l'interfaccia
+INeighborhoodNetworkInterface. Tramite questa interfaccia il modulo può:
 
 *   Leggere il nome dell'interfaccia di rete, es: wlan0 (proprietà _dev_).
 
@@ -791,61 +843,93 @@ Una interfaccia di rete passata al modulo è un oggetto istanza di una classe di
 La stub factory è un oggetto di cui il modulo conosce l'interfaccia INeighborhoodStubFactory. Tramite essa il modulo può:
 
 *   Creare uno stub per chiamare un metodo via UDP in broadcast sui nodi vicini (metodo 'get_broadcast').
-*   Il modulo specifica una o più interfacce di rete, ciascuna con l'indirizzo da usare come _source_, sulle quali desidera che lo stub invii il messaggio.
+*   Il modulo specifica una o più interfacce di rete, ciascuna con l'indirizzo da usare come _source_, sulle quali
+    desidera che lo stub invii il messaggio.
 
-*   Inoltre il modulo specifica l'oggetto ISourceID che lo stub includerà nel messaggio come identificativo della _identità_ del mittente.
+*   Inoltre il modulo specifica l'oggetto ISourceID che lo stub includerà nel messaggio come identificativo della
+    _identità_ del mittente.
 
-*   Inoltre il modulo specifica l'oggetto IBroadcastID che lo stub includerà nel messaggio. In questo modo viene indicato a ogni vicino che riceve il messaggio se debba considerarsi tra i destinatari (con una o più delle sue _identità_).
+*   Inoltre il modulo specifica l'oggetto IBroadcastID che lo stub includerà nel messaggio. In questo modo viene
+    indicato a ogni vicino che riceve il messaggio se debba considerarsi tra i destinatari (con una o più delle
+    sue _identità_).
 
-*   Infine il modulo può indicare un'istanza dell'interfaccia IAckCommunicator se vuole ricevere dopo il timeout la lista dei MAC address che hanno segnalato con un ACK la ricezione del messaggio. Tale interfaccia è fornita dalla libreria di livello intermedio _ntkdrpc_ prodotta per usare il framework ZCD.
+*   Infine il modulo può indicare un'istanza dell'interfaccia IAckCommunicator se vuole ricevere dopo il timeout la
+    lista dei MAC address che hanno segnalato con un ACK la ricezione del messaggio. Tale interfaccia è fornita dalla
+    libreria di livello intermedio _ntkdrpc_ prodotta per usare il framework ZCD.
 
 *   Creare uno stub per chiamare un metodo via UDP su uno specifico vicino (metodo 'get_unicast').
 *   Il modulo specifica l'interfaccia di rete, con l'indirizzo da usare come _source_, sulla quale desidera che lo stub invii il messaggio.
 
 *   Inoltre il modulo specifica l'oggetto ISourceID che lo stub includerà nel messaggio come identificativo della _identità_ del mittente.
 
-*   Inoltre il modulo specifica l'oggetto IUnicastID che lo stub includerà nel messaggio per indicare a ogni vicino che lo riceve se è lui (una sua _identità_) il destinatario.
+*   Inoltre il modulo specifica l'oggetto IUnicastID che lo stub includerà nel messaggio per indicare a ogni vicino che
+    lo riceve se è lui (una sua _identità_) il destinatario.
 
-*   Infine il modulo può specificare se si vuole attendere l'esecuzione del metodo da parte del vicino o no. Se no, allora la corretta ricezione del messaggio da parte del vicino **non** è garantita.
+*   Infine il modulo può specificare se si vuole attendere l'esecuzione del metodo da parte del vicino o no. Se no,
+    allora la corretta ricezione del messaggio da parte del vicino **non** è garantita.
 
-*   Il modulo usa questa modalità per comunicare con un vicino quando ancora non è stata negoziata la creazione dell'arco e quindi non è ancora possibile realizzare la connessione via TCP.
+*   Il modulo usa questa modalità per comunicare con un vicino quando ancora non è stata negoziata la creazione dell'arco
+    e quindi non è ancora possibile realizzare la connessione via TCP.
 *   Creare uno stub per chiamare un metodo via TCP su uno specifico indirizzo (metodo 'get_tcp').
 *   Il modulo specifica l'indirizzo di scheda associato all'arco.
 *   Inoltre il modulo specifica l'oggetto ISourceID che lo stub includerà nel messaggio come identificativo della _identità_ del mittente.
 
-*   Inoltre il modulo specifica l'oggetto IUnicastID che lo stub includerà nel messaggio per indicare al nodo ricevente quale sia (fra le sue _identità_) il destinatario.
+*   Inoltre il modulo specifica l'oggetto IUnicastID che lo stub includerà nel messaggio per indicare al nodo
+    ricevente quale sia (fra le sue _identità_) il destinatario.
 
-*   Infine il modulo può specificare se si vuole attendere l'esecuzione del metodo da parte del vicino o no, ma comunque se il metodo ritorna senza l'eccezione StubError la ricezione da parte del vicino è garantita.
+*   Infine il modulo può specificare se si vuole attendere l'esecuzione del metodo da parte del vicino o no, ma
+    comunque se il metodo ritorna senza l'eccezione StubError la ricezione da parte del vicino è garantita.
 
 *   Il modulo usa questa modalità per comunicare in modo reliable con un nodo vicino attraverso un suo arco.
 
 * * *
 
-Il manager di rotte e indirizzi è un oggetto di cui il modulo conosce l'interfaccia INeighborhoodIPRouteManager. Tramite essa il modulo può:
+Il manager di rotte e indirizzi è un oggetto di cui il modulo conosce l'interfaccia INeighborhoodIPRouteManager.
+Tramite essa il modulo può:
 
-*   Dato il nome di una interfaccia di rete e un indirizzo IP [link-local](http://en.wikipedia.org/wiki/Link-local_address) nella dotted form, aggiungere l'indirizzo IP all'interfaccia di rete (metodo 'add_address');
+*   Dato il nome di una interfaccia di rete e un indirizzo IP [link-local](http://en.wikipedia.org/wiki/Link-local_address)
+    nella dotted form, aggiungere l'indirizzo IP all'interfaccia di rete (metodo 'add_address');
 
-*   Dato il nome di una interfaccia di rete, il suo indirizzo IP link-local associato e un altro indirizzo IP link-local nella dotted form, aggiungere la rotta con scope link verso un vicino sull'interfaccia specificando come src preferito l'indirizzo di scheda (metodo 'add_neighbor');
-*   Dato il nome di una interfaccia di rete, il suo indirizzo IP link-local associato e l'indirizzo IP link-local di un vicino, rimuovere la rotta con scope link verso il vicino dall'interfaccia (metodo 'remove_neighbor');
-*   Dato il nome di una interfaccia di rete e il suo indirizzo IP link-local associato, rimuovere l'indirizzo IP dall'interfaccia (metodo 'remove_address').
+*   Dato il nome di una interfaccia di rete, il suo indirizzo IP link-local associato e un altro indirizzo IP link-local
+    nella dotted form, aggiungere la rotta con scope link verso un vicino sull'interfaccia specificando come src
+    preferito l'indirizzo di scheda (metodo 'add_neighbor');
+*   Dato il nome di una interfaccia di rete, il suo indirizzo IP link-local associato e l'indirizzo IP link-local di
+    un vicino, rimuovere la rotta con scope link verso il vicino dall'interfaccia (metodo 'remove_neighbor');
+*   Dato il nome di una interfaccia di rete e il suo indirizzo IP link-local associato, rimuovere l'indirizzo IP
+    dall'interfaccia (metodo 'remove_address').
 
-Il modulo lo usa per rendere possibile la comunicazione via TCP coi vicini tramite un indirizzo fisso. Il modulo associa ad ogni interfaccia di rete che gestisce un indirizzo detto _indirizzo di scheda_. Per ogni arco che realizza, il modulo aggiunge la rotta con scope link verso l'indirizzo di scheda dell'interfaccia del vicino collegata all'arco. Quando rimuove l'arco rimuove anche la rotta. Quando il modulo cessa di gestire un'interfaccia rimuove il relativo indirizzo.
+Il modulo lo usa per rendere possibile la comunicazione via TCP coi vicini tramite un indirizzo fisso. Il modulo
+associa ad ogni interfaccia di rete che gestisce un indirizzo detto _indirizzo di scheda_. Per ogni arco che
+realizza, il modulo aggiunge la rotta con scope link verso l'indirizzo di scheda dell'interfaccia del vicino
+collegata all'arco. Quando rimuove l'arco rimuove anche la rotta. Quando il modulo cessa di gestire un'interfaccia
+rimuove il relativo indirizzo.
 
-Tramite questo meccanismo il modulo gestisce solo gli indirizzi di scheda della _identità principale_ del nodo corrente, nel network namespace default. Allo stesso modo, esso imposta le rotte verso gli indirizzi di scheda della _identità principale_ di ogni nodo vicino, sempre nel network namespace default. Per la gestione delle altre _identità_, sia come indirizzi propri sia come rotte verso gli indirizzi dei vicini, il nodo le gestisce in autonomia, senza l'intervento del modulo Neighborhood.
+Tramite questo meccanismo il modulo gestisce solo gli indirizzi di scheda della _identità principale_ del nodo
+corrente, nel network namespace default. Allo stesso modo, esso imposta le rotte verso gli indirizzi di scheda della
+_identità principale_ di ogni nodo vicino, sempre nel network namespace default. Per la gestione delle altre _identità_,
+sia come indirizzi propri sia come rotte verso gli indirizzi dei vicini, il nodo le gestisce in autonomia, senza
+l'intervento del modulo Neighborhood.
 
 * * *
 
-La classe usata per l'identificativo di una identità, cioè NodeID, è definita nella libreria [Common](/Netsukuku/ita/docs/Librerie/Common). Il modulo Neighborhood ha una dipendenza su questa libreria, quindi conosce tale classe.
+La classe usata per l'identificativo di una identità, cioè NodeID, è definita nella libreria
+[Common](/Netsukuku/ita/docs/Librerie/Common). Il modulo Neighborhood ha una dipendenza su questa libreria,
+quindi conosce tale classe.
 
-La conoscenza del modulo Neighborhood relativamente a tale classe si limita al fatto di sapere che essa è serializzabile secondo la modalità usata in JsonGlib.
+La conoscenza del modulo Neighborhood relativamente a tale classe si limita al fatto di sapere che essa è
+serializzabile secondo la modalità usata in JsonGlib.
 
 * * *
 
-La classe usata per l'identificativo di un nodo, cioè NeighborhoodNodeID, è interna al modulo Neighborhood. Anche essa è serializzabile secondo la modalità usata in JsonGlib.
+La classe usata per l'identificativo di un nodo, cioè NeighborhoodNodeID, è interna al modulo Neighborhood.
+Anche essa è serializzabile secondo la modalità usata in JsonGlib.
 
 * * *
 
-Un arco è un oggetto (NeighborhoodRealArc) noto al modulo. Grazie alle informazioni memorizzate in esso (my_nic, mac) il modulo è in grado di evitare la creazione di ulteriori archi verso lo stesso vicino se non usano interfacce di rete distinte da ambo i lati. Sempre con le informazioni memorizzate in questo oggetto (nic_addr) il modulo è in grado di produrre lo stub che realizza la chiamata di un metodo remoto in TCP (reliable).
+Un arco è un oggetto (NeighborhoodRealArc) noto al modulo. Grazie alle informazioni memorizzate in esso
+(my_nic, mac) il modulo è in grado di evitare la creazione di ulteriori archi verso lo stesso vicino se non
+usano interfacce di rete distinte da ambo i lati. Sempre con le informazioni memorizzate in questo oggetto
+(nic_addr) il modulo è in grado di produrre lo stub che realizza la chiamata di un metodo remoto in TCP (reliable).
 
 L'interfaccia dell'oggetto arco nota all'esterno del modulo, INeighborhoodArc, permette solo un sottoinsieme di operazioni:
 
@@ -856,12 +940,16 @@ L'interfaccia dell'oggetto arco nota all'esterno del modulo, INeighborhoodArc, p
 
 * * *
 
-Quando si chiama il metodo che produce uno stub per l'invio di messaggi in broadcast, può essere passato un oggetto che contiene il codice e i dati necessari a gestire l'evento di 'mancata ricezione di un ACK da un arco entro il timeout'. Tale oggetto implementa l'interfaccia INeighborhoodMissingArcHandler. L'interfaccia permette di:
+Quando si chiama il metodo che produce uno stub per l'invio di messaggi in broadcast, può essere passato un
+oggetto che contiene il codice e i dati necessari a gestire l'evento di 'mancata ricezione di un ACK da un
+arco entro il timeout'. Tale oggetto implementa l'interfaccia INeighborhoodMissingArcHandler. L'interfaccia permette di:
 
 *   lanciare il codice che gestisce una arco mancante, passandogli l'arco (metodo 'missing').
 
 * * *
 
-Il costo di un arco può essere espresso con diverse metriche (latenza, larghezza di banda, ...). Attualmente l'implementazione del modulo misura la latenza e la esprime con un intero in microsecondi.
+Il costo di un arco può essere espresso con diverse metriche (latenza, larghezza di banda, ...). Attualmente
+l'implementazione del modulo misura la latenza e la esprime con un intero in microsecondi.
 
-La latenza è il tempo che impiega un messaggio da noi a raggiungere il vertice collegato. In realtà quello che si può misurare, quindi quello che il modulo memorizza come costo, è il round-trip time (RTT).
+La latenza è il tempo che impiega un messaggio da noi a raggiungere il vertice collegato. In realtà quello
+che si può misurare, quindi quello che il modulo memorizza come costo, è il round-trip time (RTT).
