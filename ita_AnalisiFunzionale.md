@@ -293,7 +293,7 @@ gli archi esistenti.
 Ovviamente anche lo stesso modulo Neighborhood, il quale è di per se un modulo *di nodo*, può usare in
 completa autonomia le modalità sopra esposte per effettuare chiamate Unicast e Broadcast.
 
-*   **: serve questo?** Alcuni moduli (ad esempio PeerServices) prevedono la possibilità di chiamare un
+*   **TODO: serve questo?** Alcuni moduli (ad esempio PeerServices) prevedono la possibilità di chiamare un
 metodo remoto su un nodo che non è un diretto vicino ma si può raggiungere con un TcpClient ad un certo
 indirizzo IP. In questi casi il destinatario del messaggio è sempre uno solo. Anche in questi casi un
 modulo potrebbe essere consapevole della presenza di più *identità* in un nodo e voler individuare una
@@ -302,7 +302,7 @@ a conoscenza non solo dell'indirizzo IP a cui raggiungere il nodo, ma anche del 
 cui operare.
 
 Esaminiamo cosa avviene lato server. Una descrizione passo passo è presente in questo
-[documento](../../neighborhood/wiki/ita_ChiamateLatoServer).
+[documento](ita_ChiamateLatoServer).
 
 Abbiamo anticipato che, per gestire le comunicazioni lato server, all'inizio della sua attività il modulo
 Neighborhood deve essere istruito su come gestire le chiamate che riceve. L'utilizzatore del modulo dovrà
