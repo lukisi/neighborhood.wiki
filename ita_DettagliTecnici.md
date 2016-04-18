@@ -337,7 +337,7 @@ I comandi che l'utente può dare interattivamente sulla console del programma *n
 *   prepare-add-id &lt;mio-vecchio-id&gt; &lt;mio-nuovo-id&gt;
 
 *   finish-add-id
-    *    [ <id-arco>
+    *   [ &lt;id-arco&gt;
 
         *   &lt;suo-vecchio-id&gt;
 
