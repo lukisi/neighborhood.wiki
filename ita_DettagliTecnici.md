@@ -14,8 +14,6 @@
     1.  [Archi identità](#Archi_identit.2BAOA-)
     1.  [Creazione di nuove identità, rimozione di vecchie identità](#Creazione_di_nuove_identit.2BAOA.2C_rimozione_di_vecchie_identit.2BAOA-)
 
-</div>
-
 ## <a name="Requisiti"></a>Requisiti
 
 L'utilizzatore del modulo Neighborhood per prima cosa inizializza il modulo richiamando il metodo statico *init* di NeighborhoodManager. In tale metodo viene anche passata l'istanza di ITasklet per fornire l'implementazione del sistema di tasklet.
@@ -34,7 +32,7 @@ Dopo istanzia il suo NeighborhoodManager passando al costruttore:
 
 *   Il manager di indirizzi (istanza di INeighborhoodIPRouteManager *ip_mgr*).
 
-Dopo, per ogni interfaccia di rete che intende gestire, richiama sul NeighborhoodManager il metodo *start_monitor(nic)_, dove *nic* è una INeighborhoodNetworkInterface.
+Dopo, per ogni interfaccia di rete che intende gestire, richiama sul NeighborhoodManager il metodo *start_monitor(nic)*, dove *nic* è una INeighborhoodNetworkInterface.
 
 ## <a name="Deliverables"></a>Deliverables
 
@@ -131,19 +129,27 @@ Dopo che è stata fatta la prima misurazione, il modulo emette il segnale *arc_a
 
 Per quanto riguarda la memorizzazione del costo, dopo aver rilevato la prima misurazione l'algoritmo è il seguente:
 
-`. costo_nuovo = <costo appena rilevato>
+`. costo_nuovo = &lt;costo appena rilevato&gt;
+
 . costo_memorizzato = costo_nuovo
+
 . costo_ufficiale = costo_memorizzato`
 
 Dopo ogni successiva misurazione l'algoritmo è il seguente:
 
-<pre>. costo_nuovo = <costo appena rilevato>
+`. costo_nuovo = &lt;costo appena rilevato&gt;
+
 . costo_delta = costo_nuovo - costo_memorizzato
-. se (costo_delta > 0) costo_delta = costo_delta / 10
-. se (costo_delta < 0) costo_delta = costo_delta / 3
+
+. se (costo_delta &gt; 0) costo_delta = costo_delta / 10
+
+. se (costo_delta &lt; 0) costo_delta = costo_delta / 3
+
 . costo_memorizzato = costo_memorizzato + costo_delta
-. se (costo_memorizzato < costo_ufficiale*0.5 OR costo_memorizzato > costo_ufficiale*2)
-. costo_ufficiale = costo_memorizzato</pre>
+
+. se (costo_memorizzato &lt; costo_ufficiale*0.5 OR costo_memorizzato &gt; costo_ufficiale*2)
+
+. costo_ufficiale = costo_memorizzato`
 
 Questo algoritmo fa in modo che lievi variazioni non scatenino pesanti aggiornamenti e traffico di rete. Inoltre tiene conto della seguente osservazione: se ci sono misurazioni ravvicinate della latenza che differiscono quella più bassa è quella più vicina alla latenza puramente dovuta alla distanza dei due nodi, mentre quella più alta è stata probabilmente maggiormente influenzata dal carico del nodo o dal bufferbloat. Nonostante questa osservazione l'algoritmo pian piano si adegua se le misurazioni si mantengono su un valore elevato.
 
@@ -157,7 +163,7 @@ Il metodo riceve questi parametri:
 
 *   un ISourceID;
 *   un IBroadcastID;
-*   un elenco di interfacce di rete (List<string> nics);
+*   un elenco di interfacce di rete (List&lt;string&gt; nics);
 
 *   opzionalmente una istanza di IAckCommunicator.
 
@@ -183,7 +189,7 @@ Quando il modulo neighborhood (NeighborhoodManager) vuole inviare un messaggio i
 
     *   *lst_expected* = current_arcs_for_broadcast(nics); cioè memorizza in una lista gli archi che dovrebbero ricevere il messaggio.
 
-    *   comm = new NeighborhoodAcknowledgementsCommunicator ( nics, lst_expected, mgr=this, missing_handler ) ; questa classe implementa IAckCommunicator.process_macs_list(Gee.List<string> responding_macs) così:
+    *   comm = new NeighborhoodAcknowledgementsCommunicator ( nics, lst_expected, mgr=this, missing_handler ) ; questa classe implementa IAckCommunicator.process_macs_list(Gee.List&lt;string&gt; responding_macs) così:
 
         *   lst_expected = intersezione(lst_expected, mgr.current_arcs_for_broadcast(nics)); cioè usa nuovamente il metodo NeighborhoodManager.current_arcs_for_broadcast; solo gli archi che esistevano prima e esistono ora vanno verificati.
 
@@ -194,7 +200,7 @@ Quando il modulo neighborhood (NeighborhoodManager) vuole inviare un messaggio i
 *   stub = stub_factory.get_broadcast(bcid, nics, comm).
 *   chiama il metodo che vuole sullo stub.
 
-Se si è passata *comm_, l'istanza di IAckCommunicator opzionale, allora la chiamata del metodo remoto deve seguire immediatamente la creazione dello stub, perché la prima chiamata a current_arcs_for_broadcast viene eseguita subito e la seconda viene eseguita dopo il timeout che parte al momento della chiamata del metodo remoto.
+Se si è passata *comm*, l'istanza di IAckCommunicator opzionale, allora la chiamata del metodo remoto deve seguire immediatamente la creazione dello stub, perché la prima chiamata a current_arcs_for_broadcast viene eseguita subito e la seconda viene eseguita dopo il timeout che parte al momento della chiamata del metodo remoto.
 
 * * *
 
@@ -319,16 +325,16 @@ I comandi che l'utente può dare interattivamente sulla console del programma *n
 *   Mostra le informazioni che il nodo ha.
 *   help
 *   Mostra un elenco dei comandi.
-*   manage-nic <mio-dev>
+*   manage-nic &lt;mio-dev&gt;
 
 *   Inizia a gestire una interfaccia di rete.
-*   add-arc <id-arco> <mio-id> <suo-id> <suo-mac> <suo-linklocal>
+*   add-arc &lt;id-arco&gt; &lt;mio-id&gt; &lt;suo-id&gt; &lt;suo-mac&gt; &lt;suo-linklocal&gt;
 
 *   Considerato un arco che il neighborhood ha realizzato, vi aggiunge un arco-identità.
-*   change-data-arc <id-arco> <mio-id> <suo-id> <suo-mac> <suo-linklocal>
+*   change-data-arc &lt;id-arco&gt; &lt;mio-id&gt; &lt;suo-id&gt; &lt;suo-mac&gt; &lt;suo-linklocal&gt;
 
 *   Considerato un arco che il neighborhood ha realizzato e un arco-identità che vi è stato già aggiunto, modifica i suoi valori di suo-mac e suo-linklocal.
-*   prepare-add-id <mio-vecchio-id> <mio-nuovo-id>
+*   prepare-add-id &lt;mio-vecchio-id&gt; &lt;mio-nuovo-id&gt;
 
 *   finish-add-id
     *   [ &lt;id-arco&gt;
@@ -341,23 +347,23 @@ I comandi che l'utente può dare interattivamente sulla console del programma *n
 
         *   &lt;suo-vecchio-id-new-linklocal&gt;] [...]
 
-*   remove-arc <id-arco> <mio-id> <suo-id>
+*   remove-arc &lt;id-arco&gt; &lt;mio-id&gt; &lt;suo-id&gt;
 
-*   remove-id <mio-vecchio-id>
+*   remove-id &lt;mio-vecchio-id&gt;
 
-*   whole-node-unicast <id-arco> -- <argomento>
+*   whole-node-unicast &lt;id-arco&gt; -- &lt;argomento&gt;
 
-*   whole-node-broadcast <id-arco> [<id-arco> ...] -- <argomento>
+*   whole-node-broadcast &lt;id-arco&gt; [&lt;id-arco&gt; ...] -- &lt;argomento&gt;
 
-*   identity-aware-unicast <id-arco> <mio-id> <suo-id> -- <argomento>
+*   identity-aware-unicast &lt;id-arco&gt; &lt;mio-id&gt; &lt;suo-id&gt; -- &lt;argomento&gt;
 
-*   identity-aware-broadcast <mio-id> <suo-id> [<suo-id> ...] -- <argomento>
+*   identity-aware-broadcast &lt;mio-id&gt; &lt;suo-id&gt; [&lt;suo-id&gt; ...] -- &lt;argomento&gt;
 
 Il significato di comandi e parametri sarà chiarito in seguito.
 
 ### <a name="Creazione_della_identit.2BAOA_principale">Creazione della identità principale
 
-La *identità principale* del nodo viene creata automaticamente dal demone *ntkd* all'inizio della sua attività. Nel caso del programma *neighborhoodclient_, l'utente specifica sulla linea di comando l'identificativo (un intero) da assegnare a tale prima *identità* del nodo.
+La *identità principale* del nodo viene creata automaticamente dal demone *ntkd* all'inizio della sua attività. Nel caso del programma *neighborhoodclient*, l'utente specifica sulla linea di comando l'identificativo (un intero) da assegnare a tale prima *identità* del nodo.
 
 ### <a name="Codice_id-arco">Codice id-arco
 
@@ -379,21 +385,21 @@ A questo punto su questo *arco-identità* potranno passare anche delle comunicaz
 
 Nel demone *ntkd* quando un nodo migra viene creata una nuova identità. In questo proof of concept simuleremo le operazioni che il demone *ntkd* dovrà fare in questi scenari.
 
-A fronte di una migrazione, una nuova *identità* del nodo, chiamiamola *a<sub>j</sub>_, viene creata partendo da una delle sue *identità_, chiamiamola *a<sub>k</sub>_, la quale può essere la *principale* o anche no. Tutti gli *archi-identità* che partivano dalla *a<sub>k</sub>* vengono duplicati automaticamente sulla *a<sub>j</sub>*.
+A fronte di una migrazione, una nuova *identità* del nodo, chiamiamola *a<sub>j</sub>*, viene creata partendo da una delle sue *identità*, chiamiamola *a<sub>k</sub>*, la quale può essere la *principale* o anche no. Tutti gli *archi-identità* che partivano dalla *a<sub>k</sub>* vengono duplicati automaticamente sulla *a<sub>j</sub>*.
 
-Inoltre, un *arco-identità* che collegava *a<sub>k</sub>* ad una identità *b<sub>i</sub>* del nodo diretto vicino *b_, quando viene duplicato sulla *a<sub>j</sub>* la collegherà a *b<sub>i</sub>* solo se *b<sub>i</sub>* non ha partecipato alla stessa migrazione. Se invece *b<sub>i</sub>* ha partecipato alla stessa migrazione, allora il nuovo *arco-identità* collegherà *a<sub>j</sub>* a una nuova identità *b<sub>h</sub>* che è stata creata sul nodo *b* partendo dalla *b<sub>i</sub>*.
+Inoltre, un *arco-identità* che collegava *a<sub>k</sub>* ad una identità *b<sub>i</sub>* del nodo diretto vicino *b*, quando viene duplicato sulla *a<sub>j</sub>* la collegherà a *b<sub>i</sub>* solo se *b<sub>i</sub>* non ha partecipato alla stessa migrazione. Se invece *b<sub>i</sub>* ha partecipato alla stessa migrazione, allora il nuovo *arco-identità* collegherà *a<sub>j</sub>* a una nuova identità *b<sub>h</sub>* che è stata creata sul nodo *b* partendo dalla *b<sub>i</sub>*.
 
 In seguito alcuni *archi-identità* verranno rimossi dalla *a<sub>k</sub>*.
 
 Nel programma *neighborhoodclient* questo evento viene simulato quando l'utente ne fa richiesta sulla console. Vediamo in che modo l'utente che interagisce con il programma *neighborhoodclient* può dare tutte le indicazioni per simulare questo scenario.
 
-Supponiamo di avere i nodi *a_, *b_, *c_, *d_, *e* sui quali è in esecuzione il programma *neighborhoodclient*. Questi nodi sono disposti secondo il disegno:
+Supponiamo di avere i nodi *a*, *b*, *c*, *d*, *e* sui quali è in esecuzione il programma *neighborhoodclient*. Questi nodi sono disposti secondo il disegno:
 
 ![](https://lab.dyne.org/Netsukuku/ita/docs/ModuloNeighborhood/DettagliTecnici?action=AttachFile&do=box&target=grafo1.adraw&member=drawing.png)
 
-Su ogni nodo viene avviato il programma *neighborhoodclient_, specificando sulla linea di comando l'identificativo numerico da assegnare alla prima *identità principale*. Indichiamo queste *identità* (e il relativo numero identificativo) con *a<sub>0</sub>_, *b<sub>0</sub>_, *c<sub>0</sub>_, *d<sub>0</sub>_, *e<sub>0</sub>*.
+Su ogni nodo viene avviato il programma *neighborhoodclient*, specificando sulla linea di comando l'identificativo numerico da assegnare alla prima *identità principale*. Indichiamo queste *identità* (e il relativo numero identificativo) con *a<sub>0</sub>*, *b<sub>0</sub>*, *c<sub>0</sub>*, *d<sub>0</sub>*, *e<sub>0</sub>*.
 
-Dopo un certo tempo, il modulo Neigorhood avrà formato degli archi in base alla topologia rappresentata nel disegno sopra. Questi li indichiamo con *a-b_, *b-c_, *a-c_, *b-e_, *a-d*.
+Dopo un certo tempo, il modulo Neigorhood avrà formato degli archi in base alla topologia rappresentata nel disegno sopra. Questi li indichiamo con *a-b*, *b-c*, *a-c*, *b-e*, *a-d*.
 
 Poi l'utente interagisce dalla console con il programma *neighborhoodclient* in ogni nodo e lo istruisce riguardo la creazione degli *archi-identità_:
 
@@ -463,7 +469,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 
 *   Queste informazioni vanno replicate per ogni *arco-identità* che congiunge ad una *identità* che ha partecipato a questa migrazione
 
-*   Gli altri *archi-identità_, quelli che congiungono ad *identità* che non hanno partecipato a questa migrazione, vanno duplicati esattamente come erano. Quindi a tal riguardo nessuna informazione va passata dall'utente sulla console del nodo *a*.
+*   Gli altri *archi-identità*, quelli che congiungono ad *identità* che non hanno partecipato a questa migrazione, vanno duplicati esattamente come erano. Quindi a tal riguardo nessuna informazione va passata dall'utente sulla console del nodo *a*.
 
 *   Nel dettaglio gli argomenti di questo comando sono:
     *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a*.
