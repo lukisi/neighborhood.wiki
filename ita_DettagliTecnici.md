@@ -22,11 +22,11 @@ L'utilizzatore del modulo Neighborhood per prima cosa inizializza il modulo rich
 
 Dopo istanzia il suo NeighborhoodManager passando al costruttore:
 
-*   La callback per gestire gli IdentityAwareUnicastID (_get_identity_skeleton*).
+*   La callback per gestire gli IdentityAwareUnicastID (*get_identity_skeleton*).
 
-*   La callback per gestire gli IdentityAwareBroadcastID (_get_identity_skeleton_set*).
+*   La callback per gestire gli IdentityAwareBroadcastID (*get_identity_skeleton_set*).
 
-*   Lo skeleton per gestire gli WholeNodeUnicastID e gli WholeNodeBroadcastID (_node_skeleton*).
+*   Lo skeleton per gestire gli WholeNodeUnicastID e gli WholeNodeBroadcastID (*node_skeleton*).
 
 *   Il numero massimo di archi (int *max_arcs*).
 
@@ -91,7 +91,7 @@ Il modulo fornisce i metodi *get_dispatcher* e *get_dispatcher_set* di Neighborh
 
 * * *
 
-Il modulo fornisce i metodi *get_identity* e *get_node_arc* di NeighborhoodManager per permettere al nodo di identificare il vicino (_identità* o *nodo*) che ha inviato un messaggio.
+Il modulo fornisce i metodi *get_identity* e *get_node_arc* di NeighborhoodManager per permettere al nodo di identificare il vicino (*identità* o *nodo*) che ha inviato un messaggio.
 
 * * *
 
@@ -431,7 +431,7 @@ Adesso le *identità* *a<sub>0</sub>* e *b<sub>0</sub>* migrano dando luogo alle
 
 Per simulare questo evento, l'utente effettua queste operazioni:
 
-*   Sulla console del nodo *a* chiede di preparare (_prepare-add-id*) la costituzione della identità *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>*.
+*   Sulla console del nodo *a* chiede di preparare (*prepare-add-id*) la costituzione della identità *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>*.
 
 *   Il nodo fa alcune operazioni e visualizza alcuni risultati. Questi saranno necessari all'utente per orchestrare la migrazione di un cluster: infatti tutti i nodi all'interno del cluster che migra dovranno conoscere questi dati riferiti agli altri nodi del cluster che sono loro diretti vicini.
 *   L'utente fornisce questi argomenti al comando:
@@ -455,7 +455,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 
 *   Analogamente, sulla console del nodo *b* chiede di preparare la costituzione della identità *b<sub>1</sub>* basata sulla precedente *b<sub>0</sub>*.
 
-*   Sulla console del nodo *a* chiede di finalizzare (_finish-add-id*) la costituzione della identità *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>*.
+*   Sulla console del nodo *a* chiede di finalizzare (*finish-add-id*) la costituzione della identità *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>*.
 
 *   Nel fare questa richiesta, specifica inoltre che nella stessa migrazione l'identità *b<sub>0</sub>* che si raggiungeva dall'identità *a<sub>0</sub>* tramite l'arco *a-b* ha dato luogo alla nuova identità *b<sub>1</sub>*.
 
@@ -483,7 +483,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 
 *   Analogamente, sulla console del nodo *b* chiede di finalizzare la costituzione della identità *b<sub>1</sub>* basata sulla precedente *b<sub>0</sub>_; specifica inoltre che nella stessa migrazione l'identità *a<sub>0</sub>* che si raggiungeva dall'identità *b<sub>0</sub>* tramite l'arco *b-a* ha dato luogo alla nuova identità *a<sub>1</sub>* e ha preso in gestione una nuova pseudo-interfaccia con *new_mac_a<sub>0</sub>* e *new_linklocal_a<sub>0</sub>*.
 
-*   Sulla console del nodo *c* chiede la modifica (_change-data-arc*) dei valori MAC e linklocal memorizzati per l'identità peer dell' *arco-identità* sull'arco *c-a* che collega la identità *c<sub>0</sub>* con *a<sub>0</sub>*.
+*   Sulla console del nodo *c* chiede la modifica (*change-data-arc*) dei valori MAC e linklocal memorizzati per l'identità peer dell' *arco-identità* sull'arco *c-a* che collega la identità *c<sub>0</sub>* con *a<sub>0</sub>*.
 
 *   Analogamente, sulla console del nodo *c* chiede la modifica dei valori dell' *arco-identità* sull'arco *c-b* che collega la identità *c<sub>0</sub>* con *b<sub>0</sub>*.
 
@@ -491,7 +491,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 
 *   Analogamente, sulla console del nodo *e* chiede la modifica dei valori dell' *arco-identità* sull'arco *e-b* che collega la identità *e<sub>0</sub>* con *b<sub>0</sub>*.
 
-*   Sulla console del nodo *c* chiede la costituzione (_add-arc*) di un nuovo *arco-identità* sull'arco *c-a* che collega la identità *c<sub>0</sub>* con *a<sub>1</sub>*.
+*   Sulla console del nodo *c* chiede la costituzione (*add-arc*) di un nuovo *arco-identità* sull'arco *c-a* che collega la identità *c<sub>0</sub>* con *a<sub>1</sub>*.
 
 *   Analogamente, sulla console del nodo *c* chiede la costituzione di un nuovo *arco-identità* sull'arco *c-b* che collega la identità *c<sub>0</sub>* con *b<sub>1</sub>*.
 
@@ -505,7 +505,7 @@ In seguito viene rimosso l' *arco-identità* *b<sub>0</sub>_-_e<sub>0</sub>*. Il
 
 Per simulare questo evento, l'utente effettua queste operazioni:
 
-*   Sulla console del nodo *b* chiede la rimozione (_remove-arc*) dell' *arco-identità* che poggia sull'arco *b-e* e collega *b<sub>0</sub>* a *e<sub>0</sub>*. Nel dettaglio gli argomenti di questo comando sono:
+*   Sulla console del nodo *b* chiede la rimozione (*remove-arc*) dell' *arco-identità* che poggia sull'arco *b-e* e collega *b<sub>0</sub>* a *e<sub>0</sub>*. Nel dettaglio gli argomenti di questo comando sono:
 
     *   *b<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *b*.
 
@@ -523,7 +523,7 @@ Infine l'identità *b<sub>0</sub>* si accorge di non essere necessaria alla conn
 
 Per simulare questo evento, l'utente effettua queste operazioni:
 
-*   Sulla console del nodo *b* chiede la rimozione (_remove-id*) della *identità* *b<sub>0</sub>*.
+*   Sulla console del nodo *b* chiede la rimozione (*remove-id*) della *identità* *b<sub>0</sub>*.
 
 *   Sulla console del nodo *a* chiede la rimozione dell' *arco-identità* che poggia sull'arco *a-b* e collega *a<sub>0</sub>* a *b<sub>0</sub>*. Nel dettaglio gli argomenti di questo comando sono:
 
