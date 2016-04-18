@@ -131,9 +131,9 @@ Dopo che è stata fatta la prima misurazione, il modulo emette il segnale *arc_a
 
 Per quanto riguarda la memorizzazione del costo, dopo aver rilevato la prima misurazione l'algoritmo è il seguente:
 
-<pre>. costo_nuovo = <costo appena rilevato>
+`. costo_nuovo = <costo appena rilevato>
 . costo_memorizzato = costo_nuovo
-. costo_ufficiale = costo_memorizzato</pre>
+. costo_ufficiale = costo_memorizzato`
 
 Dopo ogni successiva misurazione l'algoritmo è il seguente:
 
@@ -331,15 +331,15 @@ I comandi che l'utente può dare interattivamente sulla console del programma *n
 *   prepare-add-id <mio-vecchio-id> <mio-nuovo-id>
 
 *   finish-add-id
-    *   [ <id-arco>
+    *   [ &lt;id-arco&gt;
 
-        *   <suo-vecchio-id>
+        *   &lt;suo-vecchio-id&gt;
 
-        *   <suo-nuovo-id>
+        *   &lt;suo-nuovo-id&gt;
 
-        *   <suo-vecchio-id-new-mac>
+        *   &lt;suo-vecchio-id-new-mac&gt;
 
-        *   <suo-vecchio-id-new-linklocal>] [...]
+        *   &lt;suo-vecchio-id-new-linklocal&gt;] [...]
 
 *   remove-arc <id-arco> <mio-id> <suo-id>
 
