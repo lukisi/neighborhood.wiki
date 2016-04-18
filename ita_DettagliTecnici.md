@@ -22,17 +22,17 @@ L'utilizzatore del modulo Neighborhood per prima cosa inizializza il modulo rich
 
 Dopo istanzia il suo NeighborhoodManager passando al costruttore:
 
-*   La callback per gestire gli IdentityAwareUnicastID (_get_identity_skeleton_).
+*   La callback per gestire gli IdentityAwareUnicastID (_get_identity_skeleton*).
 
-*   La callback per gestire gli IdentityAwareBroadcastID (_get_identity_skeleton_set_).
+*   La callback per gestire gli IdentityAwareBroadcastID (_get_identity_skeleton_set*).
 
-*   Lo skeleton per gestire gli WholeNodeUnicastID e gli WholeNodeBroadcastID (_node_skeleton_).
+*   Lo skeleton per gestire gli WholeNodeUnicastID e gli WholeNodeBroadcastID (_node_skeleton*).
 
-*   Il numero massimo di archi (int *max_arcs_).
+*   Il numero massimo di archi (int *max_arcs*).
 
-*   La stub factory (istanza di INeighborhoodStubFactory *stub_factory_).
+*   La stub factory (istanza di INeighborhoodStubFactory *stub_factory*).
 
-*   Il manager di indirizzi (istanza di INeighborhoodIPRouteManager *ip_mgr_).
+*   Il manager di indirizzi (istanza di INeighborhoodIPRouteManager *ip_mgr*).
 
 Dopo, per ogni interfaccia di rete che intende gestire, richiama sul NeighborhoodManager il metodo *start_monitor(nic)_, dove *nic* è una INeighborhoodNetworkInterface.
 
@@ -91,15 +91,15 @@ Il modulo fornisce i metodi *get_dispatcher* e *get_dispatcher_set* di Neighborh
 
 * * *
 
-Il modulo fornisce i metodi *get_identity* e *get_node_arc* di NeighborhoodManager per permettere al nodo di identificare il vicino (_identità* o *nodo_) che ha inviato un messaggio.
+Il modulo fornisce i metodi *get_identity* e *get_node_arc* di NeighborhoodManager per permettere al nodo di identificare il vicino (_identità* o *nodo*) che ha inviato un messaggio.
 
 * * *
 
-Il modulo permette di ottenere uno stub per inviare un messaggio reliable ad un vicino tramite un arco (o un *arco-identità_) con il metodo *get_stub_whole_node_unicast* (o *get_stub_identity_aware_unicast_) di NeighborhoodManager.
+Il modulo permette di ottenere uno stub per inviare un messaggio reliable ad un vicino tramite un arco (o un *arco-identità*) con il metodo *get_stub_whole_node_unicast* (o *get_stub_identity_aware_unicast*) di NeighborhoodManager.
 
 * * *
 
-Il modulo permette di ottenere uno stub per inviare un messaggio in broadcast con i metodi *get_stub_whole_node_broadcast* (e *get_stub_identity_aware_broadcast_) di NeighborhoodManager.
+Il modulo permette di ottenere uno stub per inviare un messaggio in broadcast con i metodi *get_stub_whole_node_broadcast* (e *get_stub_identity_aware_broadcast*) di NeighborhoodManager.
 
 * * *
 
@@ -111,7 +111,7 @@ Quando viene istanziato il NeighborhoodManager il modulo genera il suo Neighborh
 
 Quando viene chiamato il metodo *start_monitor* sulla istanza di NeighborhoodManager, il modulo inizia a gestire una interfaccia di rete. Di essa riceve il nome e il MAC address. Per prima cosa verifica che questi valori siano univoci. Cicla le interfacce che ha già in gestione; se una ha gli stessi valori per nome e MAC allora ignora questa richiesta che è un duplicato; se una ha lo stesso MAC e nome diverso oppure lo stesso nome e MAC diverso allora il modulo va in errore fatale.
 
-Il modulo, per ogni interfaccia che inizia a gestire, memorizza il suo nome e il suo MAC address e genera e memorizza un indirizzo locale di scheda. Usa l'oggetto [INeighborhoodIPRouteManager](/Netsukuku/ita/docs/ModuloNeighborhood/Requisiti#INeighborhoodIPRouteManager) per impostare l'indirizzo generato. Poi emette il segnale *nic_address_set_.
+Il modulo, per ogni interfaccia che inizia a gestire, memorizza il suo nome e il suo MAC address e genera e memorizza un indirizzo locale di scheda. Usa l'oggetto [INeighborhoodIPRouteManager](/Netsukuku/ita/docs/ModuloNeighborhood/Requisiti#INeighborhoodIPRouteManager) per impostare l'indirizzo generato. Poi emette il segnale *nic_address_set*.
 
 Poi avvia una tasklet nella quale invia un broadcast_to_dev (cioè un broadcast solo su quella interfaccia di rete) con il messaggio "ci sono io" indicando il suo NeighborhoodNodeID, il MAC della interfaccia e il suo indirizzo locale di scheda. Poi ripete lo stesso messaggio con bassa frequenza, ogni minuto.
 
@@ -161,14 +161,14 @@ Il metodo riceve questi parametri:
 
 *   opzionalmente una istanza di IAckCommunicator.
 
-Un IBroadcastID può avere diverse forme per identificare quali nodi diretti vicini (o quali loro *identità_) siano i destinatari del messaggio. Individuiamo queste possibili classi che implementano IBroadcastID:
+Un IBroadcastID può avere diverse forme per identificare quali nodi diretti vicini (o quali loro *identità*) siano i destinatari del messaggio. Individuiamo queste possibili classi che implementano IBroadcastID:
 
-*   EveryWholeNodeBroadcastID. Indica che tutti i nodi che ricevono sono i destinatari del messaggio *di nodo_.
+*   EveryWholeNodeBroadcastID. Indica che tutti i nodi che ricevono sono i destinatari del messaggio *di nodo*.
 
 *   Questo è usato dal modulo Neighborhood per i messaggi "ci sono io".
-*   WholeNodeBroadcastID. Contiene un set di NeighborhoodNodeID. Indica che solo quei nodi sono i destinatari del messaggio *di nodo_.
+*   WholeNodeBroadcastID. Contiene un set di NeighborhoodNodeID. Indica che solo quei nodi sono i destinatari del messaggio *di nodo*.
 
-*   IdentityAwareBroadcastID. Contiene un set di NodeID. Indica che solo quelle *identità* sono i destinatari del messaggio *di identità_.
+*   IdentityAwareBroadcastID. Contiene un set di NodeID. Indica che solo quelle *identità* sono i destinatari del messaggio *di identità*.
 
 Quando il modulo neighborhood (NeighborhoodManager) vuole inviare un messaggio in broadcast:
 
@@ -202,9 +202,9 @@ Il modulo può aver bisogno internamente di comunicare con i suoi vicini e per q
 
 Uno stub è necessario al modulo Neighborhood quando deve trasmettere un messaggio in broadcast per rilevare nuovi archi o nodi. In questa occasione quello che serve è un EveryWholeNodeBroadcastID. E non serve un INeighborhoodMissingArcHandler.
 
-Quando uno stub è necessario ad un modulo *di nodo* (che non sia il Neighborhood) quel modulo (o comunque l'utilizzatore del modulo Neighborhood) deve indicare quali nodi vanno raggiunti. Deve cioè fornire un set di INeighborhoodArc da cui il modulo Neighborhood estrapola un set di NeighborhoodNodeID con cui compone un WholeNodeBroadcastID. Può inoltre fornire un INeighborhoodMissingArcHandler. Il metodo pubblico di NeighborhoodManager a questo scopo è *get_stub_whole_node_broadcast_.
+Quando uno stub è necessario ad un modulo *di nodo* (che non sia il Neighborhood) quel modulo (o comunque l'utilizzatore del modulo Neighborhood) deve indicare quali nodi vanno raggiunti. Deve cioè fornire un set di INeighborhoodArc da cui il modulo Neighborhood estrapola un set di NeighborhoodNodeID con cui compone un WholeNodeBroadcastID. Può inoltre fornire un INeighborhoodMissingArcHandler. Il metodo pubblico di NeighborhoodManager a questo scopo è *get_stub_whole_node_broadcast*.
 
-Quando uno stub è necessario ad un modulo *di identità* quel modulo (o comunque l'utilizzatore del modulo Neighborhood) deve indicare quali *identità* vanno raggiunte. Deve cioè fornire un set di NodeID con cui il modulo Neighborhood compone un IdentityAwareBroadcastID. Può inoltre fornire un INeighborhoodMissingArcHandler. Il metodo pubblico di NeighborhoodManager a questo scopo è *get_stub_identity_aware_broadcast_.
+Quando uno stub è necessario ad un modulo *di identità* quel modulo (o comunque l'utilizzatore del modulo Neighborhood) deve indicare quali *identità* vanno raggiunte. Deve cioè fornire un set di NodeID con cui il modulo Neighborhood compone un IdentityAwareBroadcastID. Può inoltre fornire un INeighborhoodMissingArcHandler. Il metodo pubblico di NeighborhoodManager a questo scopo è *get_stub_identity_aware_broadcast*.
 
 ## <a name="Produzione_di_uno_stub_per_inviare_un_messaggio_UDP_in_unicast"></a>Produzione di uno stub per inviare un messaggio UDP in unicast
 
@@ -217,7 +217,7 @@ L'interfaccia INeighborhoodStubFactory permette permette con il metodo get_unnic
 
 Un IUnicastID prodotto per un messaggio da trasmettere in UDP ha solo una forma:
 
-*   NoArcWholeNodeUnicastID. Contiene il NeighborhoodNodeID e il MAC address a cui il messaggio è indirizzato. Solo il nodo che ha quel NeighborhoodNodeID e solo quando riceve il messaggio attraverso quella interfaccia, si riconosce come destinatario del messaggio *di nodo_. Anche se l'arco non esiste ancora.
+*   NoArcWholeNodeUnicastID. Contiene il NeighborhoodNodeID e il MAC address a cui il messaggio è indirizzato. Solo il nodo che ha quel NeighborhoodNodeID e solo quando riceve il messaggio attraverso quella interfaccia, si riconosce come destinatario del messaggio *di nodo*. Anche se l'arco non esiste ancora.
 
 *   Questo è usato esclusivamente dal modulo Neighborhood, per i messaggi "facciamo un arco" e "rimuovi un arco".
 
@@ -234,7 +234,7 @@ L'interfaccia INeighborhoodStubFactory permette con il metodo get_tcp al modulo 
 *   l'indirizzo di scheda del vicino su quell'arco (vedi sotto);
 *   un boolean per indicare se si vuole attendere la processazione.
 
-Un IUnicastID prodotto per un messaggio da trasmettere in TCP può avere diverse forme per identificare quale nodo diretto vicino (o quale sua *identità_) sia il destinatario del messaggio. Individuiamo queste possibili classi che implementano IUnicastID:
+Un IUnicastID prodotto per un messaggio da trasmettere in TCP può avere diverse forme per identificare quale nodo diretto vicino (o quale sua *identità*) sia il destinatario del messaggio. Individuiamo queste possibili classi che implementano IUnicastID:
 
 *   WholeNodeUnicastID. Non contiene dati, comunque il messaggio è in TCP quindi sarà processato da un solo nodo e una sola volta.
 *   IdentityAwareUnicastID. Contiene un NodeID.
@@ -288,17 +288,17 @@ Durante l'esecuzione del programma, l'utente può verificare che le rotte verso 
 
 Il programma consente anche di verificare il modus operandi che è stato individuato (e descritto nel documento di analisi) per realizzare:
 
-*   La creazione di una nuova *identità_.
+*   La creazione di una nuova *identità*.
 
-*   La creazione di un *arco-identita_.
+*   La creazione di un *arco-identita*.
 
-*   La rimozione di un *arco-identità_.
+*   La rimozione di un *arco-identità*.
 
-*   La rimozione di una vecchia *identità_.
+*   La rimozione di una vecchia *identità*.
 
-Questo programma crea e rimuove anche i network namespace e le pseudo-interfacce da assegnare alle *identità* che il nodo assume, distinte dalla *principale_.
+Questo programma crea e rimuove anche i network namespace e le pseudo-interfacce da assegnare alle *identità* che il nodo assume, distinte dalla *principale*.
 
-Il programma fornisce anche una classe che prevede dei metodi remoti come *modulo di identità* e una che prevede dei metodi remoti come *modulo di nodo_. Tali classi usano il modulo Neighborhood per gestire le comunicazioni lato client e lato server, L'utente può verificare che un metodo remoto può essere chiamato da un nodo su un suo diretto vicino. Nel caso del *modulo di identità* può verificare che la giusta *identità* reagisce sul nodo vicino, ma solo se il corrispettivo *arco-identità* è presente.
+Il programma fornisce anche una classe che prevede dei metodi remoti come *modulo di identità* e una che prevede dei metodi remoti come *modulo di nodo*. Tali classi usano il modulo Neighborhood per gestire le comunicazioni lato client e lato server, L'utente può verificare che un metodo remoto può essere chiamato da un nodo su un suo diretto vicino. Nel caso del *modulo di identità* può verificare che la giusta *identità* reagisce sul nodo vicino, ma solo se il corrispettivo *arco-identità* è presente.
 
 Inoltre il programma interattivamente consente di chiedere al modulo Neighborhood le informazioni che ha raccolto e mostrarle all'utente.
 
@@ -361,83 +361,83 @@ La *identità principale* del nodo viene creata automaticamente dal demone *ntkd
 
 ### <a name="Codice_id-arco">Codice id-arco
 
-Quando il modulo Neighborhood segnala al programma *neighborhoodclient* che ha realizzato un arco, questo programma gli assegna un numero identificativo che chiamiamo *id-arco* e lo mostra sulla console all'utente. Questo numero serve solo all'utente per indicare nei suoi comandi quel particolare arco. Non ha un suo corrispettivo in nessun concetto applicabile al demone *ntkd_.
+Quando il modulo Neighborhood segnala al programma *neighborhoodclient* che ha realizzato un arco, questo programma gli assegna un numero identificativo che chiamiamo *id-arco* e lo mostra sulla console all'utente. Questo numero serve solo all'utente per indicare nei suoi comandi quel particolare arco. Non ha un suo corrispettivo in nessun concetto applicabile al demone *ntkd*.
 
 ### <a name="Archi_identit.2BAOA-">Archi identità
 
-Quando un nodo rileva un diretto vicino tramite una sua interfaccia e forma con esso un arco, su quell'arco non appoggia immediatamente nessun *arco-identità_. Su quell'arco possono da subito passare delle comunicazioni del *modulo di nodo_.
+Quando un nodo rileva un diretto vicino tramite una sua interfaccia e forma con esso un arco, su quell'arco non appoggia immediatamente nessun *arco-identità*. Su quell'arco possono da subito passare delle comunicazioni del *modulo di nodo*.
 
 È l'utilizzatore del modulo Neighborhood, in questo caso il programma *neighborhoodclient* su istruzione dell'utente, a decidere quali *archi-identità* formare.
 
-Ad esempio, supponiamo che il programma *neighborhoodclient* è stato avviato sul nodo *a* indicando come identificativo della sua identità principale il numero 123\. Sul nodo *b* è stato avviato indicando come identificativo della sua identità principale il numero 456\. Dopo un po' il programma *neighborhoodclient* segnala sulla console del nodo *a* di aver realizzato un arco *id-arco=1* con il nodo *b* (sulla console comparirà il MAC address della interfaccia di rete end-point dell'arco e l'utente saprà riconoscere il nodo *b_).
+Ad esempio, supponiamo che il programma *neighborhoodclient* è stato avviato sul nodo *a* indicando come identificativo della sua identità principale il numero 123\. Sul nodo *b* è stato avviato indicando come identificativo della sua identità principale il numero 456\. Dopo un po' il programma *neighborhoodclient* segnala sulla console del nodo *a* di aver realizzato un arco *id-arco=1* con il nodo *b* (sulla console comparirà il MAC address della interfaccia di rete end-point dell'arco e l'utente saprà riconoscere il nodo *b*).
 
-A questo punto l'utente in via interattiva sulla console del programma in esecuzione sul nodo *a* chiederà di formare sull'arco *id-arco=1* un *arco-identità* tra 123 e 456, specificando anche che l'interfaccia di rete (reale o pseudo) assegnata all'identità 456 del nodo peer ha il MAC address *"XX:XX:...XX"* e l'indirizzo di scheda *"169.254..."_. Cosa analoga sulla console del nodo *b* che avrà anch'esso indicato la formazione dell'arco.
+A questo punto l'utente in via interattiva sulla console del programma in esecuzione sul nodo *a* chiederà di formare sull'arco *id-arco=1* un *arco-identità* tra 123 e 456, specificando anche che l'interfaccia di rete (reale o pseudo) assegnata all'identità 456 del nodo peer ha il MAC address *"XX:XX:...XX"* e l'indirizzo di scheda *"169.254..."*. Cosa analoga sulla console del nodo *b* che avrà anch'esso indicato la formazione dell'arco.
 
-A questo punto su questo *arco-identità* potranno passare anche delle comunicazioni del *modulo di identità_.
+A questo punto su questo *arco-identità* potranno passare anche delle comunicazioni del *modulo di identità*.
 
 ### <a name="Creazione_di_nuove_identit.2BAOA.2C_rimozione_di_vecchie_identit.2BAOA-">Creazione di nuove identità, rimozione di vecchie identità
 
 Nel demone *ntkd* quando un nodo migra viene creata una nuova identità. In questo proof of concept simuleremo le operazioni che il demone *ntkd* dovrà fare in questi scenari.
 
-A fronte di una migrazione, una nuova *identità* del nodo, chiamiamola *a<sub>j</sub>_, viene creata partendo da una delle sue *identità_, chiamiamola *a<sub>k</sub>_, la quale può essere la *principale* o anche no. Tutti gli *archi-identità* che partivano dalla *a<sub>k</sub>* vengono duplicati automaticamente sulla *a<sub>j</sub>_.
+A fronte di una migrazione, una nuova *identità* del nodo, chiamiamola *a<sub>j</sub>_, viene creata partendo da una delle sue *identità_, chiamiamola *a<sub>k</sub>_, la quale può essere la *principale* o anche no. Tutti gli *archi-identità* che partivano dalla *a<sub>k</sub>* vengono duplicati automaticamente sulla *a<sub>j</sub>*.
 
-Inoltre, un *arco-identità* che collegava *a<sub>k</sub>* ad una identità *b<sub>i</sub>* del nodo diretto vicino *b_, quando viene duplicato sulla *a<sub>j</sub>* la collegherà a *b<sub>i</sub>* solo se *b<sub>i</sub>* non ha partecipato alla stessa migrazione. Se invece *b<sub>i</sub>* ha partecipato alla stessa migrazione, allora il nuovo *arco-identità* collegherà *a<sub>j</sub>* a una nuova identità *b<sub>h</sub>* che è stata creata sul nodo *b* partendo dalla *b<sub>i</sub>_.
+Inoltre, un *arco-identità* che collegava *a<sub>k</sub>* ad una identità *b<sub>i</sub>* del nodo diretto vicino *b_, quando viene duplicato sulla *a<sub>j</sub>* la collegherà a *b<sub>i</sub>* solo se *b<sub>i</sub>* non ha partecipato alla stessa migrazione. Se invece *b<sub>i</sub>* ha partecipato alla stessa migrazione, allora il nuovo *arco-identità* collegherà *a<sub>j</sub>* a una nuova identità *b<sub>h</sub>* che è stata creata sul nodo *b* partendo dalla *b<sub>i</sub>*.
 
-In seguito alcuni *archi-identità* verranno rimossi dalla *a<sub>k</sub>_.
+In seguito alcuni *archi-identità* verranno rimossi dalla *a<sub>k</sub>*.
 
 Nel programma *neighborhoodclient* questo evento viene simulato quando l'utente ne fa richiesta sulla console. Vediamo in che modo l'utente che interagisce con il programma *neighborhoodclient* può dare tutte le indicazioni per simulare questo scenario.
 
-Supponiamo di avere i nodi *a_, *b_, *c_, *d_, *e* sui quali è in esecuzione il programma *neighborhoodclient_. Questi nodi sono disposti secondo il disegno:
+Supponiamo di avere i nodi *a_, *b_, *c_, *d_, *e* sui quali è in esecuzione il programma *neighborhoodclient*. Questi nodi sono disposti secondo il disegno:
 
 ![](https://lab.dyne.org/Netsukuku/ita/docs/ModuloNeighborhood/DettagliTecnici?action=AttachFile&do=box&target=grafo1.adraw&member=drawing.png)
 
-Su ogni nodo viene avviato il programma *neighborhoodclient_, specificando sulla linea di comando l'identificativo numerico da assegnare alla prima *identità principale_. Indichiamo queste *identità* (e il relativo numero identificativo) con *a<sub>0</sub>_, *b<sub>0</sub>_, *c<sub>0</sub>_, *d<sub>0</sub>_, *e<sub>0</sub>_.
+Su ogni nodo viene avviato il programma *neighborhoodclient_, specificando sulla linea di comando l'identificativo numerico da assegnare alla prima *identità principale*. Indichiamo queste *identità* (e il relativo numero identificativo) con *a<sub>0</sub>_, *b<sub>0</sub>_, *c<sub>0</sub>_, *d<sub>0</sub>_, *e<sub>0</sub>*.
 
-Dopo un certo tempo, il modulo Neigorhood avrà formato degli archi in base alla topologia rappresentata nel disegno sopra. Questi li indichiamo con *a-b_, *b-c_, *a-c_, *b-e_, *a-d_.
+Dopo un certo tempo, il modulo Neigorhood avrà formato degli archi in base alla topologia rappresentata nel disegno sopra. Questi li indichiamo con *a-b_, *b-c_, *a-c_, *b-e_, *a-d*.
 
 Poi l'utente interagisce dalla console con il programma *neighborhoodclient* in ogni nodo e lo istruisce riguardo la creazione degli *archi-identità_:
 
-*   *a<sub>0</sub>-b<sub>0</sub>* si appoggia sull'arco *a-b_.
+*   *a<sub>0</sub>-b<sub>0</sub>* si appoggia sull'arco *a-b*.
 
 *   Quindi le istruzioni a tal riguardo sono date sulla console del nodo *a* e su quella del nodo *b* in questo modo:
 
-    *   Sul nodo *a* l'utente dice: crea sull'arco *a-b* un *arco-identità* dalla mia identità *a<sub>0</sub>* alla sua *identità* *b<sub>0</sub>_; specifica anche che la *identità b<sub>0</sub>* gestisce questo *arco-identità* con l'interfaccia il cui MAC è *XX* e il cui indirizzo link-local è *YY_. Nel dettaglio gli argomenti di questo comando sono:
+    *   Sul nodo *a* l'utente dice: crea sull'arco *a-b* un *arco-identità* dalla mia identità *a<sub>0</sub>* alla sua *identità* *b<sub>0</sub>_; specifica anche che la *identità b<sub>0</sub>* gestisce questo *arco-identità* con l'interfaccia il cui MAC è *XX* e il cui indirizzo link-local è *YY*. Nel dettaglio gli argomenti di questo comando sono:
 
         *   *a-b* - l'identificativo *id-arco* dell'arco.
 
-        *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a_.
+        *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a*.
 
-        *   *b<sub>0</sub>* - il numero identificativo dell'identità di destinazione nel nodo *b_.
+        *   *b<sub>0</sub>* - il numero identificativo dell'identità di destinazione nel nodo *b*.
 
         *   *XX* - il MAC address dell'interfaccia gestitsa dall'identità *b<sub>0</sub>* su questo arco.
 
         *   *YY* - l'indirizzo link-local dell'interfaccia gestitsa dall'identità *b<sub>0</sub>* su questo arco.
 
-    *   Sul nodo *b* l'utente dice: crea sull'arco *b-a* un *arco-identità* dalla mia identità *b<sub>0</sub>* alla sua *identità* *a<sub>0</sub>* con il MAC *QQ* e il link-local *WW_.
+    *   Sul nodo *b* l'utente dice: crea sull'arco *b-a* un *arco-identità* dalla mia identità *b<sub>0</sub>* alla sua *identità* *a<sub>0</sub>* con il MAC *QQ* e il link-local *WW*.
 
-*   In modo analogo sui seguenti *archi-identità_.
+*   In modo analogo sui seguenti *archi-identità*.
 
-*   *b<sub>0</sub>-c<sub>0</sub>* si appoggia sull'arco *b-c_.
+*   *b<sub>0</sub>-c<sub>0</sub>* si appoggia sull'arco *b-c*.
 
-*   *a<sub>0</sub>-c<sub>0</sub>* si appoggia sull'arco *a-c_.
+*   *a<sub>0</sub>-c<sub>0</sub>* si appoggia sull'arco *a-c*.
 
-*   *b<sub>0</sub>-e<sub>0</sub>* si appoggia sull'arco *b-e_.
+*   *b<sub>0</sub>-e<sub>0</sub>* si appoggia sull'arco *b-e*.
 
-*   *a<sub>0</sub>-d<sub>0</sub>* si appoggia sull'arco *a-d_.
+*   *a<sub>0</sub>-d<sub>0</sub>* si appoggia sull'arco *a-d*.
 
 ![](https://lab.dyne.org/Netsukuku/ita/docs/ModuloNeighborhood/DettagliTecnici?action=AttachFile&do=box&target=grafo2.adraw&member=drawing.png)
 
-Adesso le *identità* *a<sub>0</sub>* e *b<sub>0</sub>* migrano dando luogo alle nuove *identità* *a<sub>1</sub>* e *b<sub>1</sub>* che diventano le *identità principali* dei nodi *a* e *b_.
+Adesso le *identità* *a<sub>0</sub>* e *b<sub>0</sub>* migrano dando luogo alle nuove *identità* *a<sub>1</sub>* e *b<sub>1</sub>* che diventano le *identità principali* dei nodi *a* e *b*.
 
 Per simulare questo evento, l'utente effettua queste operazioni:
 
-*   Sulla console del nodo *a* chiede di preparare (_prepare-add-id_) la costituzione della identità *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>_.
+*   Sulla console del nodo *a* chiede di preparare (_prepare-add-id*) la costituzione della identità *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>*.
 
 *   Il nodo fa alcune operazioni e visualizza alcuni risultati. Questi saranno necessari all'utente per orchestrare la migrazione di un cluster: infatti tutti i nodi all'interno del cluster che migra dovranno conoscere questi dati riferiti agli altri nodi del cluster che sono loro diretti vicini.
 *   L'utente fornisce questi argomenti al comando:
-    *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a_.
+    *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a*.
 
-    *   *a<sub>1</sub>* - il numero identificativo della nuova identità nel nodo *a_.
+    *   *a<sub>1</sub>* - il numero identificativo della nuova identità nel nodo *a*.
 
 *   Il nodo *a* mostra a video questi dati:
 
@@ -445,30 +445,30 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 
         *   *dev* - Il nome dell'interfaccia reale.
 
-        *   *mac* - L'indirizzo MAC dell'interfaccia reale *dev_.
+        *   *mac* - L'indirizzo MAC dell'interfaccia reale *dev*.
 
-        *   *new_dev* - Il nome della pseudo-interfaccia che usa *dev_.
+        *   *new_dev* - Il nome della pseudo-interfaccia che usa *dev*.
 
-        *   *new_mac* - L'indirizzo MAC della nuova pseudo-interfaccia *new_dev_.
+        *   *new_mac* - L'indirizzo MAC della nuova pseudo-interfaccia *new_dev*.
 
-        *   *new_linklocal* - L'indirizzo link-local che verrà assegnato alla nuova pseudo-interfaccia *new_dev_.
+        *   *new_linklocal* - L'indirizzo link-local che verrà assegnato alla nuova pseudo-interfaccia *new_dev*.
 
-*   Analogamente, sulla console del nodo *b* chiede di preparare la costituzione della identità *b<sub>1</sub>* basata sulla precedente *b<sub>0</sub>_.
+*   Analogamente, sulla console del nodo *b* chiede di preparare la costituzione della identità *b<sub>1</sub>* basata sulla precedente *b<sub>0</sub>*.
 
-*   Sulla console del nodo *a* chiede di finalizzare (_finish-add-id_) la costituzione della identità *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>_.
+*   Sulla console del nodo *a* chiede di finalizzare (_finish-add-id*) la costituzione della identità *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>*.
 
-*   Nel fare questa richiesta, specifica inoltre che nella stessa migrazione l'identità *b<sub>0</sub>* che si raggiungeva dall'identità *a<sub>0</sub>* tramite l'arco *a-b* ha dato luogo alla nuova identità *b<sub>1</sub>_.
+*   Nel fare questa richiesta, specifica inoltre che nella stessa migrazione l'identità *b<sub>0</sub>* che si raggiungeva dall'identità *a<sub>0</sub>* tramite l'arco *a-b* ha dato luogo alla nuova identità *b<sub>1</sub>*.
 
-*   Si noti che in questo caso l'identità *b<sub>0</sub>* si raggiungeva dall'identità *a<sub>0</sub>* solo tramite l'arco *a-b_. Potevano però anche esserci molti archi che collegavano *a<sub>0</sub>* a *b<sub>0</sub>_. Per ognuno di questi archi, il nodo *a* va informato di quali sono i dati (indirizzo MAC e link-local) della nuova pseudo-interfaccia di rete che è gestita adesso dall'identità *b<sub>0</sub>_. I vecchi dati vanno ora associati alla identità *b<sub>1</sub>_.
+*   Si noti che in questo caso l'identità *b<sub>0</sub>* si raggiungeva dall'identità *a<sub>0</sub>* solo tramite l'arco *a-b*. Potevano però anche esserci molti archi che collegavano *a<sub>0</sub>* a *b<sub>0</sub>*. Per ognuno di questi archi, il nodo *a* va informato di quali sono i dati (indirizzo MAC e link-local) della nuova pseudo-interfaccia di rete che è gestita adesso dall'identità *b<sub>0</sub>*. I vecchi dati vanno ora associati alla identità *b<sub>1</sub>*.
 
 *   Queste informazioni vanno replicate per ogni *arco-identità* che congiunge ad una *identità* che ha partecipato a questa migrazione
 
-*   Gli altri *archi-identità_, quelli che congiungono ad *identità* che non hanno partecipato a questa migrazione, vanno duplicati esattamente come erano. Quindi a tal riguardo nessuna informazione va passata dall'utente sulla console del nodo *a_.
+*   Gli altri *archi-identità_, quelli che congiungono ad *identità* che non hanno partecipato a questa migrazione, vanno duplicati esattamente come erano. Quindi a tal riguardo nessuna informazione va passata dall'utente sulla console del nodo *a*.
 
 *   Nel dettaglio gli argomenti di questo comando sono:
-    *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a_.
+    *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a*.
 
-    *   *a<sub>1</sub>* - il numero identificativo della nuova identità nel nodo *a_.
+    *   *a<sub>1</sub>* - il numero identificativo della nuova identità nel nodo *a*.
 
     *   un set di associazioni, ognuna delle quali è una struttura dati che contiene:
         *   *a-b* - l'identificativo *id-arco* dell'arco.
@@ -477,43 +477,43 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 
         *   *b<sub>1</sub>* - il numero identificativo della nuova identità del nodo collegato, che ha migrato con noi.
 
-        *   *new_mac_b<sub>0</sub>* - l'indirizzo MAC della nuova pseudo-interfaccia gestita da *b<sub>0</sub>_.
+        *   *new_mac_b<sub>0</sub>* - l'indirizzo MAC della nuova pseudo-interfaccia gestita da *b<sub>0</sub>*.
 
-        *   *new_linklocal_b<sub>0</sub>* - l'indirizzo link-local della nuova pseudo-interfaccia gestita da *b<sub>0</sub>_.
+        *   *new_linklocal_b<sub>0</sub>* - l'indirizzo link-local della nuova pseudo-interfaccia gestita da *b<sub>0</sub>*.
 
-*   Analogamente, sulla console del nodo *b* chiede di finalizzare la costituzione della identità *b<sub>1</sub>* basata sulla precedente *b<sub>0</sub>_; specifica inoltre che nella stessa migrazione l'identità *a<sub>0</sub>* che si raggiungeva dall'identità *b<sub>0</sub>* tramite l'arco *b-a* ha dato luogo alla nuova identità *a<sub>1</sub>* e ha preso in gestione una nuova pseudo-interfaccia con *new_mac_a<sub>0</sub>* e *new_linklocal_a<sub>0</sub>_.
+*   Analogamente, sulla console del nodo *b* chiede di finalizzare la costituzione della identità *b<sub>1</sub>* basata sulla precedente *b<sub>0</sub>_; specifica inoltre che nella stessa migrazione l'identità *a<sub>0</sub>* che si raggiungeva dall'identità *b<sub>0</sub>* tramite l'arco *b-a* ha dato luogo alla nuova identità *a<sub>1</sub>* e ha preso in gestione una nuova pseudo-interfaccia con *new_mac_a<sub>0</sub>* e *new_linklocal_a<sub>0</sub>*.
 
-*   Sulla console del nodo *c* chiede la modifica (_change-data-arc_) dei valori MAC e linklocal memorizzati per l'identità peer dell' *arco-identità* sull'arco *c-a* che collega la identità *c<sub>0</sub>* con *a<sub>0</sub>_.
+*   Sulla console del nodo *c* chiede la modifica (_change-data-arc*) dei valori MAC e linklocal memorizzati per l'identità peer dell' *arco-identità* sull'arco *c-a* che collega la identità *c<sub>0</sub>* con *a<sub>0</sub>*.
 
-*   Analogamente, sulla console del nodo *c* chiede la modifica dei valori dell' *arco-identità* sull'arco *c-b* che collega la identità *c<sub>0</sub>* con *b<sub>0</sub>_.
+*   Analogamente, sulla console del nodo *c* chiede la modifica dei valori dell' *arco-identità* sull'arco *c-b* che collega la identità *c<sub>0</sub>* con *b<sub>0</sub>*.
 
-*   Analogamente, sulla console del nodo *d* chiede la modifica dei valori dell' *arco-identità* sull'arco *d-a* che collega la identità *d<sub>0</sub>* con *a<sub>0</sub>_.
+*   Analogamente, sulla console del nodo *d* chiede la modifica dei valori dell' *arco-identità* sull'arco *d-a* che collega la identità *d<sub>0</sub>* con *a<sub>0</sub>*.
 
-*   Analogamente, sulla console del nodo *e* chiede la modifica dei valori dell' *arco-identità* sull'arco *e-b* che collega la identità *e<sub>0</sub>* con *b<sub>0</sub>_.
+*   Analogamente, sulla console del nodo *e* chiede la modifica dei valori dell' *arco-identità* sull'arco *e-b* che collega la identità *e<sub>0</sub>* con *b<sub>0</sub>*.
 
-*   Sulla console del nodo *c* chiede la costituzione (_add-arc_) di un nuovo *arco-identità* sull'arco *c-a* che collega la identità *c<sub>0</sub>* con *a<sub>1</sub>_.
+*   Sulla console del nodo *c* chiede la costituzione (_add-arc*) di un nuovo *arco-identità* sull'arco *c-a* che collega la identità *c<sub>0</sub>* con *a<sub>1</sub>*.
 
-*   Analogamente, sulla console del nodo *c* chiede la costituzione di un nuovo *arco-identità* sull'arco *c-b* che collega la identità *c<sub>0</sub>* con *b<sub>1</sub>_.
+*   Analogamente, sulla console del nodo *c* chiede la costituzione di un nuovo *arco-identità* sull'arco *c-b* che collega la identità *c<sub>0</sub>* con *b<sub>1</sub>*.
 
-*   Analogamente, sulla console del nodo *d* chiede la costituzione di un nuovo *arco-identità* sull'arco *d-a* che collega la identità *d<sub>0</sub>* con *a<sub>1</sub>_.
+*   Analogamente, sulla console del nodo *d* chiede la costituzione di un nuovo *arco-identità* sull'arco *d-a* che collega la identità *d<sub>0</sub>* con *a<sub>1</sub>*.
 
-*   Analogamente, sulla console del nodo *e* chiede la costituzione di un nuovo *arco-identità* sull'arco *e-b* che collega la identità *e<sub>0</sub>* con *b<sub>1</sub>_.
+*   Analogamente, sulla console del nodo *e* chiede la costituzione di un nuovo *arco-identità* sull'arco *e-b* che collega la identità *e<sub>0</sub>* con *b<sub>1</sub>*.
 
 ![](https://lab.dyne.org/Netsukuku/ita/docs/ModuloNeighborhood/DettagliTecnici?action=AttachFile&do=box&target=grafo3.adraw&member=drawing.png)
 
-In seguito viene rimosso l' *arco-identità* *b<sub>0</sub>_-_e<sub>0</sub>_. Il motivo di questa rimozione è spiegato nel documento del modulo QSPN, riguarda i cluster di nodi e le *identità di connettività_.
+In seguito viene rimosso l' *arco-identità* *b<sub>0</sub>_-_e<sub>0</sub>*. Il motivo di questa rimozione è spiegato nel documento del modulo QSPN, riguarda i cluster di nodi e le *identità di connettività*.
 
 Per simulare questo evento, l'utente effettua queste operazioni:
 
-*   Sulla console del nodo *b* chiede la rimozione (_remove-arc_) dell' *arco-identità* che poggia sull'arco *b-e* e collega *b<sub>0</sub>* a *e<sub>0</sub>_. Nel dettaglio gli argomenti di questo comando sono:
+*   Sulla console del nodo *b* chiede la rimozione (_remove-arc*) dell' *arco-identità* che poggia sull'arco *b-e* e collega *b<sub>0</sub>* a *e<sub>0</sub>*. Nel dettaglio gli argomenti di questo comando sono:
 
-    *   *b<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *b_.
+    *   *b<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *b*.
 
-    *   *e<sub>0</sub>* - il numero identificativo dell'identità di destinazione nel nodo *e_.
+    *   *e<sub>0</sub>* - il numero identificativo dell'identità di destinazione nel nodo *e*.
 
     *   *b-e* - l'identificativo *id-arco* dell'arco.
 
-*   Analogamente, sulla console del nodo *e* chiede la rimozione dell' *arco-identità* che poggia sull'arco *e-b* e collega *e<sub>0</sub>* a *b<sub>0</sub>_.
+*   Analogamente, sulla console del nodo *e* chiede la rimozione dell' *arco-identità* che poggia sull'arco *e-b* e collega *e<sub>0</sub>* a *b<sub>0</sub>*.
 
 Nel disegno evidenziamo i cluster. Risulta più chiaro che la migrazione delle *identità principali* di *a* e *b* da un cluster all'altro ha reso necessaria la presenza delle *identità di connettività* di *a* e *b* nel primo cluster per mantenerlo internamente connesso. Risulta altresì chiaro perché è stato rimosso un *arco-identità_: perché una *identità di connettività* mantiene collegamenti solo all'interno del cluster che essa supporta. Evidenziamo anche le *identità di connettività* con un asterisco.
 
@@ -523,16 +523,16 @@ Infine l'identità *b<sub>0</sub>* si accorge di non essere necessaria alla conn
 
 Per simulare questo evento, l'utente effettua queste operazioni:
 
-*   Sulla console del nodo *b* chiede la rimozione (_remove-id_) della *identità* *b<sub>0</sub>_.
+*   Sulla console del nodo *b* chiede la rimozione (_remove-id*) della *identità* *b<sub>0</sub>*.
 
-*   Sulla console del nodo *a* chiede la rimozione dell' *arco-identità* che poggia sull'arco *a-b* e collega *a<sub>0</sub>* a *b<sub>0</sub>_. Nel dettaglio gli argomenti di questo comando sono:
+*   Sulla console del nodo *a* chiede la rimozione dell' *arco-identità* che poggia sull'arco *a-b* e collega *a<sub>0</sub>* a *b<sub>0</sub>*. Nel dettaglio gli argomenti di questo comando sono:
 
-    *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a_.
+    *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a*.
 
-    *   *b<sub>0</sub>* - il numero identificativo dell'identità di destinazione nel nodo *b_.
+    *   *b<sub>0</sub>* - il numero identificativo dell'identità di destinazione nel nodo *b*.
 
     *   *a-b* - l'identificativo *id-arco* dell'arco.
 
-*   Analogamente, sulla console del nodo *c* chiede la rimozione dell' *arco-identità* che poggia sull'arco *c-b* e collega *c<sub>0</sub>* a *b<sub>0</sub>_.
+*   Analogamente, sulla console del nodo *c* chiede la rimozione dell' *arco-identità* che poggia sull'arco *c-b* e collega *c<sub>0</sub>* a *b<sub>0</sub>*.
 
 ![](https://lab.dyne.org/Netsukuku/ita/docs/ModuloNeighborhood/DettagliTecnici?action=AttachFile&do=box&target=grafo5.adraw&member=drawing.png)
