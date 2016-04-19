@@ -654,7 +654,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 
 ![grafo3](grafo3.png)
 
-In seguito viene rimosso l' *arco-identità* *b<sub>0</sub>_-_e<sub>0</sub>*. Il motivo di questa rimozione
+In seguito viene rimosso l' *arco-identità* *b<sub>0</sub>*-*e<sub>0</sub>*. Il motivo di questa rimozione
 è spiegato nel documento del modulo QSPN, riguarda i cluster di nodi e le *identità di connettività*.
 
 Per simulare questo evento, l'utente effettua queste operazioni:
@@ -674,7 +674,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 Nel disegno evidenziamo i cluster. Risulta più chiaro che la migrazione delle *identità principali* di *a*
 e *b* da un cluster all'altro ha reso necessaria la presenza delle *identità di connettività* di *a* e *b*
 nel primo cluster per mantenerlo internamente connesso. Risulta altresì chiaro perché è stato rimosso un
-*arco-identità_: perché una *identità di connettività* mantiene collegamenti solo all'interno del cluster che
+*arco-identità*: perché una *identità di connettività* mantiene collegamenti solo all'interno del cluster che
 essa supporta. Evidenziamo anche le *identità di connettività* con un asterisco.
 
 ![grafo4](grafo4.png)
