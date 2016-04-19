@@ -158,27 +158,23 @@ lista ufficiale.
 
 Per quanto riguarda la memorizzazione del costo, dopo aver rilevato la prima misurazione l'algoritmo è il seguente:
 
-`. costo_nuovo = &lt;costo appena rilevato&gt;
-
-. costo_memorizzato = costo_nuovo
-
-. costo_ufficiale = costo_memorizzato`
+```
+ . costo_nuovo = <costo appena rilevato>
+ . costo_memorizzato = costo_nuovo
+ . costo_ufficiale = costo_memorizzato
+```
 
 Dopo ogni successiva misurazione l'algoritmo è il seguente:
 
-`. costo_nuovo = &lt;costo appena rilevato&gt;
-
-. costo_delta = costo_nuovo - costo_memorizzato
-
-. se (costo_delta &gt; 0) costo_delta = costo_delta / 10
-
-. se (costo_delta &lt; 0) costo_delta = costo_delta / 3
-
-. costo_memorizzato = costo_memorizzato + costo_delta
-
-. se (costo_memorizzato &lt; costo_ufficiale*0.5 OR costo_memorizzato &gt; costo_ufficiale*2)
-
-. costo_ufficiale = costo_memorizzato`
+```
+ . costo_nuovo = <costo appena rilevato>
+ . costo_delta = costo_nuovo - costo_memorizzato
+ . se (costo_delta > 0) costo_delta = costo_delta / 10
+ . se (costo_delta < 0) costo_delta = costo_delta / 3
+ . costo_memorizzato = costo_memorizzato + costo_delta
+ . se (costo_memorizzato < costo_ufficiale*0.5 OR costo_memorizzato > costo_ufficiale*2)
+     . costo_ufficiale = costo_memorizzato
+```
 
 Questo algoritmo fa in modo che lievi variazioni non scatenino pesanti aggiornamenti e traffico di rete. Inoltre tiene
 conto della seguente osservazione: se ci sono misurazioni ravvicinate della latenza che differiscono quella più bassa
