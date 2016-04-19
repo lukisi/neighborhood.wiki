@@ -518,7 +518,7 @@ Dopo un certo tempo, il modulo Neigorhood avrà formato degli archi in base alla
 disegno sopra. Questi li indichiamo con *a-b*, *b-c*, *a-c*, *b-e*, *a-d*.
 
 Poi l'utente interagisce dalla console con il programma *neighborhoodclient* in ogni nodo e lo istruisce
-riguardo la creazione degli *archi-identità_:
+riguardo la creazione degli *archi-identità*:
 
 *   *a<sub>0</sub>-b<sub>0</sub>* si appoggia sull'arco *a-b*.
 
