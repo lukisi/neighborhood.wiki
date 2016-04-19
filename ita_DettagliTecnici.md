@@ -196,18 +196,15 @@ Il metodo riceve questi parametri:
 
 *   un ISourceID;
 *   un IBroadcastID;
-*   un elenco di interfacce di rete (List&lt;string&gt; nics);
-
+*   un elenco di interfacce di rete (Lista-di-string nics);
 *   opzionalmente una istanza di IAckCommunicator.
 
 Un IBroadcastID può avere diverse forme per identificare quali nodi diretti vicini (o quali loro *identità*) siano i
 destinatari del messaggio. Individuiamo queste possibili classi che implementano IBroadcastID:
 
-*   EveryWholeNodeBroadcastID. Indica che tutti i nodi che ricevono sono i destinatari del messaggio *di nodo*.
-
-*   Questo è usato dal modulo Neighborhood per i messaggi "ci sono io".
+*   EveryWholeNodeBroadcastID. Indica che tutti i nodi che ricevono sono i destinatari del messaggio *di nodo*.  
+    Questo è usato dal modulo Neighborhood per i messaggi "ci sono io".
 *   WholeNodeBroadcastID. Contiene un set di NeighborhoodNodeID. Indica che solo quei nodi sono i destinatari del messaggio *di nodo*.
-
 *   IdentityAwareBroadcastID. Contiene un set di NodeID. Indica che solo quelle *identità* sono i destinatari del messaggio *di identità*.
 
 Quando il modulo neighborhood (NeighborhoodManager) vuole inviare un messaggio in broadcast:
