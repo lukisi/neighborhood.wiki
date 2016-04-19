@@ -431,7 +431,7 @@ Poi l'utente interagisce dalla console con il programma *neighborhoodclient* in 
 
 *   *a<sub>0</sub>-d<sub>0</sub>* si appoggia sull'arco *a-d*.
 
-![](https://lab.dyne.org/Netsukuku/ita/docs/ModuloNeighborhood/DettagliTecnici?action=AttachFile&do=box&target=grafo2.adraw&member=drawing.png)
+![grafo2](grafo2.png)
 
 Adesso le *identità* *a<sub>0</sub>* e *b<sub>0</sub>* migrano dando luogo alle nuove *identità* *a<sub>1</sub>* e *b<sub>1</sub>* che diventano le *identità principali* dei nodi *a* e *b*.
 
@@ -505,7 +505,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 
 *   Analogamente, sulla console del nodo *e* chiede la costituzione di un nuovo *arco-identità* sull'arco *e-b* che collega la identità *e<sub>0</sub>* con *b<sub>1</sub>*.
 
-![](https://lab.dyne.org/Netsukuku/ita/docs/ModuloNeighborhood/DettagliTecnici?action=AttachFile&do=box&target=grafo3.adraw&member=drawing.png)
+![grafo3](grafo3.png)
 
 In seguito viene rimosso l' *arco-identità* *b<sub>0</sub>_-_e<sub>0</sub>*. Il motivo di questa rimozione è spiegato nel documento del modulo QSPN, riguarda i cluster di nodi e le *identità di connettività*.
 
@@ -523,7 +523,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 
 Nel disegno evidenziamo i cluster. Risulta più chiaro che la migrazione delle *identità principali* di *a* e *b* da un cluster all'altro ha reso necessaria la presenza delle *identità di connettività* di *a* e *b* nel primo cluster per mantenerlo internamente connesso. Risulta altresì chiaro perché è stato rimosso un *arco-identità_: perché una *identità di connettività* mantiene collegamenti solo all'interno del cluster che essa supporta. Evidenziamo anche le *identità di connettività* con un asterisco.
 
-![](https://lab.dyne.org/Netsukuku/ita/docs/ModuloNeighborhood/DettagliTecnici?action=AttachFile&do=box&target=grafo4.adraw&member=drawing.png)
+![grafo4](grafo4.png)
 
 Infine l'identità *b<sub>0</sub>* si accorge di non essere necessaria alla connettività interna del primo cluster, quindi si auto-distrugge.
 
@@ -541,4 +541,4 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 
 *   Analogamente, sulla console del nodo *c* chiede la rimozione dell' *arco-identità* che poggia sull'arco *c-b* e collega *c<sub>0</sub>* a *b<sub>0</sub>*.
 
-![](https://lab.dyne.org/Netsukuku/ita/docs/ModuloNeighborhood/DettagliTecnici?action=AttachFile&do=box&target=grafo5.adraw&member=drawing.png)
+![grafo5](grafo5.png)
