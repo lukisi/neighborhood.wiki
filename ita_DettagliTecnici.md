@@ -525,7 +525,7 @@ riguardo la creazione degli *archi-identità*:
 *   Quindi le istruzioni a tal riguardo sono date sulla console del nodo *a* e su quella del nodo *b* in questo modo:
 
     *   Sul nodo *a* l'utente dice: crea sull'arco *a-b* un *arco-identità* dalla mia identità *a<sub>0</sub>*
-        alla sua *identità* *b<sub>0</sub>_; specifica anche che la *identità b<sub>0</sub>* gestisce questo
+        alla sua *identità* *b<sub>0</sub>*; specifica anche che la *identità b<sub>0</sub>* gestisce questo
         *arco-identità* con l'interfaccia il cui MAC è *XX* e il cui indirizzo link-local è *YY*. Nel dettaglio
         gli argomenti di questo comando sono:
 
