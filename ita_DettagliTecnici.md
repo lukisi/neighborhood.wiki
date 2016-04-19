@@ -623,7 +623,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
         *   *new_linklocal_b<sub>0</sub>* - l'indirizzo link-local della nuova pseudo-interfaccia gestita da *b<sub>0</sub>*.
 
 *   Analogamente, sulla console del nodo *b* chiede di finalizzare la costituzione della identità
-    *b<sub>1</sub>* basata sulla precedente *b<sub>0</sub>_; specifica inoltre che nella stessa migrazione
+    *b<sub>1</sub>* basata sulla precedente *b<sub>0</sub>*; specifica inoltre che nella stessa migrazione
     l'identità *a<sub>0</sub>* che si raggiungeva dall'identità *b<sub>0</sub>* tramite l'arco *b-a* ha dato
     luogo alla nuova identità *a<sub>1</sub>* e ha preso in gestione una nuova pseudo-interfaccia con
     *new_mac_a<sub>0</sub>* e *new_linklocal_a<sub>0</sub>*.
