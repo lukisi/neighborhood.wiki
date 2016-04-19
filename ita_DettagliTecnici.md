@@ -395,7 +395,7 @@ Nel programma *neighborhoodclient* questo evento viene simulato quando l'utente 
 
 Supponiamo di avere i nodi *a*, *b*, *c*, *d*, *e* sui quali è in esecuzione il programma *neighborhoodclient*. Questi nodi sono disposti secondo il disegno:
 
-![](https://lab.dyne.org/Netsukuku/ita/docs/ModuloNeighborhood/DettagliTecnici?action=AttachFile&do=box&target=grafo1.adraw&member=drawing.png)
+![grafo1](grafo1.png)
 
 Su ogni nodo viene avviato il programma *neighborhoodclient*, specificando sulla linea di comando l'identificativo numerico da assegnare alla prima *identità principale*. Indichiamo queste *identità* (e il relativo numero identificativo) con *a<sub>0</sub>*, *b<sub>0</sub>*, *c<sub>0</sub>*, *d<sub>0</sub>*, *e<sub>0</sub>*.
 
