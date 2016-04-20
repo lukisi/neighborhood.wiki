@@ -119,7 +119,7 @@ Cicla le interfacce che ha già in gestione; se una ha gli stessi valori per nom
 che è un duplicato; se una ha lo stesso MAC e nome diverso oppure lo stesso nome e MAC diverso allora il modulo va in errore fatale.
 
 Il modulo, per ogni interfaccia che inizia a gestire, memorizza il suo nome e il suo MAC address e genera e memorizza un
-indirizzo locale di scheda. Usa l'oggetto [INeighborhoodIPRouteManager](/Netsukuku/ita/docs/ModuloNeighborhood/Requisiti#INeighborhoodIPRouteManager)
+indirizzo locale di scheda. Usa l'oggetto [INeighborhoodIPRouteManager](ita_Requisiti#INeighborhoodIPRouteManager)
 per impostare l'indirizzo generato. Poi emette il segnale *nic_address_set*.
 
 Poi avvia una tasklet nella quale invia un broadcast_to_dev (cioè un broadcast solo su quella interfaccia di rete) con
@@ -133,7 +133,7 @@ Un nodo che vuole accordarsi per un arco con un vicino di cui ha notato la prese
 in UDP unicast, indicando anche esso il suo NeighborhoodNodeID e il MAC e l'indirizzo locale della interfaccia di rete, e
 riceverà la risposta. Dopo entrambi i nodi avranno un arco il cui costo è ancora non misurato.
 
-Dopo essersi accordati per l'arco entrambi i nodi usano l'oggetto [INeighborhoodIPRouteManager](/Netsukuku/ita/docs/ModuloNeighborhood/Requisiti#INeighborhoodIPRouteManager)
+Dopo essersi accordati per l'arco entrambi i nodi usano l'oggetto [INeighborhoodIPRouteManager](ita_Requisiti#INeighborhoodIPRouteManager)
 per impostare la rotta verso l'indirizzo di scheda del nuovo vicino. Quindi da subito è possibile realizzare connessioni
 reliable (con protocollo TCP) tra i due nodi passanti per questo nuovo arco.
 
@@ -146,7 +146,7 @@ ogni 30 secondi si ripete. Nell'effettuare la misurazione si verifica anche il f
 funziona viene rimosso.
 
 La misurazione del costo espresso come RTT avviene attraverso l'uso dell'oggetto
-[INeighborhoodNetworkInterface](/Netsukuku/ita/docs/ModuloNeighborhood/Requisiti#INeighborhoodNetworkInterface), come indicato nel relativo documento.
+[INeighborhoodNetworkInterface](ita_Requisiti#INeighborhoodNetworkInterface), come indicato nel relativo documento.
 
 Dopo che è stata fatta la prima misurazione, il modulo emette il segnale *arc_added* e l'arco va a far parte della
 lista ufficiale.
@@ -316,7 +316,7 @@ Si assegna subito un indirizzo "locale" distinto ad ogni scheda di rete del nodo
 il nodo fa l'ingresso in una nuova rete, o migra in un diverso g-nodo, ecc.
 
 L'unico requisito da soddisfare è che tale indirizzo IPv4 sia univoco tra tutti i vicini. Lo scegliamo in modo
-random nella classe di indirizzi [169.254.0.0/16](http://en.wikipedia.org/wiki/Link-local_address).
+random nella classe di indirizzi [169.254.0.0/16](https://en.wikipedia.org/wiki/Link-local_address).
 
 Il caso in cui due nodi vicini si scelgano lo stesso indirizzo è ignorabile.
 
