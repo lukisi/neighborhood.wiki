@@ -659,9 +659,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
     collega *a<sub>0</sub>* a *b<sub>0</sub>*. Nel dettaglio gli argomenti di questo comando sono:
 
     *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a*.
-
     *   *b<sub>0</sub>* - il numero identificativo dell'identità di destinazione nel nodo *b*.
-
     *   *a-b* - l'identificativo *id-arco* dell'arco.
 
 *   Analogamente, sulla console del nodo *c* chiede la rimozione dell' *arco-identità* che poggia sull'arco
