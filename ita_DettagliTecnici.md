@@ -352,7 +352,6 @@ l'indirizzo di scheda del vicino memorizzato su questo arco, quindi si ha un col
 Come proof of concept è stato realizzato un programma, **neighborhoodclient**, che si avvale del modulo Neighborhood per:
 
 *   Assegnare *indirizzi di scheda* alle interfacce che gestisce.
-
 *   Individuare e realizzare archi con i nodi vicini.
 *   Impostare le rotte verso i diretti vicini.
 
@@ -365,11 +364,8 @@ Il programma consente anche di verificare il modus operandi che è stato individ
 (e descritto nel documento di analisi) per realizzare:
 
 *   La creazione di una nuova *identità*.
-
 *   La creazione di un *arco-identita*.
-
 *   La rimozione di un *arco-identità*.
-
 *   La rimozione di una vecchia *identità*.
 
 Questo programma crea e rimuove anche i network namespace e le pseudo-interfacce da assegnare alle
