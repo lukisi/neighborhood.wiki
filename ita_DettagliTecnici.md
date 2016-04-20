@@ -500,7 +500,7 @@ per simulare questo scenario.
 Supponiamo di avere i nodi *a*, *b*, *c*, *d*, *e* sui quali è in esecuzione il programma *neighborhoodclient*.
 Questi nodi sono disposti secondo il disegno:
 
-![grafo1](grafo1.png)
+![grafo1](img/ita_DettagliTecnici/grafo1.png)
 
 Su ogni nodo viene avviato il programma *neighborhoodclient*, specificando sulla linea di comando l'identificativo
 numerico da assegnare alla prima *identità principale*. Indichiamo queste *identità* (e il relativo numero
@@ -539,7 +539,7 @@ riguardo la creazione degli *archi-identità*:
 
 *   *a<sub>0</sub>-d<sub>0</sub>* si appoggia sull'arco *a-d*.
 
-![grafo2](grafo2.png)
+![grafo2](img/ita_DettagliTecnici/grafo2.png)
 
 Adesso le *identità* *a<sub>0</sub>* e *b<sub>0</sub>* migrano dando luogo alle nuove *identità* *a<sub>1</sub>* e
 *b<sub>1</sub>* che diventano le *identità principali* dei nodi *a* e *b*.
@@ -639,7 +639,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 *   Analogamente, sulla console del nodo *e* chiede la costituzione di un nuovo *arco-identità* sull'arco
     *e-b* che collega la identità *e<sub>0</sub>* con *b<sub>1</sub>*.
 
-![grafo3](grafo3.png)
+![grafo3](img/ita_DettagliTecnici/grafo3.png)
 
 In seguito viene rimosso l' *arco-identità* *b<sub>0</sub>*-*e<sub>0</sub>*. Il motivo di questa rimozione
 è spiegato nel documento del modulo QSPN, riguarda i cluster di nodi e le *identità di connettività*.
@@ -664,7 +664,7 @@ nel primo cluster per mantenerlo internamente connesso. Risulta altresì chiaro 
 *arco-identità*: perché una *identità di connettività* mantiene collegamenti solo all'interno del cluster che
 essa supporta. Evidenziamo anche le *identità di connettività* con un asterisco.
 
-![grafo4](grafo4.png)
+![grafo4](img/ita_DettagliTecnici/grafo4.png)
 
 Infine l'identità *b<sub>0</sub>* si accorge di non essere necessaria alla connettività interna del primo
 cluster, quindi si auto-distrugge.
@@ -685,4 +685,4 @@ Per simulare questo evento, l'utente effettua queste operazioni:
 *   Analogamente, sulla console del nodo *c* chiede la rimozione dell' *arco-identità* che poggia sull'arco
     *c-b* e collega *c<sub>0</sub>* a *b<sub>0</sub>*.
 
-![grafo5](grafo5.png)
+![grafo5](img/ita_DettagliTecnici/grafo5.png)
