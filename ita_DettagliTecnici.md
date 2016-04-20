@@ -23,15 +23,10 @@ l'implementazione del sistema di tasklet.
 Dopo istanzia il suo NeighborhoodManager passando al costruttore:
 
 *   La callback per gestire gli IdentityAwareUnicastID (*get_identity_skeleton*).
-
 *   La callback per gestire gli IdentityAwareBroadcastID (*get_identity_skeleton_set*).
-
 *   Lo skeleton per gestire gli WholeNodeUnicastID e gli WholeNodeBroadcastID (*node_skeleton*).
-
 *   Il numero massimo di archi (int *max_arcs*).
-
 *   La stub factory (istanza di INeighborhoodStubFactory *stub_factory*).
-
 *   Il manager di indirizzi (istanza di INeighborhoodIPRouteManager *ip_mgr*).
 
 Dopo, per ogni interfaccia di rete che intende gestire, richiama sul NeighborhoodManager il metodo
