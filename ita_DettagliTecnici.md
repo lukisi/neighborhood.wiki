@@ -227,9 +227,12 @@ Quando il modulo neighborhood (NeighborhoodManager) vuole inviare un messaggio i
         *   per ogni *missed* in lst_expected tale che missed.mac not in responding_macs:
 
             *   lancia una nuova tasklet in cui:
+
                 *   missing_handler.missing(missed) ; cioè chiama il metodo 'missing' nell'istanza di
                     INeighborhoodMissingArcHandler, passando l'arco mancato.
+
 *   stub = stub_factory.get_broadcast(bcid, nics, comm).
+
 *   chiama il metodo che vuole sullo stub.
 
 Se si è passata *comm*, l'istanza di IAckCommunicator opzionale, allora la chiamata del metodo remoto deve seguire
