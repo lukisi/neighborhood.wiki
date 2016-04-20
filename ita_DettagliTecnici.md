@@ -547,66 +547,50 @@ Adesso le *identità* *a<sub>0</sub>* e *b<sub>0</sub>* migrano dando luogo alle
 Per simulare questo evento, l'utente effettua queste operazioni:
 
 *   Sulla console del nodo *a* chiede di preparare (*prepare-add-id*) la costituzione della identità
-    *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>*.
-
-*   Il nodo fa alcune operazioni e visualizza alcuni risultati. Questi saranno necessari all'utente per
+    *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>*.  
+    Il nodo fa alcune operazioni e visualizza alcuni risultati. Questi saranno necessari all'utente per
     orchestrare la migrazione di un cluster: infatti tutti i nodi all'interno del cluster che migra dovranno
-    conoscere questi dati riferiti agli altri nodi del cluster che sono loro diretti vicini.
-*   L'utente fornisce questi argomenti al comando:
-    *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a*.
+    conoscere questi dati riferiti agli altri nodi del cluster che sono loro diretti vicini.  
+    L'utente fornisce questi argomenti al comando:
 
+    *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a*.
     *   *a<sub>1</sub>* - il numero identificativo della nuova identità nel nodo *a*.
 
-*   Il nodo *a* mostra a video questi dati:
+    Il nodo *a* mostra a video questi dati:
 
     *   Per ogni interfaccia reale *r* gestita dal nodo:
-
         *   *dev* - Il nome dell'interfaccia reale.
-
         *   *mac* - L'indirizzo MAC dell'interfaccia reale *dev*.
-
         *   *new_dev* - Il nome della pseudo-interfaccia che usa *dev*.
-
         *   *new_mac* - L'indirizzo MAC della nuova pseudo-interfaccia *new_dev*.
-
         *   *new_linklocal* - L'indirizzo link-local che verrà assegnato alla nuova pseudo-interfaccia *new_dev*.
 
 *   Analogamente, sulla console del nodo *b* chiede di preparare la costituzione della identità
     *b<sub>1</sub>* basata sulla precedente *b<sub>0</sub>*.
 
 *   Sulla console del nodo *a* chiede di finalizzare (*finish-add-id*) la costituzione della identità
-    *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>*.
-
-*   Nel fare questa richiesta, specifica inoltre che nella stessa migrazione l'identità *b<sub>0</sub>*
-    che si raggiungeva dall'identità *a<sub>0</sub>* tramite l'arco *a-b* ha dato luogo alla nuova identità *b<sub>1</sub>*.
-
-*   Si noti che in questo caso l'identità *b<sub>0</sub>* si raggiungeva dall'identità *a<sub>0</sub>* solo
+    *a<sub>1</sub>* basata sulla precedente *a<sub>0</sub>*.  
+    Nel fare questa richiesta, specifica inoltre che nella stessa migrazione l'identità *b<sub>0</sub>*
+    che si raggiungeva dall'identità *a<sub>0</sub>* tramite l'arco *a-b* ha dato luogo alla nuova identità *b<sub>1</sub>*.  
+    Si noti che in questo caso l'identità *b<sub>0</sub>* si raggiungeva dall'identità *a<sub>0</sub>* solo
     tramite l'arco *a-b*. Potevano però anche esserci molti archi che collegavano *a<sub>0</sub>* a
     *b<sub>0</sub>*. Per ognuno di questi archi, il nodo *a* va informato di quali sono i dati (indirizzo
     MAC e link-local) della nuova pseudo-interfaccia di rete che è gestita adesso dall'identità *b<sub>0</sub>*.
-    I vecchi dati vanno ora associati alla identità *b<sub>1</sub>*.
-
-*   Queste informazioni vanno replicate per ogni *arco-identità* che congiunge ad una *identità* che ha
-    partecipato a questa migrazione
-
-*   Gli altri *archi-identità*, quelli che congiungono ad *identità* che non hanno partecipato a questa
+    I vecchi dati vanno ora associati alla identità *b<sub>1</sub>*.  
+    Queste informazioni vanno replicate per ogni *arco-identità* che congiunge ad una *identità* che ha
+    partecipato a questa migrazione.  
+    Gli altri *archi-identità*, quelli che congiungono ad *identità* che non hanno partecipato a questa
     migrazione, vanno duplicati esattamente come erano. Quindi a tal riguardo nessuna informazione va passata
-    dall'utente sulla console del nodo *a*.
+    dall'utente sulla console del nodo *a*.  
+    Nel dettaglio gli argomenti di questo comando sono:
 
-*   Nel dettaglio gli argomenti di questo comando sono:
     *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a*.
-
     *   *a<sub>1</sub>* - il numero identificativo della nuova identità nel nodo *a*.
-
     *   un set di associazioni, ognuna delle quali è una struttura dati che contiene:
         *   *a-b* - l'identificativo *id-arco* dell'arco.
-
         *   *b<sub>0</sub>* - il numero identificativo dell'identità di partenza del nodo collegato, che ha migrato con noi.
-
         *   *b<sub>1</sub>* - il numero identificativo della nuova identità del nodo collegato, che ha migrato con noi.
-
         *   *new_mac_b<sub>0</sub>* - l'indirizzo MAC della nuova pseudo-interfaccia gestita da *b<sub>0</sub>*.
-
         *   *new_linklocal_b<sub>0</sub>* - l'indirizzo link-local della nuova pseudo-interfaccia gestita da *b<sub>0</sub>*.
 
 *   Analogamente, sulla console del nodo *b* chiede di finalizzare la costituzione della identità
@@ -650,9 +634,7 @@ Per simulare questo evento, l'utente effettua queste operazioni:
     *b-e* e collega *b<sub>0</sub>* a *e<sub>0</sub>*. Nel dettaglio gli argomenti di questo comando sono:
 
     *   *b<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *b*.
-
     *   *e<sub>0</sub>* - il numero identificativo dell'identità di destinazione nel nodo *e*.
-
     *   *b-e* - l'identificativo *id-arco* dell'arco.
 
 *   Analogamente, sulla console del nodo *e* chiede la rimozione dell' *arco-identità* che poggia sull'arco
