@@ -272,9 +272,8 @@ Un IUnicastID prodotto per un messaggio da trasmettere in UDP ha solo una forma:
 
 *   NoArcWholeNodeUnicastID. Contiene il NeighborhoodNodeID e il MAC address a cui il messaggio è indirizzato. Solo il nodo
     che ha quel NeighborhoodNodeID e solo quando riceve il messaggio attraverso quella interfaccia, si riconosce come
-    destinatario del messaggio *di nodo*. Anche se l'arco non esiste ancora.
-
-*   Questo è usato esclusivamente dal modulo Neighborhood, per i messaggi "facciamo un arco" e "rimuovi un arco".
+    destinatario del messaggio *di nodo*. Anche se l'arco non esiste ancora.  
+    Questo è usato esclusivamente dal modulo Neighborhood, per i messaggi "facciamo un arco" e "rimuovi un arco".
 
 Il modulo Neighborhood può aver bisogno internamente di comunicare con un suo vicino prima di aver realizzato un arco;
 in questo caso produce questo tipo di stub con questo tipo di IUnicastID. Come istanza di ISourceID viene usata una
