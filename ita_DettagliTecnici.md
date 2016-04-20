@@ -398,44 +398,46 @@ I parametri passati all'avvio del programma *neighborhoodclient* sono:
 
 I comandi che l'utente può dare interattivamente sulla console del programma *neighborhoodclient* sono:
 
-*   info
-*   Mostra le informazioni che il nodo ha.
-*   help
-*   Mostra un elenco dei comandi.
-*   manage-nic &lt;mio-dev&gt;
-
-*   Inizia a gestire una interfaccia di rete.
-*   add-arc &lt;id-arco&gt; &lt;mio-id&gt; &lt;suo-id&gt; &lt;suo-mac&gt; &lt;suo-linklocal&gt;
-
-*   Considerato un arco che il neighborhood ha realizzato, vi aggiunge un arco-identità.
-*   change-data-arc &lt;id-arco&gt; &lt;mio-id&gt; &lt;suo-id&gt; &lt;suo-mac&gt; &lt;suo-linklocal&gt;
-
-*   Considerato un arco che il neighborhood ha realizzato e un arco-identità che vi è stato già aggiunto,
+*   info  
+    Sintassi: `info`  
+    Mostra le informazioni che il nodo ha.
+*   help  
+    Sintassi: `help`  
+    Mostra un elenco dei comandi.
+*   manage-nic  
+    Sintassi: `manage-nic <mio-dev>`  
+    Inizia a gestire una interfaccia di rete.
+*   add-arc  
+    Sintassi: `add-arc <id-arco> <mio-id> <suo-id> <suo-mac> <suo-linklocal>`  
+    Considerato un arco che il neighborhood ha realizzato, vi aggiunge un arco-identità.
+*   change-data-arc  
+    Sintassi: `change-data-arc <id-arco> <mio-id> <suo-id> <suo-mac> <suo-linklocal>`  
+    Considerato un arco che il neighborhood ha realizzato e un arco-identità che vi è stato già aggiunto,
     modifica i suoi valori di suo-mac e suo-linklocal.
-*   prepare-add-id &lt;mio-vecchio-id&gt; &lt;mio-nuovo-id&gt;
-
-*   finish-add-id
-    *   [ &lt;id-arco&gt;
-
-        *   &lt;suo-vecchio-id&gt;
-
-        *   &lt;suo-nuovo-id&gt;
-
-        *   &lt;suo-vecchio-id-new-mac&gt;
-
-        *   &lt;suo-vecchio-id-new-linklocal&gt;] [...]
-
-*   remove-arc &lt;id-arco&gt; &lt;mio-id&gt; &lt;suo-id&gt;
-
-*   remove-id &lt;mio-vecchio-id&gt;
-
-*   whole-node-unicast &lt;id-arco&gt; -- &lt;argomento&gt;
-
-*   whole-node-broadcast &lt;id-arco&gt; [&lt;id-arco&gt; ...] -- &lt;argomento&gt;
-
-*   identity-aware-unicast &lt;id-arco&gt; &lt;mio-id&gt; &lt;suo-id&gt; -- &lt;argomento&gt;
-
-*   identity-aware-broadcast &lt;mio-id&gt; &lt;suo-id&gt; [&lt;suo-id&gt; ...] -- &lt;argomento&gt;
+*   prepare-add-id  
+    Sintassi: `prepare-add-id <mio-vecchio-id> <mio-nuovo-id>`
+*   finish-add-id  
+    Sintassi:  
+```
+        finish-add-id
+            [ <id-arco>
+                <suo-vecchio-id>
+                <suo-nuovo-id>
+                <suo-vecchio-id-new-mac>
+                <suo-vecchio-id-new-linklocal>] [...] 
+```
+*   remove-arc  
+    Sintassi: `remove-arc <id-arco> <mio-id> <suo-id>`
+*   remove-id  
+    Sintassi: `remove-id <mio-vecchio-id>`
+*   whole-node-unicast  
+    Sintassi: `whole-node-unicast <id-arco> -- <argomento>`
+*   whole-node-broadcast  
+    Sintassi: `whole-node-broadcast <id-arco> [<id-arco> ...] -- <argomento>`
+*   identity-aware-unicast  
+    Sintassi: `identity-aware-unicast <id-arco> <mio-id> <suo-id> -- <argomento>`
+*   identity-aware-broadcast  
+    Sintassi: `identity-aware-broadcast <mio-id> <suo-id> [<suo-id> ...] -- <argomento>`
 
 Il significato di comandi e parametri sarà chiarito in seguito.
 
