@@ -512,9 +512,8 @@ disegno sopra. Questi li indichiamo con *a-b*, *b-c*, *a-c*, *b-e*, *a-d*.
 Poi l'utente interagisce dalla console con il programma *neighborhoodclient* in ogni nodo e lo istruisce
 riguardo la creazione degli *archi-identità*:
 
-*   *a<sub>0</sub>-b<sub>0</sub>* si appoggia sull'arco *a-b*.
-
-*   Quindi le istruzioni a tal riguardo sono date sulla console del nodo *a* e su quella del nodo *b* in questo modo:
+*   *a<sub>0</sub>-b<sub>0</sub>* si appoggia sull'arco *a-b*.  
+    Quindi le istruzioni a tal riguardo sono date sulla console del nodo *a* e su quella del nodo *b* in questo modo:
 
     *   Sul nodo *a* l'utente dice: crea sull'arco *a-b* un *arco-identità* dalla mia identità *a<sub>0</sub>*
         alla sua *identità* *b<sub>0</sub>*; specifica anche che la *identità b<sub>0</sub>* gestisce questo
@@ -522,19 +521,15 @@ riguardo la creazione degli *archi-identità*:
         gli argomenti di questo comando sono:
 
         *   *a-b* - l'identificativo *id-arco* dell'arco.
-
         *   *a<sub>0</sub>* - il numero identificativo dell'identità di partenza nel nodo *a*.
-
         *   *b<sub>0</sub>* - il numero identificativo dell'identità di destinazione nel nodo *b*.
-
         *   *XX* - il MAC address dell'interfaccia gestitsa dall'identità *b<sub>0</sub>* su questo arco.
-
         *   *YY* - l'indirizzo link-local dell'interfaccia gestitsa dall'identità *b<sub>0</sub>* su questo arco.
 
     *   Sul nodo *b* l'utente dice: crea sull'arco *b-a* un *arco-identità* dalla mia identità *b<sub>0</sub>*
         alla sua *identità* *a<sub>0</sub>* con il MAC *QQ* e il link-local *WW*.
 
-*   In modo analogo sui seguenti *archi-identità*.
+    In modo analogo sui seguenti *archi-identità*.
 
 *   *b<sub>0</sub>-c<sub>0</sub>* si appoggia sull'arco *b-c*.
 
